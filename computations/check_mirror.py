@@ -1,4 +1,4 @@
-"""Exact checks for the mirror manuscript, sections 4–8 (2026-12-25 / v0.3).
+"""Exact checks for the mirror manuscript, sections 4–10 (2026-12-25 / v0.3).
 
 Run python3 computations/check_mirror.py with SymPy, without -O.
 These identities and examples do not check a Floer or categorical equivalence.
@@ -140,3 +140,15 @@ assert H1**2 == E1**2 == H1*E1 + E1*H1 == Matrix.zeros(4)
 v0 = Matrix.eye(4)[:, 0]
 assert Matrix.hstack(v0, H1*v0, E1*v0, H1*E1*v0).det() in (1, -1)
 print("Syzygy, z action and exterior algebra on the s-axis OK")
+
+# Section 9.4. The inverse map on the s=1 surface.
+X, Y, Z, u, v = symbols("X Y Z u v")
+Y1 = (z + e0*(h0-e0))/2 - h0
+g1 = z**2-e0*(h0-e0)*(e0*(h0-e0)-4*h0)
+zero(4*((e0 + Y1 + h0-e0)**2-e0*Y1*(h0-e0))-g1)
+zero(Y1.subs({e0: X, h0: X+Z, z: 2*(X+Y+Z)-X*Z})-Y)
+# Section 10. The two branches in the exceptional tangent cone.
+b1 = 1-u**2/4
+zero((v-u*Y/2)**2+b1*(Y+u**2/(2*b1))**2-u**4/(4*b1)
+     -(v**2+Y**2-u*v*Y+u**2*Y))
+print("D4 specialization and transverse A3 equation OK")

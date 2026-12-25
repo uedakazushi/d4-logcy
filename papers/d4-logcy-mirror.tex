@@ -15,7 +15,8 @@ Fricke 曲面を一般ファイバーとする三つの族について、ミラ�
 完全トーラスへの制限を使って、二系列の全 wrapped 深谷圏が整数次数付きで森田同値でないことを示す。
 さらに両端の余芯の直交性から全圏を二つの局所化のファイバー積で表し、
 ミラー候補を構成する。被覆上の実模型の計算を仮定し、対合で保たれる傾斜生成元を
-構成して、両系列に共通の図表の同値を導く。
+構成して、両系列に共通の図表の同値を導く。中央への制限を中心局所化と同定し、
+中心を固定する自己同値の延長を用いて、同じ仮定の下で両系列の全 wrapped HMS を得る。
 \end{abstract}
 \tableofcontents
 \section{序論}
@@ -81,8 +82,21 @@ Ganatra--Pomerleano \cite{GP} の対数スペクトル系列で調べ、
 二つの拡大対象の高次射の消滅を最小複体と三角で示す。
 これにより対合で保たれる傾斜生成元が得られ、その不変代数から
 共通図表の同値を導く（定理\ref{th:cap-hms}）。
-遷移の関手としての比較はなお残り、
-候補との全圏同値は予想である。本稿の結果の初出性も未確認である。
+第\ref{sec:central}節では片側の余芯に対する巻き数の上界と
+\cite[Theorem 1.2]{Pomerleano}の随伴次数環の計算を組み合わせ、
+同じ仮定の下で中央への商が中心局所化になることと、遷移の重み反転を示す。
+
+最後の問題は中心から関手への移行である。共通部分の二重被覆には
+$A_3$ 特異点の最小解消が現れる。Ishii--Uehara \cite{IU} の点層についての
+結果と Ishii--Ueda--Uehara \cite{IUU} の忠実性はこの曲面の台付き圏を扱う。
+第\ref{sec:extension}節ではこれらと Kent--Peifer \cite{KentPeifer} の環状組紐の
+表示を使い、ファイバー上で得る組紐の局所定数性と対合による制約を示す。
+さらに Anno--Logvinenko \cite{ALtwist} の球面関手の判定により、
+不変部分群の生成元を退化ファイバーを越えて延ばす。
+これにより、中心を固定する共通部分の自己同値は全て図表の自己同値に吸収できる
+（定理\ref{th:extension}）。従って仮定\ref{as:real}だけを追加入力として
+両系列の全 wrapped HMS が従う（定理\ref{th:conditional-hms}）。
+引用草稿の実模型の計算の独立検証と、本稿の結果の初出性の確認は残る。
 
 \section{二つの補集合の間の局所化}
 \subsection{比較の入力}
@@ -229,6 +243,8 @@ $\operatorname{Pic}(\A^2)=0$ より結論を得る。
 \input{sections/mirror/candidate}
 \input{sections/mirror/bridge}
 \input{sections/mirror/deck}
+\input{sections/mirror/central}
+\input{sections/mirror/extension}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}

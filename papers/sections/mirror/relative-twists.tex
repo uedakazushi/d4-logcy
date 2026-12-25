@@ -1,0 +1,156 @@
+% !TeX root = ../../d4-logcy-mirror.tex
+\subsection{例外因子に沿う相対捩りの延長}
+
+$H=\A^1_\lambda$ と置き、$W\to U_0\to H$ を考える。
+この小節に限り $B$ を底スキームの記号に用い、$D_1,D_2$ は $W$ への制限を表す。
+$D\subset W$ の包含を $i$、下表の底への射を $p\colon D\to B$ とし、
+$\mathcal O(-1)$ は射影直線束の各ファイバー上で次数 $-1$ の直線束とする。
+\[
+\begin{array}{c|c|c|c}
+ D & N & B & B\to H\\ \hline
+ D_1 & \mathcal O(-1)&\A^1_\alpha &\lambda=-\alpha^2\\
+ D_2 & \mathcal O(-1)&H &\mathrm{id}\\
+ D_1+D_2 &\omega_{D/B}&H &\mathrm{id}
+\end{array}
+\]
+各行に対し完全複体の dg 圏の間の関手
+\[
+ \mathsf S\colon\Perf(B)\longrightarrow\Perf(W),\qquad
+ K\longmapsto i_*(N\otimes p^*K)
+\]
+を取る。以下、テンソル積と逆像は導来関手とする。
+
+\begin{proposition}\label{prop:rel-twist}
+$\mathsf R$ を $\mathsf S$ の右随伴とすると、余単位による
+$\mathsf T_D=\operatorname{Cone}(\mathsf S\mathsf R\to\mathrm{id})$ は
+$R_0=\Gamma(U_0,\mathcal O)$ 線形な $\Perf(W)$ の自己同値である。
+この構成は $H$ の各幾何点への底変換と可換である。
+
+$\lambda=r^2\ne0$ の被覆上で $U$ を $X\times\Gm$ と同一視する。
+ここで $X$ は $T'$ の最小解消で、例外鎖を $Z=C_1+C_2+C_3$ とする。
+$X$ 上の $S_j=\mathcal O_{C_j}(-1)$ $(1\le j\le3)$ および $S_0=\omega_Z$
+に沿う球面捩りを $\sigma_j$ と書く。
+この被覆に引き戻した三つの自己同値は、表の順に
+\[
+ \sigma_1\sigma_3,\qquad \sigma_2,\qquad \sigma_0
+\]
+を $\Gm$ 方向に定数に延長したものである。
+\end{proposition}
+
+\begin{proof}
+まず各 $p$ は固有平坦で相対次元一の Gorenstein 射であり、
+\begin{equation}\label{eq:rel-twist-duality}
+ \mathcal O_B\xrightarrow{\sim}\mathbf R p_*\mathcal O_D,\qquad
+ \mathcal O_D(D)\simeq\omega_{D/B}
+\end{equation}
+が成り立つ。実際、定理\ref{th:candidate}の図表により、初めの二行は
+射影直線束であり、交線 $\Gamma=D_1\cap D_2$ は $D_1\to\A^1_\alpha$
+の切断である。第三行の $D$ は滑らかな $W$ の被約 Cartier 因子で、
+各成分は $H$ を支配する。従って $H$ 上捩れがなく平坦であり、
+各ファイバーは局所完全交叉である。固有性は $W\to U_0$ が射影的で
+$D$ が特異切断の上にあることによる。完全列
+\[
+ 0\longrightarrow\mathcal O_D\longrightarrow
+ \mathcal O_{D_1}\oplus\mathcal O_{D_2}
+ \longrightarrow\mathcal O_\Gamma\longrightarrow0
+\]
+で $D_1$ から $\Gamma$ への制限は $H$ 上の導来順像で同型となるので、
+$\mathcal O_D$ の導来順像は $\mathcal O_H$ となる。
+式\eqref{eq:rel-twist-duality}の第二の同型は、全ての行で
+$\omega_W,\omega_B$ を自明化して随伴公式から得る。
+
+$\mathsf S=IP$ と分解し、
+\[
+ I=i_*,\qquad F=i^*,\qquad M=(-)\otimes\mathcal O_D(D),\qquad
+ P=N\otimes p^*(-)
+\]
+と置く。Cartier 埋め込みの双対性と $p$ の相対双対性により
+\[
+ F\dashv I\dashv I^!=MF[-1],\qquad
+ P_L\dashv P\dashv P_R,\qquad
+ P_R=\mathbf R p_*(N^\vee\otimes-),\quad P_L=P_R M[1].
+\]
+いずれも完全複体を保つ。特に $p$ は固有かつ有限 Tor 次元である。
+射影公式と式\eqref{eq:rel-twist-duality}から $P$ は充満忠実なので、
+単位 $\mathrm{id}\to P_RP$ と余単位 $P_LP\to\mathrm{id}$ は同型である。
+従って $\mathsf S$ の左右の随伴はそれぞれ
+\[
+ \mathsf L=P_L F,\qquad \mathsf R=P_R I^!=P_L F[-2]
+\]
+となる。
+
+球面関手の判定に用いる標準射を確認する。$I\dashv I^!$ の単位を $\eta$、
+$F\dashv I$ の余単位を $\varepsilon$ とすると、自己交叉の三角は
+\begin{equation}\label{eq:rel-twist-triangle}
+ \mathrm{id}\xrightarrow{\eta}I^! I
+ \xrightarrow{M\varepsilon[-1]} M[-1]\longrightarrow\mathrm{id}[1]
+\end{equation}
+である。実際、$FI$ の核は $D$ の $W$ 上の導来自己交叉の構造層を
+$D\times D$ に順像したものである。局所方程式一本の Koszul 分解から、
+そのコホモロジーは次数 $-1,0$ で順に
+$\Delta_*\mathcal O_D(-D),\Delta_*\mathcal O_D$ となり、
+$\varepsilon$ は次数零への射である。従って $I^! I$ の核では次数 $0,1$ に
+$\Delta_*\mathcal O_D,\Delta_*\mathcal O_D(D)$ が現れる。
+$\eta$ は次数零で恒等射を与える。これは局所的に
+$i_*\mathcal O_D\to\mathcal Hom_W(i_*\mathcal O_D,i_*\mathcal O_D)$
+が乗法を与えることから分かる。よって式\eqref{eq:rel-twist-triangle}は
+核の標準切断三角であり、特異な $D$ についても分裂を仮定せずに使える。
+
+この三角に左から $P_R$、右から $P$ を合成する。第一の矢印は
+$\mathsf S\dashv\mathsf R$ の単位となり、その錐は
+\[
+ P_R M P[-1]=P_L P[-2]\xrightarrow{\sim}\mathrm{id}[-2]
+\]
+と余単位で同一視される。従って \cite[式 (5.7)]{ALtwist} の規約で
+余捩りは $[-3]$ である。同論文の式 (5.12) の射
+\[
+ \mathsf R\longrightarrow\mathsf R\mathsf S\mathsf L
+ \longrightarrow P_LP\mathsf L[-2]\longrightarrow\mathsf L[-2]
+\]
+が同型であることも必要である。$F\dashv I$ と $P_L\dashv P$ の単位を
+それぞれ $a,b$ とすると、初めの二射の合成は
+\[
+ F\xrightarrow{Fa}FIF\xrightarrow{FIbF}FIP P_L F
+   \xrightarrow{\varepsilon P P_L F}P P_L F
+\]
+に $P_L[-2]$ を施したものに等しい。表示した合成は
+$\varepsilon$ の自然性と三角恒等式により $bF$ である。さらに
+$P_LP\to\mathrm{id}$ を施せば再び三角恒等式により恒等射となる。
+
+これらの三角と射は dg 双加群のレベルで定義される。
+完全複体の小さい dg モデルを取ると、$\mathsf S$ の双加群は
+一方の変数を固定したとき $\mathsf S$ または $\mathsf L$ の値で表現され、
+両側で完全である。対応する dg 加群の導来圏においても、各関手は
+直和を保つ延長を用いるので、上の同型は表現可能加群上の確認で十分である。
+よって \cite[Theorem 5.1, (2), (4)]{ALtwist} から捩りは自己同値となり、
+コンパクト対象に制限して主張を得る。$B$ は $U_0\to H$ の特異切断
+$H\hookrightarrow U_0$ を通じて $U_0$ 上のスキームと見る。
+$i,p$ はともに $U_0$ 上の射なので、射影公式により関手も余単位も
+$R_0$ 線形である。$W\setminus D$ に制限すると $\mathsf S$ の像は消えるので、
+$\mathsf T_D$ はそこで標準的に恒等関手に同一視される。
+
+最後に $H$ 上の底変換を考える。$W,D,B$ はいずれも $H$ 上平坦なので、
+被覆および各幾何点への底変換に対して $i,p$ の正方形は Tor 独立であり、
+$i$ は底変換後も Cartier 埋め込みである。固有順像の導来底変換と
+相対双対化層の底変換により、式\eqref{eq:rel-twist-duality}と随伴の公式は
+保たれる。特に $\mathsf S\mathsf R\to\mathrm{id}$ は
+$p^*\mathbf R p_*\to\mathrm{id}$ と $I I^!\to\mathrm{id}$ からなり、
+後者は Cartier 因子の二項分解の双対による評価射なので、どちらも
+底変換後の余単位に移る。従って底変換射を $g\colon W'\to W$ とし、
+底変換後の捩りを $\mathsf T_{D'}$ と書くと
+$g^*\mathsf T_D\simeq\mathsf T_{D'}g^*$ が自然に成り立つ。
+底変換後のデータにも同じ証明が適用できる。$\lambda=0$ の第一行では
+底を $\operatorname{Spec}(\C[\alpha]/(\alpha^2))$ とし、
+第三行でもスキーム論的ファイバーを取る。
+
+$\lambda=r^2\ne0$ 上では第\ref{sec:candidate}節の座標変換が
+二段の吹き上げも積に移す。第一行の底は $\alpha=\pm\sqrt{-1}\,r$
+の二成分に分かれ、$D_1$ は両端の $C_1,C_3$ の族、$D_2$ は
+中央の $C_2$ の族になる。相対次数 $-1$ の直線束は各成分で
+$\mathcal O_{C_j}(-1)$ の引き戻しである。実際、底 $\Gm$ の Picard 群は零である。
+第三行の相対双対化層は $\omega_Z$ の引き戻しになる。
+よって余単位は各球面対象の評価射を $\Gm$ 方向に延長したものとなる。
+第一行では二つの評価射の直和を使うが、両端の台が交わらず
+$\mathbf R\Hom_X(S_1,S_3)=\mathbf R\Hom_X(S_3,S_1)=0$ なので、
+錐を順次取っても同じである。これが可換な積 $\sigma_1\sigma_3$ を与える。
+\end{proof}
