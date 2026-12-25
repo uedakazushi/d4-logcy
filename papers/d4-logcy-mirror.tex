@@ -4,7 +4,7 @@
 \title{\texorpdfstring{$D_4$}{D4} 型対数 Calabi--Yau 三次元多様体の\\
 wrapped 深谷圏とミラーの幾何}
 \author{}
-\date{2026年12月25日\quad v0.2（研究草稿）}
+\date{2026年12月25日\quad v0.3（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -14,7 +14,8 @@ Fricke 曲面を一般ファイバーとする三つの族について、ミラ�
 滑らかな三次元ミラーの同じファイバーに二つ以上の固有曲面が必要となることを示す。
 完全トーラスへの制限を使って、二系列の全 wrapped 深谷圏が整数次数付きで森田同値でないことを示す。
 さらに両端の余芯の直交性から全圏を二つの局所化のファイバー積で表し、
-ミラー候補と局所的な比較条件を与える。
+ミラー候補を構成する。被覆上の実模型の計算を仮定し、対合で保たれる傾斜生成元を
+構成して、両系列に共通の図表の同値を導く。
 \end{abstract}
 \tableofcontents
 \section{序論}
@@ -74,7 +75,13 @@ Cantat--Loray \cite{CantatLoray} の自己同型群の記述を使って
 整数 Euler 形式から一意に決まる。
 命題\ref{prop:finite-quotient}と系\ref{cor:checks}は残る比較を
 中心の作用、射の有限生成性と標識付き傾斜束の像で検査する方法を与える。
-比較条件自体は未証明であり、
+第\ref{sec:deck}節では \cite{SLM} の実模型の結果のうち
+仮定\ref{as:real}に列挙した部分を使う。被覆変換による中心の固定を
+Ganatra--Pomerleano \cite{GP} の対数スペクトル系列で調べ、
+二つの拡大対象の高次射の消滅を最小複体と三角で示す。
+これにより対合で保たれる傾斜生成元が得られ、その不変代数から
+共通図表の同値を導く（定理\ref{th:cap-hms}）。
+遷移の関手としての比較はなお残り、
 候補との全圏同値は予想である。本稿の結果の初出性も未確認である。
 
 \section{二つの補集合の間の局所化}
@@ -221,6 +228,7 @@ $\operatorname{Pic}(\A^2)=0$ より結論を得る。
 \input{sections/mirror/ends}
 \input{sections/mirror/candidate}
 \input{sections/mirror/bridge}
+\input{sections/mirror/deck}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}

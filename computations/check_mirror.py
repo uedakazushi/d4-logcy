@@ -1,4 +1,4 @@
-"""Exact checks for the mirror manuscript, sections 4–7 (2026-12-25 / v0.2).
+"""Exact checks for the mirror manuscript, sections 4–8 (2026-12-25 / v0.3).
 
 Run python3 computations/check_mirror.py with SymPy, without -O.
 These identities and examples do not check a Floer or categorical equivalence.
@@ -118,3 +118,25 @@ for i in range(3):
         assert reduced((value-target).expand(), [equation(*coords).expand()],
                        A, p, E, l)[1] == 0
 print("Three involutive Vieta lifts OK")
+
+# Section 8.4. Columns give z on the displayed basis over C[s,h,e].
+s0, e0, h0, z0 = symbols("s0 e0 h0 z0")
+b0 = s0*h0-e0
+d0 = e0*b0-4*h0
+f0 = e0*b0*d0
+basis = Matrix([[-e0, z0, 0, -e0*s0*d0],
+                [h0, 0, z0, e0*d0],
+                [0, -h0, -e0, z0]])
+Z0 = Matrix([[0, e0*d0, e0*s0*d0, 0],
+             [-e0, 0, 0, -e0*s0*d0],
+             [h0, 0, 0, e0*d0],
+             [0, -h0, -e0, 0]])
+for entry in [*(Matrix([[h0, e0, z0]])*basis), *(z0*basis-basis*Z0)]:
+    assert Poly(entry, z0).rem(Poly(z0**2-f0, z0)).is_zero
+for entry in Z0**2 - f0*Matrix.eye(4):
+    zero(entry)
+H1, E1 = [Z0.diff(x0).subs({e0: 0, h0: 0}) for x0 in (h0, e0)]
+assert H1**2 == E1**2 == H1*E1 + E1*H1 == Matrix.zeros(4)
+v0 = Matrix.eye(4)[:, 0]
+assert Matrix.hstack(v0, H1*v0, E1*v0, H1*E1*v0).det() in (1, -1)
+print("Syzygy, z action and exterior algebra on the s-axis OK")
