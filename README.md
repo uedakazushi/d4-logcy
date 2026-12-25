@@ -1,6 +1,6 @@
 # d4-logcy
 
-2026-12-25 / v0.1　日本語研究草稿
+2026-12-25 / v0.2　日本語研究草稿（主稿 v0.1、ミラー稿 v0.2）
 
 最初に [研究方針](00_research_plan.md) と [作業指示](AGENTS.md) を読む。[研究ノート](01_research_notes.md) は外部入力と未解決箇所の照合用。[research-hub](https://github.com/uedakazushi/research-hub) から再開できる。現行資料はこのリポジトリの main で管理する。
 
@@ -23,7 +23,13 @@
 
 これは系列を決める。個々の同型類については主稿第1節と定理3.1のパラメータの有限同一視を使う。網羅性は [sl2-logcy の引用版](https://github.com/uedakazushi/sl2-logcy/tree/10da851b039407141fcb0cd030d8a07874f34e17/papers) の模型・周期等を入力とする。具体式の整数交叉形式はこの網羅性に依存しない。
 
-X₆ と X₅ の全 wrapped HMS の証明案は [sl2-logcy-mirror の引用版](https://github.com/uedakazushi/sl2-logcy-mirror/tree/7073d56d6675b76b8344601a4064e1e477a718e4/papers) にある。V_y, V_z のミラー構成は未決。ミラー稿の二曲面の必要条件と、負巡回ホモロジーの仮定3.7を使う非同値性を区別する。両稿とも独立査読、形式検証、先取性の判定は未了。
+X₆ と X₅ の全 wrapped HMS の証明案は [sl2-logcy-mirror の引用版](https://github.com/uedakazushi/sl2-logcy-mirror/tree/7073d56d6675b76b8344601a4064e1e477a718e4/papers) にある。両稿とも独立査読、形式検証、先取性の判定は未了。
+
+## 種数二の全 wrapped 圏
+
+- [第4節](papers/sections/mirror/torus.tex) の定理4.5で、V_y と V_z は整数次数付き ℂ 線形 dg 森田非同値となる。完全トーラスと正の同変理論で負巡回から周期的巡回への非消滅を証明し、固有対象全体の Euler 形式の基本因子を (1,2) と (1,1) に決める。以下の全圏の記述や他稿の HMS には依存しない。
+- [第5節](papers/sections/mirror/handles.tex) と [両端の直交性](papers/sections/mirror/ends.tex) に十一余芯、両端の核と中央の商の証明案がある。定理7.6で全圏を二つの同じ圏 C(Q) の C(M) 上のホモトピーファイバー積として表す。二つの制限の対応が系列に依存する。
+- [第6節](papers/sections/mirror/candidate.tex) で二つのミラー候補 Y_y, Y_z を構成する。[第7節](papers/sections/mirror/bridge.tex) は McKay 対応と局所化、[定理7.4](papers/sections/mirror/transition.tex) は重みを反転する貼り合わせの分類を扱う。**全 wrapped HMS は予想6.5**。被覆変換と指標捩りの同定、中央への制限、中心と標識付き傾斜束での遷移の確認が残る。
 
 ## 再現
 
@@ -33,10 +39,11 @@ X₆ と X₅ の全 wrapped HMS の証明案は [sl2-logcy-mirror の引用版]
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/d4-logcy.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/d4-logcy-mirror.tex"
 python3 computations/check.py
+python3 computations/check_mirror.py
 ```
 
 両稿一括なら `latexmk -norc -r "$PWD/.latexmkrc"`。VS Code ではこのディレクトリを開き、LaTeX Workshop の最初のレシピを使う。PDF と SyncTeX は共に `build/` へ出力する。生成物は Git 管理外。引用先を取得しなくても組版・計算可能。
 
-[検算コード](computations/check.py) はグレブナー基底による臨界長 6,6,7,7、d 方向の二つの判別式と単根性、端の極の組合せ、解消の局所係数、復元の四次式、交叉行列の Smith 標準形を調べる。検算は一般の分類定理や解析的比較を証明するものではない。検査を有効にするため Python の最適化オプションを外す。
+[検算コード](computations/check.py) はグレブナー基底による臨界長 6,6,7,7、d 方向の二つの判別式と単根性、端の極の組合せ、解消の局所係数、復元の四次式、交叉行列の Smith 標準形を調べる。[ミラー側の検算](computations/check_mirror.py) はトーラスへの極限、内外交換、平方完成、標本での六単根、二次拡大、貼り合わせの逆・Jacobian、交点行列の基本因子、Vieta 対合を調べる。検算は一般の分類定理や解析的比較を証明するものではない。検査を有効にするため Python の最適化オプションを外す。
 
-2026-12-25 に両稿を上記レシピ相当で組版（主稿15頁、ミラー稿11頁）。未定義参照・引用、組版ログの行幅超過、欠落文字なし。SyncTeX の圧縮ファイル、VS Code 設定の JSON、検算の実行を確認した。VS Code の画面操作は未実施。
+2026-12-25 に両稿を上記レシピ相当で組版（主稿15頁、ミラー稿35頁）。未定義参照・引用、組版ログの行幅超過、欠落文字なし。SyncTeX の圧縮ファイル、VS Code 設定の JSON、検算の実行を確認した。VS Code の画面操作は未実施。

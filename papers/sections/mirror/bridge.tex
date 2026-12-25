@@ -1,0 +1,393 @@
+% !TeX root = ../../d4-logcy-mirror.tex
+\section{二つの開集合上の比較と全圏への貼り合わせ}\label{sec:bridge}
+
+$W$ をアフィン図表 $U_0$ の二段の解消とする。
+二つの $Y_\theta$ は同じ $W$ の二つのコピーを
+$U=W|_{\lambda\ne0}$ 上で貼ったものである。
+本節では予想\ref{conj:candidate-hms}のうち二つの制限に適合する形を局所的な問題に帰着する。
+
+\subsection{トーラスと一端を除く商}
+$H=pA-E$ と書く。$W$ で $pEH\ne0$ とすると
+\[
+ A=(H+E)/p,\qquad \lambda=\frac{(H+E)^2+Ep^4}{p^2EH}.
+\]
+従ってこの開集合は $(p,E,H)$ を座標とする三次元トーラスである。
+式\eqref{eq:candidate-chart}の左辺から右辺を引いた式の $\lambda$ 微分は $-EH$ で、
+留数は符号を除き $d\log p\wedge d\log E\wedge d\log H$ となる。
+三座標の重みは $(-1,-4,-4)$ で原始的である。
+定理\ref{th:torus-chart}と同様に、この開集合に制限すると点層の
+Euler 汎関数は階数の負になる。ただし二つのトーラスの同定は未決である。
+
+$F=F_\infty$ を無限遠ファイバーとする。第二図表の座標をここでは
+$(\lambda,p,A,E)$ と書き、端を $\lambda=0$ とする。
+$F$ は被約な Cartier 因子である。これは命題\ref{prop:candidate-betti}の
+局所式と、一般点での重複度が一であることから分かる。
+$N_1$ を $E$ 図表の $\alpha=\beta=0$、$N_2$ を $F$ 内の $A=E=0$ の狭義変換とする。
+これらは $E,p$ をそれぞれ座標とする交わらない二本の閉じたアフィン直線である。
+$\Perf_F$ は台が集合として $F$ に含まれる完全複体の圏とする。
+
+\begin{theorem}\label{th:three-kernel}
+両方の $Y_\theta$ に対し
+\[
+ \Perf_F(Y_\theta)=
+ \operatorname{thick}(\mathcal O_{N_1},\mathcal O_{N_2},\mathcal O_F),
+ \qquad
+ (\Perf(Y_\theta)/\Perf_F(Y_\theta))^\natural\simeq\Perf(W).
+\]
+定理\ref{th:candidate-euler}の六つの数値類による評価で、
+核の像は $\mathcal O_{f_1},\mathcal O_{f_2},\mathcal O_{\mathrm{pt}}$
+の零化部分格子に等しく、表示した三対象の像がその整数基底になる。
+\end{theorem}
+\begin{proof}
+まず $P,Q$ を完全複体とすれば
+\[
+ \Hom^*_{W}(P|_W,Q|_W)=
+   \varinjlim_{m\ge0}\Hom^*_{Y_\theta}(P,Q(mF)).
+\]
+有限アフィン被覆の \v{C}ech 複体で局所方程式を逆にすればよい。
+台を持つ完全複体上では標準切断の十分高い冪が零射となる
+（定理\ref{th:support}の証明と同じ）。
+従って $Q\to Q(mF)$ は商の計算で余終である。
+実際、錐が核にある $Q\to Q'$ に対し、その錐のシフトからの射を
+標準切断の冪で殺せば $Q\to Q(mF)$ は $Q'$ を経由する。
+二つの延長の差も同じ方法で殺せる。
+これで完全忠実性を得る。開集合上の連接層は全空間上の連接層へ延長でき、
+両方とも正則なので、打ち切りにより生成性が分かる。
+
+核の生成を示す。$F$ のイデアルで濾過すれば $F$ 上の連接層の押し出しを扱えばよい。
+$\nu:S\to F$ を正規化とし、命題\ref{prop:candidate-betti}の記号
+$(p,z_0)$ を用いる。$S$ は平面を原点で吹き、
+次に $p=0$ の狭義変換と例外曲線の交点を吹いたものである。
+$P_1$ を最初の例外曲線の狭義変換、$P_2$ を次の例外曲線、
+$M_1,M_2$ をそれぞれ $p=0,z_0=0$ の狭義変換とする。
+$M_1$ は $N_1$ へ $E=-z_0^2$ で、$M_2$ は $N_2$ へ同型に写る。
+また
+\[
+ 0\to\mathcal O_F\to\nu_*\mathcal O_S\to\mathcal O_{N_1}\to0 .
+\]
+実際、$E$ 図表上で
+$\C[\beta,z_0^2,\beta z_0]\subset\C[\beta,z_0]$
+の商は $z_0\C[z_0^2]$ である。従って三対象から
+$\mathcal O_S,\mathcal O_{M_1},\mathcal O_{M_2}$ の押し出しが得られる。
+
+この三層が $S$ 上で生成することを示す。$R=P_1+P_2$ と置くと
+\[
+ \operatorname{div}(z_0)=M_2+R,\qquad
+ \operatorname{div}(p)=M_1+R+P_2 .
+\]
+乗法の錐から二つの主因子の構造層を得る。
+$M_2$ への制限の核は $\mathcal O_R(-M_2)$、
+$M_1$ への制限の核は $\mathcal O_{R+P_2}(-M_1)$ である。後者について
+\[
+ 0\to\mathcal O_R(-M_1-P_2)\to\mathcal O_{R+P_2}(-M_1)
+       \to\mathcal O_{P_2}(-1)\to0
+\]
+を使う。左項は二成分上の次数が $(-1,0)$ であり、
+$R$ は二本の射影直線の木なので $\mathcal O_R(-M_2)$ と同型である。
+これは最初の吹き上げの例外曲線上の $\mathcal O(-1)$ の導来引き戻しでもある。
+実際、その曲線の局所方程式は引き戻し後も非零因子である。
+
+滑らかな曲面の一点の吹き上げでは、底からの導来引き戻しと
+例外直線上の $\mathcal O(-1)$ で生成できる。
+中心の点層の Koszul 解消を引き戻すと、零次に例外直線の構造層、
+次数 $-1$ に二つの斉次座標の関係から $\mathcal O(-1)$ が出る。
+従ってこの直線上の全連接層が得られる。任意の対象について
+導来押し出しを引き戻したものからの随伴射の錐はこの直線上に台を持つので、
+イデアルの冪で濾過すればよい。これを二度使い、平面上では構造層が生成することを使う。
+よって $\nu_*$ の像を全て得た。$F$ 上の任意の連接層 $\mathcal M$ に対し、
+$\mathcal M\to\nu_*\nu^*\mathcal M$ の核と余核は $N_1$ に台を持つ。
+直線の構造層と冪濾過でこれらも得られ、生成が従う。
+
+最後に $f_1,f_2$ と点は $F$ の外に選べる。
+$N_1$ は $E=0$ で $D_1$ を、$N_2$ は $b_1=0$ で $D_2$ を
+各々一度横断し、他の面に会わない。$C$ は $F$ と一点で横断する。
+ゆえに行を $D_1,D_2,C$、列を $N_1,N_2,F$ の構造層とする Euler 行列は
+\[
+ \begin{pmatrix}-1&0&*\\0&-1&*\\0&0&1\end{pmatrix}.
+\]
+定理\ref{th:candidate-euler}と同じ Riemann--Roch 計算であり、
+三対象の像は整数上でも全零化部分を張る。
+\end{proof}
+
+特に、命題\ref{prop:three-primitive}の等方部分格子に対応する階数三の
+等方部分格子が得られた。これは三つの余芯が個別に上記三層に対応することを意味しない。
+
+\subsection{共通図表と二重被覆の指標}
+$\iota(\lambda,p,A,E)=(\lambda,-p,-A,E)$ は二つの吹き上げの中心を保つ。
+$G=\langle\iota\rangle$ とし、$\Perf_G(W)$ を同変完全複体の圏とする。
+\begin{theorem}\label{th:mckay}
+$\Perf_G(W)$ は $\operatorname{Spec}R_\star$ 上のファイバー次元一以下の
+射影的クレパント解消の完全圏と $R_\star$ 線形に同値である。
+この性質を満たす解消はどれを使ってもよい。
+\end{theorem}
+\begin{proof}
+$U_0/G=\operatorname{Spec}R_\star$ である。実際、不変環の生成元
+$\lambda,E,p^2,pA,A^2$ は第\ref{sec:candidate}節の $s,h,e,z$ で書ける。
+$A^2=E(\lambda h-e),\ 2pA=z+e(\lambda h-e)$ を使う。
+二重被覆の式は既に確認し、次元が同じで $R_\star$ は整なので関係式も尽きる。
+特に $R_\star$ は正規な三次元 Gorenstein 整域である。
+
+$W^G$ は交わらない三本のアフィン直線である。
+第一の吹き上げの $E$ 図表では $\alpha,\beta$ が符号を変え、
+固定条件は $\alpha=\beta=\lambda=0$ となる。
+第二の例外面では
+$[e_1:a_1:b_1]\mapsto[-e_1:a_1:-b_1]$ なので固定点は
+$[1:0:0],[0:0:1]$ の二つの切断だけである。
+この二図表の記述で十分なのは、第一の例外面で $E$ 方向が零なら
+$A$ 方向も零で、第二の中心に入るためである。
+例外面外でも $p=A=0$ なら $\lambda E^2=0$ である。
+第一の直線は $h$ 軸に、残りの二本は $s$ 軸に各々同型に写る。
+
+留数体積形式は不変である。
+Bridgeland--King--Reid \cite[Theorem 1.2]{BKR} を滑らかな準射影三次元多様体
+$W$ に適用すると、$G$-Hilbert スキーム $J$ が $W/G$ の
+クレパント解消となり、普遍族による積分変換が
+$\Perf(J)\simeq\Perf_G(W)$ を与える。
+$W/G\to\operatorname{Spec}R_\star$ は射影的である。
+実際、固有性は有限全射 $W\to W/G$ により降下し、有限群商は準射影的である
+（豊富束とその引き戻しのテンソル積の十分な冪が降下する）。
+$G$-Hilbert 射も射影的である。商への射は有限で、各軌道上の $G$-クラスターの
+座標環はこの有限代数の階数二の商であり、イデアル条件と正則表現条件は
+相対 Grassmann 多様体の閉条件となる。
+合成は双有理で、$W/G$ に降りる体積形式が余次元一で零も極も持たないので
+クレパントである。ここで $R_\star$ 上の標準形式との比は
+正規底の余次元一で単元だから底の大域単元である。
+$W/G$ までのファイバー次元は高々一である。
+固定曲線上では横断方向が $(-1,-1)$ の作用なので商は局所的に $A_1$ と
+曲線との積で、解消は各点に射影直線を挿入する。
+実際、長さ二の固定点上の $G$-クラスターは符号表現の二方向の一次元商で決まる。
+固定曲線は底の各点の上に有限個の点しか持たない。
+従って合成でもファイバー次元は高々一である。
+
+任意のこのような解消 $f$ について、クレパント性と
+Grauert--Riemenschneider 消滅より $\mathbf Rf_*\mathcal O=\mathcal O$ である。
+Van den Bergh \cite[Corollaries 3.2.8, 3.2.11]{VdB} の傾斜束から
+非可換クレパント解消を得る。底は体上有限生成で等余次元なので
+Iyama--Wemyss \cite[Theorem 1.5, \S3]{IW} によってこれらの代数は導来同値である。
+傾斜加群は底上の Hom で与えられ、これと上記の積分変換はいずれも
+$R_\star$ 線形な導来関手であり、完全圏の dg 森田同値を与える。
+\end{proof}
+
+\begin{corollary}\label{cor:deck}
+系\ref{cor:cover-six}の $X_6$ に対し、整数次数付き dg 森田同値
+\[
+ \Phi:\mathcal C(X_6)\simeq \Perf_G(W)
+\]
+があり、被覆変換と非自明指標による捩りを、その二乗の自明化を含めて
+ホモトピー整合的に同一視すると仮定する。
+このとき $\mathcal C(Q)\simeq\Perf(W)$ である。
+\end{corollary}
+\begin{proof}
+標数零での対合による同変化を使う。
+被覆側では系\ref{cor:cover-six}の生成元が二つずつ交換される。
+各対の直和に交換の同変構造を入れると、同変圏の生成元を得る。
+実際、任意の同変対象は忘却後の対象を誘導したものの直和因子である。
+単位と余単位の合成を群の位数で割れば分裂が得られる。
+これら生成元間の射は不変部分で計算できる。
+誘導の随伴により一方の持ち上げから二つの終対象への射を取り、
+残りの成分を群作用で補う記述であり、系\ref{cor:cover-six}の多角形計算と一致する。
+よって同変化は $\mathcal C(Q)$ を与える。
+
+他方、$\Perf_G(W)$ を指標捩りで再び同変化した圏は $\Perf(W)$ となる。
+具体的には、$E\in\Perf(W)$ に $E\oplus\iota^*E$ を対応させる。
+第一の同変構造は交換、第二の同変構造は対角成分 $1,-1$ である。
+二重の不変射は対角射で、第二成分は第一成分の引き戻しに決まる。
+この計算は導来射にも使える。有限群の平均で不変部分が完全関手だからである。
+また二度の誘導で得る対象はこの形の直和になる。
+実際、第二の誘導は指標を捩ったものとの直和であり、
+交換の固有空間に分ければ、第一の作用が二つの空間を交換する。
+二度の誘導の像は上記の分裂で生成するので結論を得る。
+\end{proof}
+
+定理\ref{th:mckay}により、\cite[定理21.41、24.4]{SLM}の同値案から
+非同変の $\Phi$ を作れる。同稿の同値を仮定しても指標との整合性は残る。
+とくに中心への作用の一致だけから関手の同型を推論してはいけない。
+
+\input{sections/mirror/transition}
+
+\subsection{直交する二つの核からの復元}
+以下のファイバー積は安定圏のホモトピーファイバー積で取る。
+$\mathcal A$ を小さい冪等完備な安定圏、$\mathcal K_+,\mathcal K_-$ を
+二つの厚い部分圏とする。それぞれで割り冪等完備化したものを
+$\mathcal A_+,\mathcal A_-$、両方で割り冪等完備化したものを
+$\mathcal A_*$ と書く。
+
+\begin{lemma}\label{lem:pullback}
+二つの部分圏が両方向に全次数で直交すれば自然な関手
+\[
+ \mathcal A\longrightarrow\mathcal A_+\times_{\mathcal A_*}\mathcal A_-
+\]
+は同値である。
+\end{lemma}
+\begin{proof}
+$\mathcal D=\operatorname{Ind}(\mathcal A)$ で考える。
+各商の Ind 圏は、対応する核からの射が全て零である局所対象の充満部分圏と同一視する。
+実際、Ind 化した核はその生成元で局所化生成され、Ind 化した商はこれを殺す
+余極限を保つ普遍的な関手で得られる
+\cite[Propositions 5.13, 5.14]{BGT}。
+局所化と右随伴の合成を $L_+,L_-,L_*$ と書く。
+生成元のコンパクト性により局所対象はフィルター付き余極限で閉じている。
+$A\to L_+ A$ のファイバーは $\mathcal K_+$ で局所化生成されるので
+$\mathcal K_-$ からの射がない。従って $L_+$ は $-$ 側の局所対象を保つ。
+逆も同じであり、普遍性から $L_+L_-=L_*=L_-L_+$ が自然に成り立つ。
+
+両方の核の共通部分は零である。一方の核に入るものは他方で局所的だからである。
+従って $A\to L_+A\times_{L_*A}L_-A$ は二つの完全な局所化のそれぞれで
+同型になることから同型である。逆に二つの局所対象に共通の局所化の
+同一視を与えたとき、$\mathcal D$ でその引き戻しを取れば、
+各局所化を施して元の二つが得られる。これで大きな圏の同値を得る。
+
+局所化はコンパクト対象を保つ。右随伴がフィルター付き余極限を保つからである。
+逆に両成分がコンパクトなら、貼った対象からの写像スペクトルは
+二成分および共通の局所化での写像スペクトルの有限極限となるので、
+フィルター付き余極限と可換である。従ってコンパクト対象に制限できる。
+\end{proof}
+
+\begin{theorem}\label{th:glue}
+両系列について
+\[
+ \mathcal C(V_\theta)\simeq
+ \mathcal C(Q)\times_{\mathcal C(M)}\mathcal C(Q)
+\]
+が成り立つ。二つの矢印は、定理\ref{th:ends-orthogonal}の
+一方の三余芯による商から、系\ref{cor:middle}の六余芯による商への関手である。
+また次の二条件を満たせば予想\ref{conj:candidate-hms}が成り立つ。
+\begin{enumerate}
+\item 二つの $\mathcal C(Q)$ をそれぞれ $\Perf(W)$ と同一視し、
+$\mathcal C(M)$ への商の核が各々 $\lambda=0$ に台を持つ部分圏に対応する。
+\item このとき共通の商を二通りに $\Perf(U)$ と同一視する遷移が、
+重みを反転する代数的同型による引き戻しに自然同値となる。
+ここでは図表上の同値を選び直してよく、遷移の一致はdg 関手の間で要求する。
+\end{enumerate}
+どちらの幾何的貼り合わせを使うかは、二条件の中で指定する必要がない。
+\end{theorem}
+\begin{proof}
+二つの三余芯で生成される部分圏は定理\ref{th:ends-orthogonal}で直交する。
+従って補題\ref{lem:pullback}から第一の同値を得る。
+一方で $Y_\eta$ の二つの端のファイバーは交わらず、
+そこに台を持つ部分圏も両方向に直交する。
+各々と両方による商は定理\ref{th:three-kernel}の証明で
+それぞれ二つの $\Perf(W)$ と $\Perf(U)$ となる。
+よって上と同じ補題から $\Perf(Y_\eta)$ はその引き戻しである。
+二条件の下で定理\ref{th:transition}により、ある $\eta=y,z$ について
+両側の図式が同値になる。従って全圏も同値である。
+定理\ref{prop:sphere-numerical}と定理\ref{th:candidate-euler}の基本因子を
+比較すれば $\eta=\theta$ が強制される。
+\end{proof}
+
+第一条件の台の検査は各図表で中心の函数 $\lambda$ の冪零性を使える。
+実際、$W$ の完全複体で $\lambda$ が冪零に作用することは
+$\lambda=0$ に台を持つことと同値である。
+ただし余芯上で冪零性を示しただけでは核の包含しか得られない。
+逆の包含には、例えば定理\ref{th:three-kernel}の三対象を局所図表で生成すればよい。
+第二条件では中心の同型を定理\ref{th:transition}で規格化した後にも、
+中心に自明に作用する自己同値が残り得る。
+この二条件は未証明であり、全 wrapped HMS はなお予想である。
+
+\subsection{中心と一つの標識付き生成元による判定}
+ここで定理\ref{th:glue}の二条件を検証するために必要な計算を絞る。
+$R_0=\Gamma(U_0,\mathcal O),\ R=R_0[1/\lambda]$ と置く。
+$W\to U_0$ はファイバー次元一以下の射影的クレパント解消である。
+定理\ref{th:mckay}と同じ Van den Bergh の構成で、
+$\mathcal O_W$ を一つの指定された直和因子に持つ傾斜束 $T$ を取る。
+$T_U=T|_U$ はやはり傾斜生成元で、$\Lambda=\operatorname{End}(T_U)$ は
+$R$ の非可換クレパント解消である。実際、局所化で高次自己射の消滅は保たれ、
+開制限が商なので生成も保たれる。以下で中心とは $HH^0$ を表す。
+
+\begin{proposition}\label{prop:finite-quotient}
+$q:\Perf(W)\longrightarrow\mathcal D$ を冪等完備化までの dg 商とし、
+$\mathcal D\ne0$ とする。次は同値である。
+\begin{enumerate}
+\item $q$ の核は $\lambda=0$ に台を持つ全ての完全複体からなる。
+\item $q(\lambda:T\to T)$ は可逆であり、$\Hom^*_{\mathcal D}(qT,qT)$ は総次数で
+$R$ 上有限生成である。ここで $R_0$ の作用は第一変数から取り、
+$\lambda$ を逆にする。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+第一条件からは開制限と $\Lambda$ の有限生成性で従う。
+逆に、$\lambda$ が同型になる対象は厚い部分圏をなすので、
+第二条件の下で $q$ は全ての対象上で $\lambda$ を逆にする。
+台を持つ対象上で $\lambda$ は冪零だから $q$ は
+$\bar q:\Perf(U)\to\mathcal D$ を経由し、後者も商である。
+
+Ind 圏上の $\bar q$ の右随伴は完全忠実である。
+$\Perf(U)=\Perf(\Lambda)$ として、その $qT$ における値は
+$\mathbf R\Hom(qT,qT)$ を右 $\Lambda$ 加群としたものである。
+仮定よりコホモロジーは有界で有限生成、$\Lambda$ は Noether 環で
+有限大域次元だからこの値は完全である。
+$qT$ が生成するので右随伴はコンパクト対象に制限する。
+
+こうして得た半直交分解は直交分解である。
+この点は \cite[Lemma 5.13]{Pomerleano} の状況であり、ここでは直接に示せる。
+$\Lambda$ は極大 Cohen--Macaulay で $R$ は Gorenstein なので
+$\mathbf R\Hom_R(\Lambda,R)=\Hom_R(\Lambda,R)$ である。
+これはトレース対で $\Lambda$ と双加群同型になる。
+実際、余次元一では自由加群の行列環であり、両辺とも反射的なので
+この同型は延びる。従って任意の完全右加群 $P,Q$ に対して
+\[
+ \mathbf R\Hom_R(\mathbf R\Hom_\Lambda(P,Q),R)
+       \simeq \mathbf R\Hom_\Lambda(Q,P)
+\]
+となる。自由加群から有限複体と直和因子に拡張すればよい。
+従って一方向の直交性で十分である。
+非自明な直交分解ならば正則加群の分解への射影が中心の非自明な冪等元を与える。
+しかし中心 $R$ は整域で、$\mathcal D\ne0$ だから核は零である。
+\end{proof}
+
+\begin{lemma}\label{lem:marked-tilt}
+$A=\operatorname{End}_B(N)$ が正規整域 $B$ 上の非可換クレパント解消で
+$N=B\oplus N'$ とし、$e\in A$ を指定した $B$ への射影とする。
+$\Perf(A)$ の dg 自己同値で、中心に恒等に作用し、
+右加群の対 $(A,eA)$ をそれぞれ同型に保つものは恒等関手に自然同値である。
+\end{lemma}
+\begin{proof}
+正則加群の像を同一視すると自己同値の双加群は零次にしかコホモロジーを持たず、
+双加群としても零次コホモロジーに擬同型である。従って左作用を
+$B$ 代数自己同型 $\alpha$ で捩ったものになる。
+第二の条件から $\alpha(e)A\simeq eA$ である。
+この同型と $\alpha:Ae\to A\alpha(e)$ から
+\[
+ Ae\longrightarrow A\alpha(e)
+   =\Hom_A(\alpha(e)A,A)\xrightarrow{\sim}\Hom_A(eA,A)=Ae
+\]
+が得られる。これは $B$ 線型な全単射 $g$ で、$g(av)=\alpha(a)g(v)$ となる。
+$Ae=N$、$A=\operatorname{End}_B(N)$ なので $g\in A^\times$、
+従って $\alpha$ は内部自己同型である。
+\end{proof}
+
+\begin{corollary}\label{cor:checks}
+定理\ref{th:glue}において、各図表の同値が得られたとする。
+第一条件は命題\ref{prop:finite-quotient}の第二条件で置き換えられる。
+このとき遷移 $\Xi$ が中心で重みを反転するとし、同じ中心作用を与える
+定理\ref{th:transition}の同型の引き戻しを $\varphi^*$ とする。
+第二条件を得るには
+\[
+ \Xi(T_U)\simeq\varphi^*T_U,\qquad
+ \Xi(\mathcal O_U)\simeq\mathcal O_U
+\]
+を対象として示せば十分である。
+\end{corollary}
+\begin{proof}
+$\mathcal C(M)\ne0$ である。実際、積の被覆上では
+$S_a$ の実二球面（補題\ref{lem:five-fricke}の小さい実成分）と零切断の積が
+非零である。実二球面では実構造により原始形式が消え、次数も取れる。
+被覆上の余芯の直和の恒等射は不変であり、
+系\ref{cor:cover-six}と同じ引き戻しの議論で下の圏も非零である。
+あとは $\Lambda=\operatorname{End}_R(\Gamma(U,T_U))$ に
+補題\ref{lem:marked-tilt}を適用すればよい。
+\end{proof}
+
+同じ判定は系\ref{cor:deck}の整合性にも使える。
+非同変の $\Phi$ を固定し、被覆変換を移した関手と指標捩りとの差が、
+中心 $R_\star$ に恒等に作用し、定理\ref{th:mckay}から得た
+非可換クレパント解消の上記の対を保つとする。このとき二関手は自然同値であり、
+その同値を二乗の自明化と整合するように選べる。
+実際、自然同値を二回施したときのずれは中心の単元である。
+$R_\star^\times\subset R_0^\times=\C^\times$ は
+定理\ref{th:transition}の単元計算と $\lambda=0$ での可逆性から分かる。
+従ってスカラーの平方根で補正できる。
+さらに通常の代数の対角双加群には負次数の自己射がないので、
+同値関手間の自然同型の空間は離散的であり、高次の整合性の障害はない。
+この判定により関手の比較を中心と指定した二対象の比較に帰着できる。
+肝心の Floer 理論側での対象の同定と有限生成性の確認は残っている。

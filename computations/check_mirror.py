@@ -6,7 +6,7 @@ These identities and examples do not check a Floer or categorical equivalence.
 from itertools import combinations
 from math import gcd
 
-from sympy import (Matrix, Poly, Rational, ZZ, cancel, diff, resultant,
+from sympy import (Matrix, Poly, Rational, ZZ, cancel, diff, reduced, resultant,
                    symbols)
 from sympy.matrices.normalforms import smith_normal_form
 
@@ -92,3 +92,29 @@ for twist in (False, True):
         diag = smith_normal_form(form, domain=ZZ).diagonal()
         assert [abs(v) for v in diag] == [1, 1, elementary[1], elementary[1], 0, 0]
     print("z" if twist else "y", "double cover and transition OK, minors", minors)
+
+# The three lifts in the transition theorem, on the entire affine chart.
+def vieta(i, l, p, A, E):
+    B = l*p*A-p**2-l*E
+    return ((l, l*A-p, A, E),
+            (l, p, p*B-A, p**2*B-2*p*A+E),
+            (l, p, l*p*E-A, E))[i]
+
+
+def invariants(l, p, A, E):
+    return (l*p**2, l**2*E, l*(l*p*A-p**2-l*E))
+
+
+
+for i in range(3):
+    out = vieta(i, *coords)
+    zero(equation(*out)-equation(*coords))
+    for a0, a1 in zip(vieta(i, *out), coords):
+        zero(a0-a1)
+    xyz = list(invariants(*coords))
+    j, k = [r for r in range(3) if r != i]
+    xyz[i] = xyz[j]*xyz[k]-2*(xyz[j]+xyz[k])-xyz[i]
+    for value, target in zip(invariants(*out), xyz):
+        assert reduced((value-target).expand(), [equation(*coords).expand()],
+                       A, p, E, l)[1] == 0
+print("Three involutive Vieta lifts OK")

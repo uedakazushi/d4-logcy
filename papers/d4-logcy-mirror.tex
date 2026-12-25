@@ -13,7 +13,8 @@ Fricke 曲面を一般ファイバーとする三つの族について、ミラ�
 種数二の二系列では第三ホモロジーの整数基底を完全球面で実現し、
 滑らかな三次元ミラーの同じファイバーに二つ以上の固有曲面が必要となることを示す。
 完全トーラスへの制限を使って、二系列の全 wrapped 深谷圏が整数次数付きで森田同値でないことを示す。
-さらに両系列の共通の商を構成し、ミラー候補を与える。
+さらに両端の余芯の直交性から全圏を二つの局所化のファイバー積で表し、
+ミラー候補と局所的な比較条件を与える。
 \end{abstract}
 \tableofcontents
 \section{序論}
@@ -61,7 +62,20 @@ Li の marking 写像による単位元の障害を、トーラスへの制限�
 三つを除いた共通の商を示す。第\ref{sec:candidate}節では
 二通りの貼り合わせにより、整数 Euler 格子の違いを再現する
 二つの滑らかな三次元ミラー候補を構成する。
-候補との全圏同値は予想であり、本稿の結果の初出性も未確認である。
+両端の余芯を分離したまま余終な巻き付けを構成するのが定理\ref{th:ends-orthogonal}である。
+ここでは \cite[Lemma 3.29]{GPSfun} の余終性の判定を用いる。
+第\ref{sec:bridge}節では Bridgeland--King--Reid \cite{BKR} の三次元の
+McKay 対応により共通の図表を $X_6$ の比較先と結び、
+Cantat--Loray \cite{CantatLoray} の自己同型群の記述を使って
+重みを反転する代数的な貼り合わせを分類する。
+定理\ref{th:glue}は全 wrapped 圏を二つの商から復元する。
+この復元にはミラーに関する仮定はない。
+二つの局所的な比較条件から全 HMS が従い、どちらの貼り合わせになるかも
+整数 Euler 形式から一意に決まる。
+命題\ref{prop:finite-quotient}と系\ref{cor:checks}は残る比較を
+中心の作用、射の有限生成性と標識付き傾斜束の像で検査する方法を与える。
+比較条件自体は未証明であり、
+候補との全圏同値は予想である。本稿の結果の初出性も未確認である。
 
 \section{二つの補集合の間の局所化}
 \subsection{比較の入力}
@@ -204,7 +218,9 @@ $\operatorname{Pic}(\A^2)=0$ より結論を得る。
 \input{sections/mirror/spheres}
 \input{sections/mirror/torus}
 \input{sections/mirror/handles}
+\input{sections/mirror/ends}
 \input{sections/mirror/candidate}
+\input{sections/mirror/bridge}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}
