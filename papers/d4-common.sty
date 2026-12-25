@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{d4-common}[2026/12/25 v0.2]
+\ProvidesPackage{d4-common}[2026/12/25 v0.2.1]
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage[margin=25mm]{geometry}
 \usepackage{graphicx,booktabs}
@@ -20,6 +20,9 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{注意}
 \renewcommand{\proofname}{証明}
+% A proof is an amsthm list. Avoid sectioning commands (\paragraph) inside it,
+% especially immediately after \begin{proof}, where its label is still pending.
+\newcommand{\proofstep}[1]{\par\smallskip\noindent\textbf{#1}\quad\ignorespaces}
 
 
 \setlength{\emergencystretch}{2em}

@@ -1,6 +1,6 @@
 # D₄ 型の研究ノート
 
-2026-12-25 / v0.5
+2026-12-25 / v0.5.1
 
 [研究方針](00_research_plan.md) の課題に対応する照合箇所と、論文外で使う観察を置く。SL は [sl2-logcy v0.105](https://github.com/uedakazushi/sl2-logcy/tree/10da851b039407141fcb0cd030d8a07874f34e17/papers)、SLM は [sl2-logcy-mirror v0.22](https://github.com/uedakazushi/sl2-logcy-mirror/tree/7073d56d6675b76b8344601a4064e1e477a718e4/papers)。以下はこの版での番号である。
 
