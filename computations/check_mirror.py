@@ -1,0 +1,94 @@
+"""Exact checks for the mirror manuscript, sections 4–7 (2026-12-25 / v0.2).
+
+Run python3 computations/check_mirror.py with SymPy, without -O.
+These identities and examples do not check a Floer or categorical equivalence.
+"""
+from itertools import combinations
+from math import gcd
+
+from sympy import (Matrix, Poly, Rational, ZZ, cancel, diff, resultant,
+                   symbols)
+from sympy.matrices.normalforms import smith_normal_form
+
+
+def zero(expr):
+    assert cancel(expr) == 0, expr
+
+
+def squarefree(expr, x):
+    poly = Poly(expr, x)
+    assert poly.degree() == 6 and poly.gcd(poly.diff()).degree() == 0
+    assert poly.eval(0) != 0
+
+
+x, y, z, t, R, s, h, a, d = symbols("x y z t R sigma h a d")
+q = x**2 - a*x - d
+sample = {d: Rational(1, 100), a: Rational(1, 10**4), h: Rational(1, 10**10)}
+for theta in (y, z):
+    V = x*y*z + y**2 + z**2 - h*theta + t*(q-y)
+    scaled = V.subs({a: 1, h: 1, d: R**3}).subs(
+        {x: R*x, y: R*y, z: R*z}, simultaneous=True)
+    zero(scaled/R**3 - (x*y*z-t + (y**2+z**2+t*x**2)/R
+                         - (theta+t*(x+y))/R**2))
+    j, k = (y, z) if theta == y else (z, y)
+    reflected = V.subs({t: h**2/t, y: h*j/t, z: h*k/t}, simultaneous=True)
+    zero(reflected - h**2/t**2 * V)
+    b, c = (s+h/s, 0) if theta == y else (s, -h/s)
+    W = q + y**2 + z**2 - x*y*z - b*y - c*z
+    zero(V.subs({t: s**2, y: s*y, z: -s*z}, simultaneous=True)/s**2-W)
+    crit = {y: (2*b+x*c)/(4-x**2), z: (x*b+2*c)/(4-x**2)}
+    for v in (y, z):
+        zero(diff(W, v).subs(crit))
+    H = (x**2-4)*q + (2*h if theta == y else -h*x)
+    zero((x**2-4)*W.subs(crit) - H - s**2 - h**2/s**2)
+    H0 = H.subs(sample)
+    squarefree(resultant(diff(H0, x), t**2+H0*t+sample[h]**2, x), t)
+    branch = (q*((x**2-4)*q+4*h) if theta == y
+              else ((x-2)*q-h)*((x+2)*q-h))
+    squarefree(branch.subs(sample), x)
+    print(theta, "torus, reflection, quadratic reduction and sample sextics OK")
+
+l, p, A, E, H = symbols("lambda p A E H")
+coords = (l, p, A, E)
+
+
+def equation(l, p, A, E):
+    return A**2-E*(l*p*A-p**2-l*E)
+
+
+def glue(twist, l, p, A, E):
+    F = l**3*(l*p*A-p**2-l*E) if twist else l**4*E
+    return (1/l, l*p, l**3*A, F)
+
+
+P = p**2*(l*(p*A-E)-p**2)
+zero((2*p*A-P)**2-P*(P-4*(p*A-E))-4*p**2*equation(*coords))
+lt = ((H+E)**2+E*p**4)/(p**2*E*H)
+zero(equation(lt, p, (H+E)/p, E))
+zero(diff(equation(*coords), l) + E*(p*A-E))
+
+for twist in (False, True):
+    out = glue(twist, *coords)
+    zero(equation(*out) - l**6*equation(*coords))
+    zero(Matrix(out).jacobian(coords).det() - (1 if twist else -1)*l**6)
+    for u, v in zip(glue(twist, *out), coords):
+        zero(u-v)
+    m, q, D, F = out
+    X, Y, Z = l*p**2, l**2*E, l*(l*p*A-p**2-l*E)
+    zero(m*q**2-X)
+    zero(m**2*F-(Z if twist else Y))
+    zero(m*(m*q*D-q**2-m*F)-(Y if twist else Z))
+    zero((X+Y+Z)**2-X*Y*Z-l**4*p**2*equation(*coords))
+    pair = Matrix([[-2, 2, int(twist)], [1, -2, -2 if twist else -1]])
+    minors = [pair[:, [i, j]].det() for i, j in combinations(range(3), 2)]
+    elementary = [1, 1 if twist else 2]
+    assert gcd(*minors) == elementary[1]
+    assert [abs(v) for v in smith_normal_form(pair, domain=ZZ).diagonal()] == elementary
+    # Surface/surface entry is immaterial; try even and odd entries.
+    for c in (0, 1):
+        form = Matrix([[0, c], [-c, 0]]).row_join(-pair)
+        form = Matrix.diag(
+            form.col_join(pair.T.row_join(Matrix.zeros(3))), 0)
+        diag = smith_normal_form(form, domain=ZZ).diagonal()
+        assert [abs(v) for v in diag] == [1, 1, elementary[1], elementary[1], 0, 0]
+    print("z" if twist else "y", "double cover and transition OK, minors", minors)

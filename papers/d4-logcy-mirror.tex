@@ -4,7 +4,7 @@
 \title{\texorpdfstring{$D_4$}{D4} 型対数 Calabi--Yau 三次元多様体の\\
 wrapped 深谷圏とミラーの幾何}
 \author{}
-\date{\ddate}
+\date{2026年12月25日\quad v0.2（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -12,7 +12,8 @@ Fricke 曲面を一般ファイバーとする三つの族について、ミラ�
 二つの補集合を結ぶ局所化で、一つの余芯の台を有限生成加群の写像から判定する。
 種数二の二系列では第三ホモロジーの整数基底を完全球面で実現し、
 滑らかな三次元ミラーの同じファイバーに二つ以上の固有曲面が必要となることを示す。
-さらに巡回ホモロジーの比較を明示して二系列の圏を区別する条件を与える。
+完全トーラスへの制限を使って、二系列の全 wrapped 深谷圏が整数次数付きで森田同値でないことを示す。
+さらに両系列の共通の商を構成し、ミラー候補を与える。
 \end{abstract}
 \tableofcontents
 \section{序論}
@@ -46,9 +47,21 @@ Ganatra--Pardon--Shende \cite[Proposition 11.2]{GPS} による。
 定理\ref{th:spheres}では交叉のグラフが連結な四つの球面を、
 定理\ref{th:sphere-basis}では整数基底を与える六つの球面を構成する。
 前者から得る固有曲面の制約には巡回ホモロジーの比較を使わない。
-後者から固有対象全体への拡張には Pomerleano \cite[Lemma 5.28]{Pomerleano} の比較と
-負巡回ホモロジーの条件を使う。種数二の場合のミラーの構成と全圏同値は未解決であり、
-本稿の結果の初出性も未確認である。
+後者を固有対象全体に拡張するには、Pomerleano \cite[Lemma 5.28]{Pomerleano} の
+周期的巡回ホモロジーの次元に加え、負巡回からの像の情報が要る。
+本稿では大きい $d$ で作る完全トーラスと、Ganatra の定数軌道の持ち上げ
+\cite[Corollary 6]{Ganatra}、Ritter \cite[Theorem 9.5]{RitterTQFT} および
+Li \cite[式(5.24)]{LiCY} の制限写像との可換性を使う。
+Li の marking 写像による単位元の障害を、トーラスへの制限で検出される
+任意の次数の類に適用するのが定理\ref{th:cyclic-detection}である。
+これにより固有対象の整数数値格子を決め、
+定理\ref{prop:sphere-numerical}で森田非同値性を得る。
+
+全圏の計算に向けて、定理\ref{th:eleven}では十一の余芯による生成と
+三つを除いた共通の商を示す。第\ref{sec:candidate}節では
+二通りの貼り合わせにより、整数 Euler 格子の違いを再現する
+二つの滑らかな三次元ミラー候補を構成する。
+候補との全圏同値は予想であり、本稿の結果の初出性も未確認である。
 
 \section{二つの補集合の間の局所化}
 \subsection{比較の入力}
@@ -189,6 +202,9 @@ $\operatorname{Pic}(\A^2)=0$ より結論を得る。
 両者を区別し、ここでは新たな Floer 計算による実モデルの検証は主張しない。
 
 \input{sections/mirror/spheres}
+\input{sections/mirror/torus}
+\input{sections/mirror/handles}
+\input{sections/mirror/candidate}
 \bibliographystyle{alpha}
 \bibliography{references}
 \end{document}
