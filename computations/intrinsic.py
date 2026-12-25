@@ -111,3 +111,35 @@ assert sp.cancel(sp.discriminant(F0/u**2,X)*u**5-64*(1-4*u)**4)==0
 assert all((2*i+j==0)==(i==0 and j==0)
            for i,j in product(range(-10,11),range(2)))
 print("OK: conductor normalization, quadratic transform, local width 5")
+
+# Sections 6 and 8. The three involutions include X5 at fixed t.
+from sympy import Matrix, Poly, discriminant, expand, symbols
+x, y, z, a, b, c, h, m, t, u, v, d, p = symbols("x y z a b c h m t u v d p")
+F = x**2 + y**2 + z**2 + x*y*z - a*x - b*y - (c+t)*z - h + m*t
+for w, w1 in [(x, a-y*z-x), (y, b-x*z-y), (z, c+t-x*y-z)]:
+    assert expand(F.subs(w, w1) - F) == 0
+    assert expand(w1.subs(w, w1) - w) == 0
+for i, j in product((-1, 1), repeat=2):
+    e = i*j
+    signs = {x: i*x, y: j*y, z: e*z, a: i*a, b: j*b, c: e*c, t: e*t, m: e*m}
+    assert expand(F.xreplace(signs) - F) == 0
+assert expand(F.xreplace({x: y, y: x, a: b, b: a}) - F) == 0
+
+form = Matrix([[2, x, -b], [x, 2, -c], [-b, -c, 2*(p*x**2-a*x-d)]])
+quartic = (x**2-4)*(p*x**2-a*x-d)+b**2+c**2-x*b*c
+assert expand(form.det()+2*quartic) == 0
+for e in (-1, 1):
+    assert expand(quartic.subs(x, 2*e)-(b-e*c)**2) == 0
+w1, w2 = symbols("w1 w2")
+g = (x-u)*(x-v)-(w1**2+w2**2)/2
+pair = ((x-u)**2-w1**2)*((x-v)**2-w2**2)
+assert Poly(expand(pair-g**2), x).degree() == 1
+# The standard pencils with one linear coefficient, all with m^2 != 4.
+samples = 0
+for M, A, B in product((-3, 0, 1, 3), range(3), range(3)):
+    model = quartic.subs({p: 1, a: A, b: B, c: t+1, d: 2-M*t})
+    disc = Poly(discriminant(model, x), t)
+    assert disc.degree() == 6
+    assert disc.LC() == 16*(4-M**2)**2
+    samples += 1
+print(f"Conic determinant and square completion OK, {samples} quartic discriminants OK")
