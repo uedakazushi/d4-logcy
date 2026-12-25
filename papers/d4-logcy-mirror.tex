@@ -1,0 +1,194 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{d4-common}
+\title{\texorpdfstring{$D_4$}{D4} 型対数 Calabi--Yau 三次元多様体の\\
+wrapped 深谷圏とミラーの幾何}
+\author{}
+\date{\ddate}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fricke 曲面を一般ファイバーとする三つの族について、ミラーに必要な幾何を比較する。
+二つの補集合を結ぶ局所化で、一つの余芯の台を有限生成加群の写像から判定する。
+種数二の二系列では第三ホモロジーの整数基底を完全球面で実現し、
+滑らかな三次元ミラーの同じファイバーに二つ以上の固有曲面が必要となることを示す。
+さらに巡回ホモロジーの比較を明示して二系列の圏を区別する条件を与える。
+\end{abstract}
+\tableofcontents
+\section{序論}
+$\C$ 上の標準アフィン完備化を取り、対数体積形式による整数次数付きで
+$\mathcal C(X)=\Perf\mathcal W(X)$ と書く。完全包は冪等完備化を含む。
+三つの族を $t\ne0,\ F_0=x^2+y^2+z^2+xyz$ として
+\begin{align*}
+ X_5&:\ F_0=ax+by+cz+d+t,\\
+ X_6&:\ F_0=ax+by+(c+t)z+h-mt,\\
+ V_\theta&:\ xyz+y^2+z^2-h\theta+t(x^2-ax-d-y)=0,\quad \theta=y,z
+\end{align*}
+とする。最初の二行は $t=0$ の曲面が滑らかで、
+第二行はさらに $m^2\ne4$ かつ
+$x^2+y^2+mxy-ax-by+m^2-cm-h$ の臨界値が非零とする。
+第三行は $h\ne0$ で式\eqref{eq:branch-spheres}の六次式が単根だけを持つものとする。
+このリストの網羅性に関する主稿 \cite{Dfour} の結果は以下には必要ない。
+
+\cite[定理21.41]{SLM} は $X_6$ の全 wrapped 圏を記述する証明案を与え、
+同稿の定理24.4、24.6と系24.7は $X_5$ への制限の問題を一つの余芯の台へ帰着する。
+同稿 v0.22 の定理24.24、注意24.25、系24.26には、
+実モデルへの移送と極小複体の計算により、特定の同値の下でこの余芯を平面の
+構造層のシフトへ送る証明案と、$SH^0(X_5)$ の環の同定がある。
+ここでは同値を固定したときにその結論を独立に検査するため、
+二つの切断の作用で台を判定し、さらに自己射の上界から対象を復元する。
+使用する Weinstein 部分領域についての制限の一般論は
+Ganatra--Pardon--Shende \cite[Proposition 11.2]{GPS} による。
+具体的なハンドルと同値の構成、特に解析的な比較の全検証は本稿には含めない。
+
+種数二の系列では、Khovanov--Seidel \cite[Lemma 6.12]{KS} の局所模型の球面を
+除く因子と交わらない場所に作り、モノドロミーと係数 $d$ の変化を使う。
+定理\ref{th:spheres}では交叉のグラフが連結な四つの球面を、
+定理\ref{th:sphere-basis}では整数基底を与える六つの球面を構成する。
+前者から得る固有曲面の制約には巡回ホモロジーの比較を使わない。
+後者から固有対象全体への拡張には Pomerleano \cite[Lemma 5.28]{Pomerleano} の比較と
+負巡回ホモロジーの条件を使う。種数二の場合のミラーの構成と全圏同値は未解決であり、
+本稿の結果の初出性も未確認である。
+
+\section{二つの補集合の間の局所化}
+\subsection{比較の入力}
+以下 $s,h,e,z$ はミラーの座標で、族のパラメータから独立である。
+\[
+ P=e(sh-e),\quad R_\star=\C[s,h,e,z]/(z^2-P(P-4h)),\quad
+ R_5=\C[s,w,x,y]/((sw-x-y)xy-w^2).
+\]
+\cite[定理24.4]{SLM}の解消 $Y=\widehat Z\to\operatorname{Spec}R_\star$ を使う。
+まず底で $(s,e)$ を吹いて二重被覆を正規化する。
+$s$ が生成する図表は $e=sx,\ h=x+y,\ z=s^2xy-2sw$ で $\operatorname{Spec}R_5$ となる。
+実際、代入すると関係式は $4s^2(w^2-(sw-x-y)xy)=0$ となる。
+他方は $s=e\tau,\ z=eb$ として
+\[
+ b^2=(\tau h-1)(e^2(\tau h-1)-4h)
+\]
+である。前者の補集合は $\tau=0,\ 4h=b^2-e^2$ の平面 $T$ である。
+$h$ 微分はここで非零で、残る解消の中心は $T$ に会わない。
+従って $Y\setminus T$ は $\operatorname{Spec}R_5$ のクレパント解消になる。
+
+以下の適用では \cite[定理21.41、24.4、24.6、系24.7]{SLM} の結論を仮定する。
+そこで構成した Weinstein 包含 $X_5$ 側から $X_6$ 側への指数三ハンドルの
+余芯を $D_{\mathrm{out}}$、同稿の同値を
+$\Psi\colon\mathcal C(X_6)\simeq\Perf(Y)$、$B=\Psi(D_{\mathrm{out}})$ とする。
+$X_5$ 側への制限の核はこの余芯で厚く生成され、
+開制限の核は $\mathcal O_T$ で厚く生成される。
+二つの核の対応は $\Supp B\subseteq T$ と同値である。
+ここで包含から等号への移行には余芯の数値類の原始性を、
+厚い生成には $T$ を含むアフィン近傍を用いる。
+包含が分かれば $\mathcal C(X_5)\simeq\Perf(Y\setminus T)$ が従う。
+
+\subsection{二つの切断による判定}
+$J=(s,e)\mathcal O_Y$ とする。最初の吹き上げにより $J$ は可逆であり、
+$s,e$ が与える二切断を $S,E\in H^0(Y,J)$ と書く。
+これらは共通零点を持たず、$V(S)=T$ である。
+$H$ を $\Perf(Y)$ の一つの分裂生成元、$B$ を任意の完全複体とし、
+\[
+ M_i=\Hom^*(H,B\otimes J^i)
+\]
+と置く。$Y$ はアフィン上射影的なので各 $M_i$ は有限個の次数の
+有限生成 $R_\star$ 加群である。切断とその誘導する写像を同じ記号で表す。
+
+\begin{theorem}\label{th:support}
+以下は同値である。
+\begin{enumerate}
+\item $\Supp B\subseteq T$。
+\item $E:M_0\to M_1$ が同型で、$E^{-1}S$ が $M_0$ 上冪零である。
+\item ある $n\ge1$ で、$E^n:M_0\to M_n$ が単射かつ
+$S^n:M_n\to M_{2n}$ が零である。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+第一条件なら $E$ は台上至る所で非零なので $B\to B\otimes J$ は同型である。
+$S$ の十分な冪は全コホモロジー層を殺す。
+実際、有限個のアフィン開集合で有限生成加群に帰着し、零化イデアルの根基を使えばよい。
+さらに冪を取れば導来圏での射も零になる。
+三角 $B'\to B\to B''$ で両端を殺す指数が $a,b$ なら、
+$S^b$ の $B$ での作用が $B'\otimes J^b$ を経由し、$S^{a+b}$ は零である。
+切断が直線束のテンソルと可換なので標準的な打ち切り三角による帰納法が使える。
+従って第二、第三条件が従う。
+
+第二条件なら $E$ の錐に $H$ からの全次数の射がないので錐は零である。
+従って台上で $E$ は消えない。実際、消える点での導来ファイバーを取れば
+零写像が同型となり、導来 Nakayama によりその点は台の外にある。
+$B$ 上の自己射 $f=E_B^{-1}S_B$ を考える。
+$\Hom^*(H,B)$ 上の後合成が冪零なら、同じ性質は
+$\Hom^*(K,B)$ について $K$ のシフト、直和因子、有限直和および錐で保たれる。
+錐では完全列により指数の和を使える。$K=B$ として恒等射に作用させれば
+$f$ は冪零である。点での導来ファイバーでは $f$ は数 $S/E$ による乗法なので、
+台上で $S=0$ を得る。
+
+最後に第三条件を仮定する。二切断の $n$ 乗の Koszul 列に $B$ をテンソルし
+$\Hom^*(H,-)$ を取ると、長完全列の一部は
+\[
+ M_0\xrightarrow{(-S^n,E^n)}M_n\oplus M_n
+       \xrightarrow{(E^n,S^n)} M_{2n}.
+\]
+任意の $v\in M_n$ に対し $(0,v)$ は第二の写像の核に入る。
+従って $E^n:M_0\to M_n$ は全射で、単射性と合わせて $S^n:M_0\to M_n$ は零である。
+生成性により $E_B^n$ は同型であり、上と同じファイバーの議論で
+$E_B$ も同型となる。よって第二条件が成立する。
+\end{proof}
+
+\begin{corollary}\label{cor:central}
+ある $n\ge1$ で $s^n\operatorname{id}_B=0$、かつ中心元 $e$ が
+$M_0,M_{2n}$ の双方上で単射に作用すれば $\Supp B\subseteq T$ である。
+\end{corollary}
+\begin{proof}
+$J^n\hookrightarrow\mathcal O_Y$ と $E^n$ の合成は $e^n$ である。
+また $e^n S^n=s^n E^n$ を $M_n\to M_{2n}$ で使えばよい。
+\end{proof}
+
+$B=\Psi(D_{\mathrm{out}})$ に対して、$M_i$ は
+$\Psi^{-1}(H\otimes J^{-i})$ から余芯への wrapped Floer 群である。
+この二切断の作用をまだ計算していない。中心の $s$ の冪零性だけでは足りない。
+実際、第一図表の $s=0$ 上の点層は $s$ で殺されるが $T$ の外にある。
+系\ref{cor:central}は十分条件であり、$T$ 上でも $e=0$ の点層では単射性が破れる。
+
+\subsection{自己射の上界からの復元}
+\begin{proposition}\label{prop:rigid}
+$\Supp B\subseteq T$ とし、$K_0(Y)$ で $[B]=\pm[\mathcal O_T]$、
+$[\mathcal O_T]$ は無限位数とする。このとき次は同値である。
+\begin{enumerate}
+\item $B$ は $\mathcal O_T$ のシフトである。
+\item 全ての $i>1$ で $\Hom^i(B,B)=0$ である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$T$ を含む $\tau h\ne1$ の第二図表はアフィンで、
+第一図表との共通部分では $x=1/\tau\ne0$ だから後の解消に影響されない
+\cite[系24.7の証明]{SLM}。台を持つ二対象の内部 Hom も $T$ に台を持ち、
+この開集合への制限は充満忠実である。従って第一条件なら
+平面の Cartier 因子としての長さ一の解消で第二条件が従う。
+
+逆に第二条件を仮定する。$T$ の一般点でのコホモロジー層の交代長を $m$ とすれば、
+$T$ のイデアルによる有限濾過と $K_0(T)=\Z$ によって
+$[B]=m[\mathcal O_T]$ である。従って $|m|=1$、台は $T$ 全体となる。
+前述のアフィン開集合で自己射を局所化できる。$T$ の任意の点で
+局所環上の極小自由複体を $[a,b]$ に取り、両端は零でないとする。
+次数 $b-a$ の自己射複体の最上項に入る微分は極大イデアルを法として零である。
+従って $b-a\le1$。台が真部分集合なので $b=a+1$ であり、
+二項の写像は商体上同型となるから単射である。唯一のコホモロジー層の次数は
+一般点でも同じなので全体で一定となる。
+
+この層を $\mathcal F$ とする。局所射影次元一より各点で
+$\operatorname{depth}\mathcal F=\dim\mathcal O_Y-1$（各局所環での次元）となり、
+埋め込まれた随伴素点はない。一般点で長さ一だから
+$\mathcal I_T\mathcal F$ は一般点で消え、従って全体で零である。
+$\mathcal F$ は滑らかな $T$ 上の極大 Cohen--Macaulay 層で、
+再び深さの公式で局所自由、一般階数一である。
+$\operatorname{Pic}(\A^2)=0$ より結論を得る。
+\end{proof}
+
+余芯への適用では $[B]$ の原始性と無限位数が
+\cite[定理24.6、系24.7]{SLM}での数値類の計算から従う。台の包含から上の
+濾過を使えば命題の $K_0$ 条件が揃う。この判定では自己射の積の決定は要らない。
+一方、同稿の注意24.25の経路では自己射の次数上界自体を省ける。
+両者を区別し、ここでは新たな Floer 計算による実モデルの検証は主張しない。
+
+\input{sections/mirror/spheres}
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

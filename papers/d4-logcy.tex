@@ -73,7 +73,7 @@ $N\le6$ の分類で臨界長の仮定を外せる。さらに $N=7$ では種�
 三点を除いた曲線を中心とする四次元族を得る（定理\ref{th:seven}）。
 臨界長の等式自体は $N=9$ まで続き、例\ref{ex:ten}で破れる。
 第二に、定理\ref{th:integral}の整数交叉形式は $N\le6$ の各系列を区別する。
-例えば $X_6$ を特徴付ける条件は $N=6$ かつ中間交叉形式が零という二つになる。
+
 第三に、定理\ref{th:degrees}で種数二曲線から元の式を復元する有限個の選択を記述する。
 
 個々の三次曲面に対する Cantat--Loray \cite[Theorem 3.1]{CantatLoray} は
@@ -92,6 +92,25 @@ Gross--Hacking--Keel \cite{GHK} と Friedman \cite[Theorems 3.14, 3.16]{Friedman
 \input{sections/algebraic/defect}
 \input{sections/algebraic/next}
 \input{sections/algebraic/integral}
+\begin{corollary}[開三次元多様体の認識]\label{cor:recognition}
+第\ref{sec:defect}節の仮定と入力、ならびに \cite[定理44.11]{SL} の下で
+$N\le7$ とする。このとき
+\[
+ \left(N,\ \rank_{\Q} I_U,\ \rank_{\mathbb F_2}(I_U\bmod 2)\right)
+\]
+は $X_5,X_6,V_y,V_z,V(c)$ のどの系列に属するかを決定する。
+ここで $I_U$ は $H_3(U,\Z)$ の交叉写像である。
+とくに $X_6$ に属するための必要十分条件は $N=6,\ I_U=0$ である。
+\end{corollary}
+\begin{proof}
+系\ref{cor:defect-small}と定理\ref{th:seven}でこの一覧が尽きる。
+定理\ref{th:integral}により上の三つ組は順に
+\[
+ (5,0,0),\quad(6,0,0),\quad(6,4,2),\quad(6,4,4),\quad(7,4,4)
+\]
+であり、互いに異なる。
+\end{proof}
+
 \input{sections/algebraic/moduli}
 
 \bibliographystyle{alpha}
