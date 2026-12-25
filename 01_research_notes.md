@@ -1,8 +1,8 @@
 # D₄ 型の研究ノート
 
-2026-12-25 / v0.6
+2026-12-25 / v0.7
 
-[研究方針](00_research_plan.md) の課題に対応する照合箇所と、論文外で使う観察を置く。SL は [sl2-logcy v0.105](https://github.com/uedakazushi/sl2-logcy/tree/10da851b039407141fcb0cd030d8a07874f34e17/papers)、SLM は [二円錐曲線稿 v0.22](papers/fricke-pairs.tex)。以下はこの版での番号である。
+[研究方針](00_research_plan.md) の課題に対応する照合箇所と、論文外で使う観察を置く。SL は [sl2-logcy v0.122](https://github.com/uedakazushi/sl2-logcy/tree/ed25a0efdfaac918d411d4ce21ff41fcaba45f1c/papers)、SLM は [二円錐曲線稿 v0.22](papers/fricke-pairs.tex)。以下はこの版での番号である。
 
 ## 先行研究との比較と公表価値
 
@@ -31,13 +31,17 @@ Fricke 曲面と相対指標多様体、アフィン修正、種数二の分岐�
 
 ## 単元射を起点にした分類
 
-[SL 第44節](https://github.com/uedakazushi/sl2-logcy/blob/10da851b039407141fcb0cd030d8a07874f34e17/papers/sections/intrinsic-open.tex) の一般点上の同型判定には同稿[第18節](https://github.com/uedakazushi/sl2-logcy/blob/10da851b039407141fcb0cd030d8a07874f34e17/papers/sections/fricke.tex)の捩れた Fricke 表示を使う。第44節の原稿は v0.108 の 8a6da57 でも引用版と同文であることを確認した。元の定理44.11の入力は N ≤ 6 と ℓ = N の両方。N はコンパクト台 Euler 数の負、ℓ は原始単元 t の微分の零スキームの長さ。t の定数倍・逆転のどちらでも零スキームは変わらない。
+[一般点での同型とその延長](papers/sections/algebraic/fricke-model.tex) は三角形の三対合から始める。全ての非零有限値への同時延長には [第7節](papers/sections/algebraic/fricke-local.tex) の垂直付値が必要になる。ℓ は原始単元 t の臨界長で、定数倍・逆転で変わらない。[定理10.1と系10.2](papers/sections/algebraic/critical.tex) は N ≤ 6、ℓ = N から三族と二系列の同型判定を得る。局所 Milnor 格子の上界は小球の外の自明性を使わない。両端の非零幅の最小値は各 3。両端で達するとき、正の四巡回が生じる。完備中心曲線に加えて除いた二点を標識した場合の復元次数を調べたい。
+
+[補題9.4](papers/sections/algebraic/ends.tex) で三角形の逆交叉行列の対角は零となる。厳密な極の不等式の代わりに中央面付値で非消滅の切断を選ぶ。分岐次数二では固定点での局所方程式の一次係数が鍵。二重切断の c が奇数位数なら正の二巡回でも λᵢ/√c の位数が零になり得るため、商格子の作用の位数と H₂ 全体の作用の位数は区別する。
+
+[第11節](papers/sections/algebraic/contact.tex) は命題2.3を使わず、鎖の節点ごとの変形で周期の接触を調べる。非正規な特殊化を仮定すると、二重底変換で同時に平滑化される二節点の指数は d と d+e である。例外面で捻り e = 0,1 とすれば指数和零から両者とも零となり、片側だけに台を持つ切断を排除できる。ここから導く N ≥ 10b+3a は独立な検査に使う。主経路では命題2.3が既に非正規値 b を零にする。
 
 [主稿第2節](papers/sections/algebraic/defect.tex) の検証では次を分ける。
 
-- **模型**　SL 補題44.5と第7・9・23節。各水平面の鎖をたどる向きを揃える。境界二成分では二本の切断を一つに数えない。半周ずらした展開でベクトルが負になるのは基礎の二成分 (0,0) から始めるため。正規化で枝が離れても部分和の順序を保持する。部分和の射影の内積が異なる節点で正になることが、非正規の場合と周期の極の双方で効く。
-- **一つの有限値**　SL [第25・26節](https://github.com/uedakazushi/sl2-logcy/blob/10da851b039407141fcb0cd030d8a07874f34e17/papers/sections/words.tex) の終点表示を各点で独立に使う。先に全有限値で同じ三次式を仮定すると、証明すべき境界退化を落とす。主稿命題2.3の非正規候補では四次式を底の変数で一度割ってから退化を見る。
-- **周期**　最大の外部依存は SL [定理31.8](https://github.com/uedakazushi/sl2-logcy/blob/10da851b039407141fcb0cd030d8a07874f34e17/papers/sections/exceptional-deformation.tex) の第44節への適用。端の半安定化と境界支持の豊富束が保たれ、根の対数周期微分が単元になることを確認する。ここを保留しても主稿定理2.1の最初の等号は端の接触を使わない。二つ目の等号では接触があれば右辺から端での接触次数を引く必要がある。内部では SL [定理31.12](https://github.com/uedakazushi/sl2-logcy/blob/10da851b039407141fcb0cd030d8a07874f34e17/papers/sections/exceptional-contact.tex) の局所積分を根系 A,D ごとに追う。
+- **模型**　主稿補題9.2と SL 第9・23節。各水平面の鎖をたどる向きを揃える。境界二成分では二本の切断を一つに数えない。半周ずらした展開でベクトルが負になるのは基礎の二成分 (0,0) から始めるため。正規化で枝が離れても部分和の順序を保持する。部分和の射影の内積が異なる節点で正になることが、非正規の場合と周期の極の双方で効く。
+- **一つの有限値**　主稿[第7節](papers/sections/algebraic/fricke-local.tex) の終点表示を各点で独立に使う。先に全有限値で同じ三次式を仮定すると、証明すべき境界退化を落とす。主稿命題2.3の非正規候補では四次式を底の変数で一度割ってから退化を見る。
+- **周期**　最大の外部依存は SL [定理31.8](https://github.com/uedakazushi/sl2-logcy/blob/ed25a0efdfaac918d411d4ce21ff41fcaba45f1c/papers/sections/exceptional-deformation.tex) の主稿第9節への適用。端の半安定化と境界支持の豊富束が保たれ、根の対数周期微分が単元になることを確認する。ここを保留しても主稿定理2.1の最初の等号は端の接触を使わない。二つ目の等号では接触があれば右辺から端での接触次数を引く必要がある。内部では SL [定理31.12](https://github.com/uedakazushi/sl2-logcy/blob/ed25a0efdfaac918d411d4ce21ff41fcaba45f1c/papers/sections/exceptional-contact.tex) の局所積分を根系 A,D ごとに追う。
 - **整数位相**　[定理4.1](papers/sections/algebraic/integral.tex) は具体式だけを出発点とする。一般ファイバーの D₄ 格子と全空間の三次の交代形式を区別する。曲面 D の H₁ を有理化すると二系列の差が消える。V_y での非自明な二捩れ類は二つの Weierstrass 点の差。V_z では二つの穿孔で既に平方根に分岐がある。
 - **一般次数**　[定理5.1](papers/sections/algebraic/moduli.tex) は六点が一般の場合の数で、特別な曲線上での平坦性は主張しない。V_y で二点を順序付きで 0,∞ に固定し残り四点を r₁,…,r₄ とすれば、無限遠候補は p⁴ = r₁r₂r₃r₄ を満たす。一点を 1 に規格化後も一つの r の零で Eisenstein となる。従って順序を全て固定した配置空間上でこの四重被覆は巡回的で連結。分割だけを記録するときは 0 と ∞ の交換が必要である。V_z での四次式の分岐と合わせて、粗モジュライ空間上のモノドロミーは別に調べる。
 

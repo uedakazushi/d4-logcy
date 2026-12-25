@@ -1,6 +1,6 @@
 # d4-logcy
 
-2026-12-25 / v0.6　日本語研究草稿（主稿 v0.2、ミラー稿 v0.5.1）
+2026-12-25 / v0.7　日本語研究草稿（主稿 v0.3、ミラー稿 v0.5.1）
 
 最初に [研究方針](00_research_plan.md) と [作業指示](AGENTS.md) を読む。[研究ノート](01_research_notes.md) は外部入力と未解決箇所の照合用。[research-hub](https://github.com/uedakazushi/research-hub) から再開できる。現行資料はこのリポジトリの main で管理する。
 
@@ -10,6 +10,10 @@
 
 - [d4-logcy.tex](papers/d4-logcy.tex) は原始単元の一般ファイバーが D₄ 型となる三次元多様体の内在的分類を扱う。分割原稿は [境界の欠損](papers/sections/algebraic/defect.tex)、[N = 7 と最小の欠損例](papers/sections/algebraic/next.tex)、[整数交叉形式](papers/sections/algebraic/integral.tex)、[種数二曲線からの復元](papers/sections/algebraic/moduli.tex)。
 - [d4-logcy-mirror.tex](papers/d4-logcy-mirror.tex) は二つの補集合の局所化、[種数二の族の球面](papers/sections/mirror/spheres.tex)、両系列の全 wrapped 圏の非同値性と全 wrapped HMS の証明案を扱う。共通の [文献](papers/references.bib) と [組版設定](papers/d4-common.sty) を使う。各稿を単独で組版できる。
+
+### 分類の証明を読む順序
+
+[第6節](papers/sections/algebraic/fricke-model.tex) の一般点での同型から [第7節](papers/sections/algebraic/fricke-local.tex) の各有限値の表示、[第8節](papers/sections/algebraic/fricke-degree.tex) の判別式へ進む。[第9節](papers/sections/algebraic/ends.tex) で両端の単元射と良い還元を調べ、[第10節](papers/sections/algebraic/critical.tex) で臨界長が N のときの三族を決める。第2節の欠損公式で臨界長の条件を外す。[第11節](papers/sections/algebraic/contact.tex) は節点の独立な変形と導手の二重被覆による別証明。
 
 ## 既知の二つの離散角と本研究の問題
 
@@ -30,7 +34,7 @@
 | 種数二、二点を除く V_z | 6 | 4 | 4 | 3 |
 | 種数二、三点を除く V(c) | 7 | 4 | 4 | 4 |
 
-これは系列を決める。個々の同型類については主稿第1節と定理3.1のパラメータの有限同一視を使う。網羅性は [sl2-logcy の引用版](https://github.com/uedakazushi/sl2-logcy/tree/10da851b039407141fcb0cd030d8a07874f34e17/papers) の模型・周期等を入力とする。具体式の整数交叉形式はこの網羅性に依存しない。
+これは系列を決める。個々の同型類については主稿定理3.1・系6.4・系10.2のパラメータの有限同一視を使う。網羅性は [sl2-logcy の引用版](https://github.com/uedakazushi/sl2-logcy/tree/ed25a0efdfaac918d411d4ce21ff41fcaba45f1c/papers) の模型・周期等を入力とする。具体式の整数交叉形式はこの網羅性に依存しない。
 
 各稿の証明案の独立査読・形式検証・初出性の確定は未了。
 
@@ -54,12 +58,13 @@ latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/d4-logcy-mirror.tex"
 latexmk papers/fricke-pairs.tex
 python3 computations/fricke.py
 python3 computations/check.py
+python3 computations/intrinsic.py
 python3 computations/check_mirror.py
 ```
 
-両稿一括なら `latexmk -norc -r "$PWD/.latexmkrc"`。VS Code ではこのディレクトリを開き、LaTeX Workshop の最初のレシピを使う。PDF と SyncTeX は共に `build/` へ出力する。生成物は Git 管理外。引用先を取得しなくても組版・計算可能。
+一括組版には `latexmk -norc -r "$PWD/.latexmkrc"`。VS Code ではこのディレクトリを開き、LaTeX Workshop の最初のレシピを使う。PDF と SyncTeX は共に `build/` へ出力する。生成物は Git 管理外。引用先を取得しなくても組版・計算可能。
 
-[検算コード](computations/check.py) はグレブナー基底による臨界長 6,6,7,7、d 方向の二つの判別式と単根性、端の極の組合せ、解消の局所係数、復元の四次式、Sp(2) の曲線と商の吹き上げ図表、交叉行列の Smith 標準形を調べる。[ミラー側の検算](computations/check_mirror.py) はトーラスへの極限、内外交換、平方完成、標本での六単根、二次拡大、貼り合わせの逆・Jacobian、局所標準形と遷移の整合性、交点行列の基本因子、Vieta 対合、中心の Laurent 式と類群の関係、関係加群の行列、交換の完全列と捩った合成、D₄ 曲面への特殊化、A₃ 横断型の平方完成を調べる。検算は一般の分類定理や解析的比較を証明するものではない。検査を有効にするため Python の最適化オプションを外す。
+[内在的分類の検算](computations/intrinsic.py) は周期の積、三角形の細分、192 個の符号付き置換、次数 5 と 6、種数二の臨界長と導手の局所模型を調べる。[検算コード](computations/check.py) はグレブナー基底による臨界長 6,6,7,7、d 方向の二つの判別式と単根性、端の極の組合せ、解消の局所係数、復元の四次式、Sp(2) の曲線と商の吹き上げ図表、交叉行列の Smith 標準形を調べる。[ミラー側の検算](computations/check_mirror.py) はトーラスへの極限、内外交換、平方完成、標本での六単根、二次拡大、貼り合わせの逆・Jacobian、局所標準形と遷移の整合性、交点行列の基本因子、Vieta 対合、中心の Laurent 式と類群の関係、関係加群の行列、交換の完全列と捩った合成、D₄ 曲面への特殊化、A₃ 横断型の平方完成を調べる。検算は一般の分類定理や解析的比較を証明するものではない。検査を有効にするため Python の最適化オプションを外す。
 
 証明内の小見出しには `d4-common.sty` の `\proofstep{見出し}` を使う。LaTeX の版によって `\paragraph` が証明環境のリスト処理と競合する問題を避けるためである。
 

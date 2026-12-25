@@ -1,6 +1,6 @@
 # 研究リポジトリの作業指示
 
-2026-12-25 / v0.6
+2026-12-25 / v0.7
 
 ## 入口と正本
 
@@ -38,6 +38,6 @@
 
 ## 本研究の分担
 
-三族の内在的分類と整数位相は主稿、wrapped HMS とその検証は独立稿 `papers/d4-logcy-mirror.tex` で扱う。両稿の引用は `papers/references.bib` で管理する。SL₂ の開部分全般の分類と既存の Floer 比較は引用元の版を固定し、未検証の入力を明記する。公開リポジトリなので共有を許された資料だけを用いる。
+Fricke 表示と同型判定、三族の内在的分類と整数位相は主稿第2–11節、wrapped HMS とその検証は独立稿 `papers/d4-logcy-mirror.tex` で扱う。分類の検算は python3 computations/check.py と python3 computations/intrinsic.py。両稿の引用は `papers/references.bib` で管理する。SL₂ の開部分全般の分類と既存の Floer 比較は引用元の版を固定し、未検証の入力を明記する。公開リポジトリなので共有を許された資料だけを用いる。
 
 [二円錐曲線稿](papers/fricke-pairs.tex)（SLM）は X₆ の全 wrapped HMS（定理21.41）、実領域の像、周期、X₅ への局所化と全 wrapped HMS（定理24.24）の証明案を収める。第21–24節は [SL₂ 楕円型稿](https://github.com/uedakazushi/elliptic-logcy/blob/main/papers/quadric.tex) と通し番号で、E は同稿の参照を示す。種数二の定理10.5は X₆ の全同値を仮定しない。 書誌は papers/fricke-pairs.bib。

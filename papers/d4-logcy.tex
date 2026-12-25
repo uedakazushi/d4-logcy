@@ -3,14 +3,14 @@
 \usepackage{d4-common}
 \title{\texorpdfstring{$D_4$}{D4} 型対数 Calabi--Yau 三次元多様体の分類と整数交叉形式}
 \author{}
-\date{\ddate}
+\date{2026年12月25日\quad v0.3（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
 単元の階数が一で Picard 群が消える滑らかなアフィン対数 Calabi--Yau 三次元多様体を調べる。
 単元射の一般ファイバーの交叉形式が一次元の根基と $D_4$ 商を持つとき、
 境界の節点を数えて臨界長と Euler 数の差を記述する。
-先行草稿の模型と周期の結果を入力に $-\chi_c\le7$ での分類を与える。
+一般の輪型の模型と周期の結果から Fricke 表示を復元し、 $-\chi_c\le7$ での分類を与える。
 種数二の二系列を整数交叉形式で区別し、完備中心曲線への写像の一般次数を求める。
 \end{abstract}
 \tableofcontents
@@ -51,12 +51,12 @@ $z=u+m,\ t=u+v+xy+2m-c$ で $uv=Q$ の開部分となる。
 $(y,z,t)$ を $(By,Bz,B^2t)$ に取り替えて $h=BC$ となる。
 この曲線は式\eqref{eq:branch}の六点で分岐する二重被覆から無限遠の二点を除いたものである。
 
-\cite[第18節、定理44.11、系44.12]{SL}による分類の入力は、
+定理\ref{th:intrinsic-critical}の結論は、
 $N=-\chi_c(U)\le6$ かつ臨界長 $\ell(t)=N$ なら以上の三族で尽くされるというものである。
 $X_6$ の五つ組は $a,b$ の交換と $a,b,c$ の偶数個の符号反転
 （$m$ は $c$ と同符号で変換）で割る。
 $X_5$ の四つ組は $a,b,c$ の置換と偶数個の符号反転で割る。
-後者も同稿の一般点での同型の分解から従う。
+いずれも系\ref{cor:fricke-special-iso}で、零での滑らかさを使わずに示す。
 実際、単元は $\kappa t^{\pm1}$ に移り、三対合は全体で正則であり、
 残る変換は平方係数と三次項の比較で上記の置換と符号に限る。
 定数項の比較から $\kappa t^{\pm1}=t$ で $d$ は変わらない。
@@ -92,7 +92,12 @@ $\mathrm{SL}_2$ 指標多様体として実現できることを示した。
 個々の三次曲面に対する Cantat--Loray \cite[Theorem 3.1]{CantatLoray} は
 三対合が生成する自由積の自己同型群での指数を高々 $24$ とする。
 本稿で同型の比較に必要なのは函数体上の表示と底上での延長であり、
-その部分は \cite{SL} に依存する。
+第\ref{sec:fricke}節から第\ref{sec:quartic}節でこれを証明する。
+第\ref{sec:intrinsic-open}節で一端の良い還元を調べ、
+第\ref{sub:intrinsic-critical}節で臨界長から三族の分類と同型判定を導く。
+この二節は欠損公式を使わない。従ってまずこの順で読んでから、
+第\ref{sec:defect}節の公式で臨界長の仮定を外すことができる。
+第\ref{sec:alternative}節では正規化の導手を使う別証明も与える。
 反標準の輪を持つ曲面の周期については
 Gross--Hacking--Keel \cite{GHK} と Friedman \cite[Theorems 3.14, 3.16]{FriedmanPairs}
 の枠組みがある。滑らかな対での周期の微分を退化端で使うための議論は
@@ -106,7 +111,7 @@ Gross--Hacking--Keel \cite{GHK} と Friedman \cite[Theorems 3.14, 3.16]{Friedman
 \input{sections/algebraic/next}
 \input{sections/algebraic/integral}
 \begin{corollary}[開三次元多様体の認識]\label{cor:recognition}
-第\ref{sec:defect}節の仮定と入力、ならびに \cite[定理44.11]{SL} の下で
+第\ref{sec:defect}節の仮定と入力の下で
 $N\le7$ とする。このとき
 \[
  \left(N,\ \rank_{\Q} I_U,\ \rank_{\mathbb F_2}(I_U\bmod 2)\right)
@@ -125,6 +130,13 @@ $N\le7$ とする。このとき
 \end{proof}
 
 \input{sections/algebraic/moduli}
+
+\input{sections/algebraic/fricke-model}
+\input{sections/algebraic/fricke-local}
+\input{sections/algebraic/fricke-degree}
+\input{sections/algebraic/ends}
+\input{sections/algebraic/critical}
+\input{sections/algebraic/contact}
 
 \bibliographystyle{alpha}
 \bibliography{references}
