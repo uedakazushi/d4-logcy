@@ -1,0 +1,99 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{d4-common}
+\title{\texorpdfstring{$D_4$}{D4} 型対数 Calabi--Yau 三次元多様体の分類と整数交叉形式}
+\author{}
+\date{\ddate}
+\begin{document}
+\maketitle
+\begin{abstract}
+単元の階数が一で Picard 群が消える滑らかなアフィン対数 Calabi--Yau 三次元多様体を調べる。
+単元射の一般ファイバーの交叉形式が一次元の根基と $D_4$ 商を持つとき、
+境界の節点を数えて臨界長と Euler 数の差を記述する。
+先行草稿の模型と周期の結果を入力に $-\chi_c\le7$ での分類を与える。
+種数二の二系列を整数交叉形式で区別し、完備中心曲線への写像の一般次数を求める。
+\end{abstract}
+\tableofcontents
+
+\section{序論}
+三次元多様体 $U$ が与えられたとき、アフィン三空間や
+$\mathrm{SL}_2$ への埋め込みを指定せずに、そのような空間での
+因子の補集合を認識できるだろうか。ここでは
+$\operatorname{Pic}(U)=0$、単元の定数倍を除いた群が無限巡回という状況を考える。
+その生成元 $t$ からファイバー、両端のモノドロミー、臨界スキームを定義できる。
+一般ファイバーの交叉形式の根基を $R$、その商を $L$ とする。
+本稿の $D_4$ 型とは $\rank R=1,\ L\simeq D_4$（負定値）のことをいう。
+滑らかさ、アフィン性、反標準境界などの正確な仮定は第\ref{sec:defect}節にまとめた。
+
+\subsection{三つの族}
+全て $\C$ 上で考え、以下の式では $t\in\Gm$ とする。
+$F_0=x^2+y^2+z^2+xyz$ と置く。最初の二つは
+\begin{align}
+ X_5&:\quad F_0=ax+by+cz+d+t, \label{eq:X5}\\
+ X_6&:\quad F_0=ax+by+(c+t)z+h-mt .\label{eq:X6}
+\end{align}
+いずれも $t=0$ を代入した曲面の滑らかさを課す。さらに第二式では
+\[
+ m^2\ne4,\quad Q=x^2+y^2+mxy-ax-by+m^2-cm-h
+\]
+の唯一の臨界点で $Q\ne0$ を課す。第一式は $t$ を消去すれば
+$\A^3$ の Fricke 三次曲面の補集合である。第二式は
+$z=u+m,\ t=u+v+xy+2m-c$ で $uv=Q$ の開部分となる。
+平方完成によりこのアフィン二次超曲面は $\mathrm{SL}_2$ に同型である。
+
+第三の族は $q=x^2-ax-d$ として
+\begin{equation}\label{eq:V}
+ V_\theta:\quad xyz+y^2+z^2-h\theta+t(q-y)=0,\qquad
+ \theta\in\{y,z\},\quad h\ne0 .
+\end{equation}
+定数項と一次係数の共通零曲線 $\Gamma$ の滑らかさを課す。
+一般の表示で $-h\theta,-ty$ が $-C\theta,-tBy$ であれば、
+$(y,z,t)$ を $(By,Bz,B^2t)$ に取り替えて $h=BC$ となる。
+この曲線は式\eqref{eq:branch}の六点で分岐する二重被覆から無限遠の二点を除いたものである。
+
+\cite[第18節、定理44.11、系44.12]{SL}による分類の入力は、
+$N=-\chi_c(U)\le6$ かつ臨界長 $\ell(t)=N$ なら以上の三族で尽くされるというものである。
+$X_6$ の五つ組は $a,b$ の交換と $a,b,c$ の偶数個の符号反転
+（$m$ は $c$ と同符号で変換）で割る。
+$X_5$ の四つ組は $a,b,c$ の置換と偶数個の符号反転で割る。
+後者も同稿の一般点での同型の分解から従う。
+実際、単元は $\kappa t^{\pm1}$ に移り、三対合は全体で正則であり、
+残る変換は平方係数と三次項の比較で上記の置換と符号に限る。
+定数項の比較から $\kappa t^{\pm1}=t$ で $d$ は変わらない。
+$V_y$ と $V_z$ はそれぞれ
+\[
+ (a,d,h)\sim(-a,d,h),\qquad (a,d,h)\sim(-a,d,-h)
+\]
+で割る。従って三族のパラメータの次元は順に四、五、各三である。
+
+\subsection{結果と先行研究との関係}
+本稿でこの分類に加える第一の点は、有限非零値における境界の節点の寄与である。
+定理\ref{th:defect}と系\ref{cor:defect-small}により
+$N\le6$ の分類で臨界長の仮定を外せる。さらに $N=7$ では種数二の曲線から
+三点を除いた曲線を中心とする四次元族を得る（定理\ref{th:seven}）。
+臨界長の等式自体は $N=9$ まで続き、例\ref{ex:ten}で破れる。
+第二に、定理\ref{th:integral}の整数交叉形式は $N\le6$ の各系列を区別する。
+例えば $X_6$ を特徴付ける条件は $N=6$ かつ中間交叉形式が零という二つになる。
+第三に、定理\ref{th:degrees}で種数二曲線から元の式を復元する有限個の選択を記述する。
+
+個々の三次曲面に対する Cantat--Loray \cite[Theorem 3.1]{CantatLoray} は
+三対合が生成する自由積の自己同型群での指数を高々 $24$ とする。
+本稿で同型の比較に必要なのは函数体上の表示と底上での延長であり、
+その部分は \cite{SL} に依存する。
+反標準の輪を持つ曲面の周期については
+Gross--Hacking--Keel \cite{GHK} と Friedman \cite[Theorems 3.14, 3.16]{FriedmanPairs}
+の枠組みがある。滑らかな対での周期の微分を退化端で使うための議論は
+\cite[第31節]{SL}から入力する。
+有理二重点の同時解消については \cite{Brieskorn68} と
+\cite[定理31.12の証明]{SL}による。
+本稿では特に複数の境界節点の寄与の相殺を交叉不等式で排除する。
+引用した研究草稿の全証明の再検証と、以下の結果の新規性の調査は未完了である。
+
+\input{sections/algebraic/defect}
+\input{sections/algebraic/next}
+\input{sections/algebraic/integral}
+\input{sections/algebraic/moduli}
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}
