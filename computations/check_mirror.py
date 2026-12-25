@@ -1,4 +1,4 @@
-"""Exact checks for the mirror manuscript, sections 4–10 (2026-12-25 / v0.4).
+"""Exact checks for the mirror manuscript, sections 4–10 (2026-12-25 / v0.5).
 
 Run python3 computations/check_mirror.py with SymPy, without -O.
 These identities and examples do not check a Floer or categorical equivalence.
@@ -92,6 +92,24 @@ for twist in (False, True):
         diag = smith_normal_form(form, domain=ZZ).diagonal()
         assert [abs(v) for v in diag] == [1, 1, elementary[1], elementary[1], 0, 0]
     print("z" if twist else "y", "double cover and transition OK, minors", minors)
+
+# Section 6.5. Local analytic normal form; we check the square of the unit.
+def normal_data(l, p, A, E):
+    V = l*p*A-p**2-l*E
+    i, j = 1-l*V/8, 1-l**2*E/8
+    return p-l*A/2, E*i, V*j, i*j
+
+
+pn, un, vn, unit = normal_data(*coords)
+zero(pn**2+l*un+vn-l**2*equation(*coords)/4)
+zero(A**2*unit-un*vn-unit*equation(*coords))
+for twist in (False, True):
+    qn, fn, gn, other = normal_data(*glue(twist, *coords))
+    zero(qn-l*pn)
+    zero(fn-(l**3*vn if twist else l**4*un))
+    zero(gn-(l**3*un if twist else l**2*vn))
+    zero(other-unit)
+print("Both local normal forms and transition laws OK")
 
 # The three lifts in the transition theorem, on the entire affine chart.
 def vieta(i, l, p, A, E):

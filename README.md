@@ -1,13 +1,20 @@
 # d4-logcy
 
-2026-12-25 / v0.4　日本語研究草稿（主稿 v0.1、ミラー稿 v0.4）
+2026-12-25 / v0.5　日本語研究草稿（主稿 v0.2、ミラー稿 v0.5）
 
 最初に [研究方針](00_research_plan.md) と [作業指示](AGENTS.md) を読む。[研究ノート](01_research_notes.md) は外部入力と未解決箇所の照合用。[research-hub](https://github.com/uedakazushi/research-hub) から再開できる。現行資料はこのリポジトリの main で管理する。
 
 ## 二つの論文
 
 - [d4-logcy.tex](papers/d4-logcy.tex) は原始単元の一般ファイバーが D₄ 型となる三次元多様体の内在的分類を扱う。分割原稿は [境界の欠損](papers/sections/algebraic/defect.tex)、[N = 7 と最小の欠損例](papers/sections/algebraic/next.tex)、[整数交叉形式](papers/sections/algebraic/integral.tex)、[種数二曲線からの復元](papers/sections/algebraic/moduli.tex)。
-- [d4-logcy-mirror.tex](papers/d4-logcy-mirror.tex) は二つの補集合の局所化、[種数二の族の球面](papers/sections/mirror/spheres.tex)、両系列の全 wrapped 圏の非同値性と全 wrapped HMS の証明案 を扱う。共通の [文献](papers/references.bib) と [組版設定](papers/d4-common.sty) を使う。各稿を単独で組版できる。
+- [d4-logcy-mirror.tex](papers/d4-logcy-mirror.tex) は二つの補集合の局所化、[種数二の族の球面](papers/sections/mirror/spheres.tex)、両系列の全 wrapped 圏の非同値性と全 wrapped HMS の証明案を扱う。共通の [文献](papers/references.bib) と [組版設定](papers/d4-common.sty) を使う。各稿を単独で組版できる。
+
+## 既知の二つの離散角と本研究の問題
+
+[先行研究との比較](01_research_notes.md) に主要文献と公表価値の判断をまとめた。五次元純粋 Sp(2) の離散角 0, π に対する曲線、固有曲面の組 F₆ ∪ F₁ と F₆ ∪ F₀、交点写像の余核 ℤ/2 と 0 は文献に現れる。研究の焦点は、対応する三次元多様体全体と、整数次数付きの全 wrapped 深谷圏を比較することにある。
+
+- [主稿命題5.2](papers/sections/algebraic/moduli.tex) で Li–Yagi の曲線の対合商から完備中心曲線を得る。三次元では別の対合で懸垂を割り、x = ±2 上でアフィン修正する。
+- [ミラー稿命題6.5・系6.6](papers/sections/mirror/candidate.tex) で Nam の模型との解析的な局所同型と、Wang の Seifert 錐に対応する特異点の完備局所環を記述する。奇数次の周期的巡回ホモロジーは Nam の全空間で零、本稿の Yθ と Vθ の wrapped 側では一次元。局所模型だけでは全圏を回収できないことが、定理10.5と独立に分かる。
 
 ## 内在的認識の結論案
 
@@ -23,7 +30,7 @@
 
 これは系列を決める。個々の同型類については主稿第1節と定理3.1のパラメータの有限同一視を使う。網羅性は [sl2-logcy の引用版](https://github.com/uedakazushi/sl2-logcy/tree/10da851b039407141fcb0cd030d8a07874f34e17/papers) の模型・周期等を入力とする。具体式の整数交叉形式はこの網羅性に依存しない。
 
-X₆ から X₅ への局所化と両者の全 wrapped HMS の証明案は [sl2-logcy-mirror の引用版](https://github.com/uedakazushi/sl2-logcy-mirror/tree/7073d56d6675b76b8344601a4064e1e477a718e4/papers) にある。両稿とも独立査読、形式検証、先取性の判定は未了。
+X₆ から X₅ への局所化と両者の全 wrapped HMS の証明案は [sl2-logcy-mirror の引用版](https://github.com/uedakazushi/sl2-logcy-mirror/tree/7073d56d6675b76b8344601a4064e1e477a718e4/papers) にある。両稿とも独立査読、形式検証、初出性の確定は未了。
 
 ## 種数二の全 wrapped 圏
 
@@ -48,6 +55,6 @@ python3 computations/check_mirror.py
 
 両稿一括なら `latexmk -norc -r "$PWD/.latexmkrc"`。VS Code ではこのディレクトリを開き、LaTeX Workshop の最初のレシピを使う。PDF と SyncTeX は共に `build/` へ出力する。生成物は Git 管理外。引用先を取得しなくても組版・計算可能。
 
-[検算コード](computations/check.py) はグレブナー基底による臨界長 6,6,7,7、d 方向の二つの判別式と単根性、端の極の組合せ、解消の局所係数、復元の四次式、交叉行列の Smith 標準形を調べる。[ミラー側の検算](computations/check_mirror.py) はトーラスへの極限、内外交換、平方完成、標本での六単根、二次拡大、貼り合わせの逆・Jacobian、交点行列の基本因子、Vieta 対合、中心の Laurent 式と類群の関係、関係加群の行列、交換の完全列と捩った合成、D₄ 曲面への特殊化、A₃ 横断型の平方完成を調べる。検算は一般の分類定理や解析的比較を証明するものではない。検査を有効にするため Python の最適化オプションを外す。
+[検算コード](computations/check.py) はグレブナー基底による臨界長 6,6,7,7、d 方向の二つの判別式と単根性、端の極の組合せ、解消の局所係数、復元の四次式、Sp(2) の曲線と商の吹き上げ図表、交叉行列の Smith 標準形を調べる。[ミラー側の検算](computations/check_mirror.py) はトーラスへの極限、内外交換、平方完成、標本での六単根、二次拡大、貼り合わせの逆・Jacobian、局所標準形と遷移の整合性、交点行列の基本因子、Vieta 対合、中心の Laurent 式と類群の関係、関係加群の行列、交換の完全列と捩った合成、D₄ 曲面への特殊化、A₃ 横断型の平方完成を調べる。検算は一般の分類定理や解析的比較を証明するものではない。検査を有効にするため Python の最適化オプションを外す。
 
-2026-12-25 に両稿を上記レシピ相当で組版（主稿15頁、ミラー稿77頁）。未定義参照・引用、組版ログの行幅超過、欠落文字なし。SyncTeX の圧縮ファイル、VS Code 設定の JSON、検算の実行を確認した。VS Code の画面操作は未実施。
+2026-12-25 に両稿を上記レシピ相当で組版（主稿16頁、ミラー稿81頁）。未定義参照・引用、組版ログの行幅超過、欠落文字なし。SyncTeX の圧縮ファイル、VS Code 設定の JSON、検算の実行を確認した。VS Code の画面操作は未実施。

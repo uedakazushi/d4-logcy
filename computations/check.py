@@ -1,4 +1,4 @@
-"""Exact checks for the two d4-logcy papers. 2026-12-25, v0.1."""
+"""Exact checks for the two d4-logcy papers. 2026-12-25, v0.2."""
 from itertools import product
 from fractions import Fraction
 import sympy as s
@@ -87,6 +87,27 @@ def moduli():
     print("Branch partitions: quartic formula and genericity witnesses verified.")
 
 
+def quotient_chart():
+    a, h, w = s.symbols("a h w")
+    Q = -h
+    L, q = x**2-4, x**2-a*x-d
+    X = w+1/w
+    for B, C, P, branch in [
+        (t+h, 0, L*q-2*Q, q*(L*q+4*h)),
+        (t, h, L*q+x*Q, (x*q-h)**2-4*q**2)]:
+        k = -t*L*q-B**2+x*B*C-C**2
+        assert s.expand(k+t**2+t*P+Q**2) == 0
+        assert s.expand(P**2-4*Q**2-L*branch) == 0
+        raw = (w**4+w**-4-a*(w**3+w**-3-X)-d*(w**2+w**-2-2)
+               + (-2-2*Q if C == 0 else -2+Q*X))
+        assert s.cancel(P.subs(x, X)-raw) == 0
+        S = L*z-B*x+2*C
+        R = L*(2*y+x*z-B)
+        original = y**2+x*y*z+z**2-B*y-C*z+t*q
+        assert s.expand(R**2-L*(S**2+4*k)-4*L**2*original) == 0
+    print("Sp(2) curve quotients and both affine modification charts verified.")
+
+
 def lattices():
     J = s.Matrix([[0, 1], [-1, 0]])
     for b in (1, 2):
@@ -101,3 +122,4 @@ if __name__ == "__main__":
     ends()
     moduli()
     lattices()
+    quotient_chart()

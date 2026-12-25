@@ -77,3 +77,63 @@ $f/a,g/A$ で直接割ってこの四次係数の $1/(4u^2)$ 倍となる。
 全分割について同時に満たせる。復元は符号を除き一意で、各符号は分割と無限遠を保つ。
 よって求める個数は $\binom62\cdot4=60$ と $\binom63\cdot4/2=40$ である。
 \end{proof}
+
+\subsection{五次元ゲージ理論の曲線と開三次元多様体}
+$Q=-h,\ \tau=t/Q,\ x=w+w^{-1},\ \delta=w-w^{-1},\ L=x^2-4$ と置き、
+\[
+ P_y=Lq-2Q,\qquad P_z=Lq+Qx,\qquad
+ k_\theta=-Q^2\big(\tau^2+Q^{-1}P_\theta\tau+1\big)
+\]
+と定める。Li--Yagi \cite[付録A、式(A.9),(A.11),(A.12)]{LY} の
+$N=2,\ N_f=0$ において $e^{-\beta m_0}=Q,\ (U_3,U_2)=(-a,-d)$ とし、
+同論文の $t$ を $\tau$ と読む。$w^4+w^{-4}-2=Lx^2$、
+$w^3+w^{-3}-x=Lx$、$w^2+w^{-2}-2=L$ により、
+$k_\theta=0$ は純粋 $\mathrm{Sp}(2)$ の離散角 $0,\pi$ にこの順で対応する。
+ここでは曲線の方程式だけを用い、微分形式や周期の同定を仮定しない。
+
+\begin{proposition}\label{prop:sw}
+$(w,\tau)\in\Gm^2$ とする。
+\begin{enumerate}
+\item 曲線 $k_\theta=0$ を $(w,\tau)\mapsto(w^{-1},\tau^{-1})$ で割った
+函数体の滑らかな射影模型は $\Gamma$ の完備化である。
+\item $uv=k_\theta$ の三次元多様体を
+$(w,\tau,u,v)\mapsto(w^{-1},\tau,-v,-u)$ で割ったアフィン商を $T_\theta$ とする。
+$S=u-v,\ R=\delta(u+v)$、
+$(B,C)=(t+h,0)$ または $(t,h)$ を順に用いると、
+$V_\theta$ は $T_\theta$ のイデアル
+\[
+ (L,R,S+Bx-2C)
+\]
+の吹き上げの $L$ 図表に同型である。
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+式\eqref{eq:branch}の多項式を $f_\theta$ と書く。
+$P_\theta^2-4Q^2=L f_\theta$ なので曲線上で
+$D=Q(\tau-\tau^{-1})/\delta$ は $D^2=f_\theta$ を満たす。
+$L,f_\theta$ の平方類は独立である。実際、$f_\theta$ の六つの単根のうち
+少なくとも四つは $\pm2$ と異なる。従って曲線の函数体は
+$\C(x)(\sqrt L,\sqrt{f_\theta})$ で、同時反転の固定体は $\C(x)(D)$ である。
+この議論は $\pm2$ に分岐点がある場合も通用する。
+
+三次元では $\tau$ を固定する。$\delta$ と $u+v$ が同時に符号を変え、
+それぞれの平方が $L$ と $S^2+4k_\theta$ なので、商は $x,t^{\pm1},S,R$ で
+生成され、関係式は $R^2=L(S^2+4k_\theta)$ だけである。
+実際、二つの平方を消去した後の自由基底 $1,\delta,u+v,R$ のうち
+不変なのは $1,R$ である。ここで
+\[
+ k_\theta=-tLq-B^2+xBC-C^2 .
+\]
+$R=Lr,\ S=Lz-Bx+2C$ と代入し、$L^2$ を消去すると
+\[
+ r^2=Lz^2-2(Bx-2C)z+B^2-4tq .
+\]
+$r$ のモニックな二次式なので、この表示の環に $L$ 捩れはない。
+従ってこれは商の座標環に $R/L,(S+Bx-2C)/L$ を添加した環であり、
+$r=2y+xz-B$ により式\eqref{eq:V}を得る。
+\end{proof}
+
+二つの対合は $\tau$ への作用が異なる。特に三次元の構成には
+$x=\pm2$ 上の修正が含まれる。また $\Gm^2$ 上の分裂した懸垂 $uv=k$
+には切断 $(1,k)$ があるため $b_1\ge2$ であり、
+定理\ref{th:integral}より $V_\theta$ はこの形の空間とは同相にもならない。

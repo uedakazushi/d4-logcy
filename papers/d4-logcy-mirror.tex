@@ -4,7 +4,7 @@
 \title{\texorpdfstring{$D_4$}{D4} 型対数 Calabi--Yau 三次元多様体の\\
 wrapped 深谷圏とミラーの幾何}
 \author{}
-\date{2026年12月25日\quad v0.4（研究草稿）}
+\date{2026年12月25日\quad v0.5（研究草稿）}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -35,6 +35,45 @@ $x^2+y^2+mxy-ax-by+m^2-cm-h$ の臨界値が非零とする。
 第三行は $h\ne0$ で式\eqref{eq:branch-spheres}の六次式が単根だけを持つものとする。
 このリストの網羅性に関する主稿 \cite{Dfour} の結果は以下には必要ない。
 
+\subsection{五次元の二つの離散角とミラーの範囲}
+種数二の二系列には独立な二つの照合がある。第一に、Li--Yagi
+\cite[式(A.9),(A.11),(A.12)]{LY} の五次元純粋 $\mathrm{Sp}(2)$ 理論で
+離散角 $0,\pi$ に対応する Seiberg--Witten 曲線を同時反転で割ると、
+正規化と完備化を経て $V_y,V_z$ の中心曲線がそれぞれ得られる。
+主稿 \cite[命題5.2]{Dfour} は曲線を定める Laurent 多項式から
+懸垂を作り、別の対合で割り、分岐上でアフィン修正して $V_\theta$ を復元する。
+第二に、ミラーの固有曲面の組は同じ順序で
+$\mathbb F_6\cup\mathbb F_1,\ \mathbb F_6\cup\mathbb F_0$ となる。
+Jefferson--Katz--Kim--Vafa \cite[Table 4]{JKKV} の階数二の分類に現れ、
+Morrison--Sch\"afer-Nameki--Willett \cite[式(4.31)--(4.33)]{MSW} は
+一次形式対称性を順に $\Z/2,0$ と計算している。
+これらは本稿の交点行列の余核にも現れる。
+Alexeev--Arg\"uz--Bousseau \cite[v1, Example 7.8]{AAB} も前者を
+対数 Calabi--Yau 曲面の退化から得ている。
+
+ここで扱う全空間と局所幾何の差は圏からも見える。
+命題\ref{prop:root-model}で、Nam \cite[Theorem 3.2]{Nam} の二乗根スタックによる
+三次元模型と例外集合の近傍での解析的同型を与え、
+その模型の完全複体の圏が奇数次周期的巡回ホモロジーにより
+$\mathcal C(V_\theta)$ の候補から除かれることを示す。
+本稿が比較するのは指定した開三次元多様体とその圏である。
+Wang \cite[式(3.9), Table 12]{Wang} の Seifert 錐との比較も
+系\ref{cor:seifert}で完備局所環まで行う。
+上の数式と曲面配置の対応からゲージ理論の双対性一般は導かない。
+
+分裂した円錐曲線束について Chan--Pomerleano--Ueda
+\cite[Theorems 1.2, 1.6]{CPU} は切断の自己射を求め、特に $1+w_1+w_2$
+で生成を示した。Fang--Sun--Zhou \cite[Theorem 1.2]{FSZ} はトーリック
+Fano 軌道体に由来する場合に RSTZ 骨格の Weinstein 近傍とマイクロ層を扱う。
+ここでは $b_1(V_\theta)=1$ であり、二次元トーラス上の分裂した懸垂にはならない。
+またアフィン代数トーラス内の閉部分多様体を扱う \cite{MSZ} の設定にも
+そのまま入らない。実際、単元が定数倍を除き一生成なら
+トーラスへの任意の射は一次元を経由する。
+一方、Hlavinka \cite[Theorem 1.5, Proposition 2.35]{Hlav} の
+cluster model の側は $K_0=\Z$ なので、本稿の階数六の数値格子を持てない。
+これらの比較は、他の圏から商や貼り合わせを経由する可能性を排除しない。
+
+\subsection{整数格子と全圏の比較方法}
 \cite[定理21.41]{SLM} は $X_6$ の全 wrapped 圏を記述する証明案を与え、
 同稿の定理24.4、24.6と系24.7は $X_5$ への制限の問題を一つの余芯の台へ帰着する。
 同稿 v0.22 の定理24.24、注意24.25、系24.26には、
@@ -56,10 +95,22 @@ Ganatra--Pardon--Shende \cite[Proposition 11.2]{GPS} による。
 本稿では大きい $d$ で作る完全トーラスと、Ganatra の定数軌道の持ち上げ
 \cite[Corollary 6]{Ganatra}、Ritter \cite[Theorem 9.5]{RitterTQFT} および
 Li \cite[式(5.24)]{LiCY} の制限写像との可換性を使う。
-Li の marking 写像による単位元の障害を、トーラスへの制限で検出される
+Li \cite[Corollary 40]{LiCY} の marking 写像による単位元の障害を、トーラスへの制限で検出される
 任意の次数の類に適用するのが定理\ref{th:cyclic-detection}である。
 これにより固有対象の整数数値格子を決め、
 定理\ref{prop:sphere-numerical}で森田非同値性を得る。
+
+Lazarev \cite[Theorem 1.4, Example 1.7]{Laz} は冪等完備化前の
+捩複体の $K_0$ への中間コホモロジーからの全射と閉 Lagrange 部分多様体による
+下界を与える。Keating--Smith \cite[第3.6節、Definition 3.15]{KeSm} は
+conifold の平滑化でコンパクトな側と wrapped 側の数値的対と
+絶対・相対の交叉形式を比較した。その例での絶対交叉形式は零である。
+また \v Spenko--Van den Bergh \cite[第11.5--11.6節、Proposition 11.6]{Svdb}
+はトーリック境界のミラーとなる Laurent 超曲面について、指定した格子点の仮定の下で
+冪等完備性や Lazarev 写像を調べている。
+本稿では冪等完備化後に幾何的な実現を仮定せず全固有対象の汎関数を抑え、
+固有対象間の階数四の交代形式を整数上で決定する。
+$K_0(\mathcal C(V_\theta))$ 自体の計算までは主張しない。
 
 全圏の計算に向けて、定理\ref{th:eleven}では十一の余芯による生成と
 三つを除いた共通の商を示す。第\ref{sec:candidate}節では
@@ -71,7 +122,11 @@ Li の marking 写像による単位元の障害を、トーラスへの制限�
 McKay 対応により共通の図表を $X_6$ の比較先と結び、
 Cantat--Loray \cite{CantatLoray} の自己同型群の記述を使って
 重みを反転する代数的な貼り合わせを分類する。
-定理\ref{th:glue}は全 wrapped 圏を二つの商から復元する。
+直交性から二つの商を貼る形式的な部分は
+Morimura--Sibilla--Zhou \cite[Lemma 4.9]{MSZ} と
+Pascaleff \cite[Corollary 2.5]{Pas} による。特に \cite[第3節]{Pas} には
+Reeb 弦を用いる判定がある。本稿では両端の直交性をこの幾何で検証し、
+定理\ref{th:glue}で全 wrapped 圏を二つの商から復元する。
 この復元にはミラーに関する仮定はない。
 二つの局所的な比較条件から全 HMS が従い、どちらの貼り合わせになるかも
 整数 Euler 形式から一意に決まる。
@@ -86,7 +141,9 @@ Tonkonog \cite[Theorem 6.5]{TonkonogBS} の部分コンパクト化による閉�
 これにより対合で移り合う円板間の全 wrapped 射が消える（命題\ref{prop:balls}）。
 小領域の射の計算と合わせて、二つの拡大を同時に加えることができる。
 その六成分の自己準同型環が非可換クレパント解消になることは
-定理\ref{th:direct-nccr}で代数的に示す。Pomerleano \cite{Pomerleano} の
+定理\ref{th:direct-nccr}で代数的に示す。
+modifying 加群と反射的部分傾斜加群の一般的な対応については
+Iyama--Wemyss \cite[Theorem 1.19]{IWmod} を参照されたい。Pomerleano \cite{Pomerleano} の
 切断による局所同値から生成性を得て、対合の不変代数を計算する
 （定理\ref{th:stable-tilt}、\ref{th:cap-hms}）。
 この経路では \cite{SLM} の全圏の同値も、大領域の三項複体も使わない。
@@ -101,7 +158,10 @@ $A_3$ 特異点の最小解消が現れる。Ishii--Uehara \cite{IU} の点層�
 結果と Ishii--Ueda--Uehara \cite{IUU} の忠実性はこの曲面の台付き圏を扱う。
 第\ref{sec:extension}節ではこれらと Kent--Peifer \cite{KentPeifer} の環状組紐の
 表示を使い、ファイバー上で得る組紐の局所定数性と対合による制約を示す。
-さらに Anno--Logvinenko \cite{ALtwist} の球面関手の判定により、
+固定部分群の表示は Digne \cite[Theorem 5.1]{Digne} の $n=2$ の場合である。
+曲線に沿う ADE 特異点からの有限型 Artin 群作用と折り畳みについては
+Szendr\H oi \cite[Theorems 4.4, 4.8]{Szen} がある。
+本稿ではアフィン頂点も含めて、さらに Anno--Logvinenko \cite{ALtwist} の球面関手の判定により、
 不変部分群の生成元を退化ファイバーを越えて延ばす。
 これにより、中心を固定する共通部分の自己同値は全て図表の自己同値に吸収できる
 （定理\ref{th:extension}）。従って序論のパラメータ条件の下で
@@ -109,7 +169,7 @@ $A_3$ 特異点の最小解消が現れる。Ishii--Uehara \cite{IU} の点層�
  \mathcal C(V_y)\simeq\Perf(Y_y),\qquad\mathcal C(V_z)\simeq\Perf(Y_z)
 \]
 を得る（定理\ref{th:full-hms}）。第2節の $X_5$ に関する条件付き判定は
-この証明とは独立である。本稿は証明案であり、初出性は未確認である。
+この証明とは独立である。本稿は証明案であり、解析的比較と関手の降下の独立検証、初出性の確定は未了である。
 
 \section{二つの補集合の間の局所化}
 \subsection{比較の入力}

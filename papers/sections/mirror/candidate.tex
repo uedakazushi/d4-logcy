@@ -292,3 +292,150 @@ $\lambda,p,A,E$ に重み $2,-1,-3,-4$ を、$\mu,q,D,F$ に反対の重みを
 この環になり、$X=\lambda p^2,\ Y=\lambda^2E,\ Z=\lambda(\lambda pA-p^2-\lambda E)$
 はいずれも第二図表にも延びる。数値格子と Betti 数の一致からは、
 これらの函数の Floer 理論上の実現や全圏の生成はまだ従わない。
+
+\subsection{既知の局所 Calabi--Yau 三次元多様体との比較}\label{sec:root}
+$B=D_1\cap D_2$ と置く。射影直線束の切断のうち自己交叉数最小のものの
+類を $e$、ファイバーの類を $f$ と書く。次の配置は
+\cite[Table 4]{JKKV}、\cite[式(4.31),(4.32)]{MSW}、\cite[Table 1]{Nam}
+に現れる。
+\[
+\begin{array}{c|cc|cc}
+ & D_1 &[B]_{D_1}&D_2 &[B]_{D_2}\\ \hline
+ y&\mathbb F_6&e&\mathbb F_1&2e+2f\\
+ z&\mathbb F_6&e&\mathbb F_0&2e+f
+\end{array}
+\]
+実際、式\eqref{eq:candidate-normal}で $[e_1:a_1:b_1]=[s^2:st:t^2]$ と
+置くと、射影座標 $[s:t]$ の変換は $[\lambda s:t]$ または $[t:s]$ である。
+従って $D_2$ は表の通りであり、随伴により
+$C^2=-2-D_2\cdot C$ は順に $-1,0$ だから $e=[C]$ と取れる。
+$B\cdot f=2,\ B\cdot C=D_1\cdot C$ から表の右端を得る。
+いずれも $B^2_{D_2}=4$ なので三次元の随伴により $B^2_{D_1}=-6$。
+負の切断を持つ射影直線束の分類から左側も従う。
+
+この配置から $Y_\theta$ はトーリックではない。実際、トーラスが稠密開軌道を持てば、
+二つしかない固有既約曲面は個々に不変で、$D_2$ は $B$ を不変曲線とする
+トーリック曲面になる。全ての不変素因子の和は反標準因子であり、
+$(-K_{D_2})\cdot f=2=B\cdot f$ なので残りは全て $f$ と交点数零である。
+すると不変素因子の生成する群は $f$ との交点数一の類 $[C]$ を含まず、
+境界因子が Picard 群を生成することに反する。
+
+式\eqref{eq:candidate-pairing}の三列からなる交点写像 $\Z^3\to\Z^2$ の余核
+$G_\theta$ は順に $\Z/2,0$ である。
+これは \cite[式(4.22)--(4.25),(4.33)]{MSW} の一次形式対称性の計算と一致する。
+定理\ref{th:candidate-euler}の交代形式の余核の捩れは
+$G_\theta\oplus G_\theta$ に同型で、主稿 \cite[定理4.1]{Dfour} の
+無限遠のリンクの第二ホモロジーの捩れも同じ型を持つ。
+ここでは抽象有限群の型を比較している。
+
+$\mathcal R=\sqrt[2]{(D_2,B)}$ を二乗根スタックとする。
+Nam \cite[Theorem 3.2 の証明]{Nam} に従い、
+$\operatorname{Tot}(K_{\mathcal R})$ の粗空間 $P_\theta$ の被約特異曲線を
+吹いたものを $N_\theta$ とする。ここで比較するのはこの具体的な全空間である。
+
+\begin{proposition}\label{prop:root-model}
+$Y_\theta$ の $D_1\cup D_2$ に沿う複素解析的芽は $N_\theta$ の
+零切断の全逆像に沿う芽と同型である。一方、
+\[
+ \dim_\C HP^1(\Perf(N_\theta))=0,\qquad
+ \dim_\C HP^1(\Perf(Y_\theta))=
+ \dim_\C HP^1(\mathcal C(V_\theta))=1 .
+\]
+従って $\Perf(N_\theta)$ は後の二圏のいずれとも dg 森田同値にならない。
+この判定には定理\ref{th:full-hms}を使わない。
+\end{proposition}
+\begin{proof}
+まず式\eqref{eq:candidate-chart}で $U=E,\ V=\lambda p A-p^2-\lambda E$
+と置く。$A^2=UV$ であり、式\eqref{eq:candidate-glue}による $(U,V)$ の変換は
+$(\lambda^4 U,\lambda^2 V)$ または $(\lambda^3 V,\lambda^3 U)$ である。
+特異切断の近くで
+\[
+ i=1-\lambda V/8,\quad j=1-\lambda^2 U/8,\qquad
+ p_0=p-\lambda A/2,\quad U_0=iU,\quad V_0=jV,\quad A_0=A\sqrt{ij}
+\]
+とする。$i,j$ はそのままか交換され、平方根は切断上で一と取る。
+新座標の遷移は同じ線形変換で、直接計算により
+\[
+ A_0^2=U_0V_0,\qquad p_0^2+\lambda U_0+V_0=0 .
+\]
+実際、第二式の左辺は $\lambda^2(A^2-UV)/4$ である。
+周囲の五座標で微分は切断上で可逆なので芽の同型を得る。
+被約特異集合を順次吹く操作もこの同型で対応する。
+
+添字零を省き、この二式の模型で有理写像
+$[U:A:V]=[e':a':b']$ のグラフ閉包を取る。値域の二次曲線束は
+$D_2$ であり、$B$ は $\lambda e'+b'=0$ である。
+$e'=1$ の図表では $a'=\alpha,\ b'=\alpha^2$ として
+\[
+              p^2=-(\lambda+\alpha^2)U .
+\]
+$b'=1$ 側では $p^2=-(1+\lambda(a')^2)V$ となる。
+$p$ は底の $\mathcal O(-1)$ の座標で、$D_2$ 上では
+$\mathcal O(-f)=K_{D_2}(B)$ に対応する。
+従ってグラフは $s_B$ を $B$ の定義切断として
+$p^2=s_B u$、$u$ は $K_{D_2}^{\otimes 2}(B)$ の座標、という模型である。
+実際、$s_B$ の局所式を変えれば $u$ は $p^2/s_B$ として変換する。
+これは $P_\theta$ の表示である。局所的に $\xi^2=s_B$ を取り、
+標準束の座標を $\eta$ とすれば同時符号反転の不変式は
+$s_B,\ p=\xi\eta,\ u=\eta^2$ である。
+標準束の二乗が $K_{D_2}^{\otimes2}(B)$ の引き戻しとなることは
+$d s_B=2\xi\,d\xi$ からも分かる。
+
+この横断 $A_1$ の解消は本節の二段の吹き上げと一致する。
+$e'=1$ で $l=\lambda+\alpha^2$ と書けば、$(p,U,l)$ の吹き上げの
+$U$ 図表は $\beta=p/U,\ l=-U\beta^2$、
+$l$ 図表は $e_1=-p/l,\ p=-le_1,\ U=-le_1^2$ である。
+これらは第一段の $E$ 図表と第二段の $e_1$ 図表である。
+射影化した法錐が二次曲線なので二図表で足りる。
+$b'=1$ 側でも $U,V$ と $e_1,b_1$ を入れ替え $l=1+\lambda(a')^2$ とすれば同じで、
+同型は共通の稠密開集合上の同一視により貼れる。
+
+最後に $P_\theta$ は $(p,u)\mapsto(cp,c^2u)$、$0\le c\le1$ により
+$D_2$ に変形収縮する。$N_\theta\to P_\theta$ の有理係数の高次順像は
+次数二の $B$ 上の定数層の零延長だけである。固有底変換と、
+例外射影直線の複素の向きから従う。零次は定数層であり、$D_2$ と
+$B\simeq\mathbb P^1$ の奇数次コホモロジーは消えるので Leray スペクトル系列から
+$N_\theta$ の奇数次も全て消える。
+命題\ref{prop:candidate-betti}と滑らかな複素代数多様体に対する周期的巡回と
+de Rham の比較 \cite[Proposition 4.32, Remark 4.35]{Blanc} を使えば
+代数側の二つの等式を得る。シンプレクティック側では
+\cite[Lemma 5.28]{Pomerleano} により三次元の次数移動を入れると
+$HP^1$ は $V_\theta$ の偶数次コホモロジーに対応する。
+これはアフィン性による三次より上の消滅と \cite[定理4.1]{Dfour} から
+零次の一次元だけである。
+\end{proof}
+
+\begin{corollary}\label{cor:seifert}
+$Z_\theta$ の唯一の特異点の完備局所環は
+\[
+ R=\bigoplus_{n\ge0} H^0\big(D_2,\mathcal O(-nK_{D_2}-\lceil n/2\rceil B)\big)
+\]
+の正次数イデアルでの完備化に同型で、埋め込み次元は十一である。
+これは Wang \cite[式(3.9)]{Wang} の Seifert 錐の環に
+$(D_2,\Delta)=(D_2,B/2)$ を用いたものである。曲面配置は
+同論文の Table 12 の $10\mathrm a,7\mathrm a$ に順に対応する。
+\end{corollary}
+\begin{proof}
+$M=-2K_{D_2}-B$ と置く。$P_\theta$ の式 $p^2=s_B u$ で
+$p,u$ に次数一、二を与える。函数の次数 $2m,2m+1$ の局所基底は
+$u^m,pu^m$ なので係数はそれぞれ $mM,mM+f$ の切断となり、
+$\Gamma(P_\theta,\mathcal O)=R$ を得る。$P_\theta$ は正規なので解消後も同じである。
+$M$ は順に $2e+4f,2e+3f$ で非常に豊富である。
+$P_\theta$ は $u$ によって $\operatorname{Tot}(\mathcal O(-M))$ 上有限で、
+後者は偶数次部分環の錐に固有に写り、頂点の逆像は零切断である。
+従って $N_\theta\to\operatorname{Spec}R$ も固有で、頂点の逆像の台は
+零切断の全逆像である。実際、正次数の元の平方は正の偶数次である。
+
+命題\ref{prop:root-model}の座標変換は二項級数を用いて形式的にも成り立つ。
+両解消の固有写像に形式函数定理 \cite{StacksFF} を使うと、
+各完備環はこの形式近傍の大域函数環となる。同じ台を定めるイデアルの
+冪の列は互いに余終なので、ファイバーの非被約構造を指定する必要はない。
+
+最後に $\mathbb F_i$ の底への射で $\mathcal O(ae+bf)$ の順像は
+$a\ge0$ なら $\bigoplus_{j=0}^a\mathcal O(b-ij)$ となる。
+この表示で切断の積は添字の和と二元斉次式の積で与えられる。
+$M,f$ の各直和成分が非負次数であり、$0\le j\le 2m$ を
+$m$ 個の $0,1,2$ の和で書けるので、$R$ は次数一、二で生成される。
+その次元は $2,12$、一次どうしの積の像は
+$s_B H^0(\mathcal O(2f))$ の三次元である。従って埋め込み次元は $2+12-3=11$。
+\end{proof}
