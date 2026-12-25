@@ -1,0 +1,212 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\input{fricke-pairs/preamble}
+\theoremstyle{plain}
+\newtheorem*{maindfour}{定理 C}
+\title{二円錐曲線の境界と Fricke 補集合の\\ホモロジー的ミラー対称性}
+\begin{document}
+\maketitle
+\begin{abstract}
+境界の交線が二本の円錐曲線になる場合には、三次元二重被覆を対数曲線と
+トーラスの円板から調べる。そのクレパント解消を構成し、切断と射の次数集中の下で、
+全圏の生成を原点で完備化した加群の直既約成分の個数に帰着する。
+六実領域の張る数値格子は階数五であり、一つの移送で整数基底に替えられる。
+特異軸の構造層の第二シジジーを使って非可換クレパント解消を明示する。
+有限傾きでの弦数と閉入力の積の増大度を比較し、階数二以下の加群について
+自己準同型環の深さを決める。これにより大領域の一次自己射の消滅を示し、
+四小領域と一大領域に混合実形から作る拡大を加えて全圏の同値を得る。
+両大領域への射加群を、二重被覆の対合を用いて大域的な行列で記述する。
+二本の円錐曲線に順序を付け、周期を保つ移送が対の同型に由来することを示す。
+さらにアフィン三次元空間の Fricke 曲面の補集合の Gross--Siebert 環を計算し、
+その解消上の完全圏を、二円錐曲線のミラーから一つの対象を殺して得る。
+シンプレクティック側でも指数三のハンドル一つによる商を得る。
+余芯の自己射環を巻き数ごとに計算し、平面の構造層の自己 Ext 環と同定する。
+実三球面と五つの球体を使って余芯の二項表示を決め、両方の商を対応させる。
+\end{abstract}
+
+\section{Introduction}
+滑らかな三次元二次曲面 $Q\subset\PP^4$ と滑らかな超平面切断 $H$、滑らかな二次切断 $S$ をとる。
+$E=H\cap S$、$X=Q\setminus(H\cup S)$ と書く。まず $E$ が二本の滑らかな円錐曲線の和で
+二点で横断する場合を扱い、その後に Fricke 曲面の補集合への局所化を調べる。
+本稿と姉妹稿『楕円境界を持つ三次元二次曲面のホモロジー的ミラー対称性』
+（\href{https://github.com/uedakazushi/elliptic-logcy/blob/main/papers/quadric.tex}{楕円型稿}）は
+節番号を通しで用いる。参照の E は楕円型稿を表す。第2節には共通の準備を記す。
+\paragraph{境界を退化させた場合}
+$E$ を横断する二本の円錐曲線の和に退化させると $D_4$ 型の族が現れる。
+反標準サイクルを持つ曲面の周期は Gross--Hacking--Keel
+\cite[Theorem 1.8]{ghk-pairs} が扱い、次数四の del Pezzo 曲面上の
+二円錐曲線に対応する配置は Bergvall--Gounelas \cite[§7.2, Proposition 7.2]{bg-dp} に現れる。
+分類稿 \cite[定理27.1]{sl-d4} が扱う厳密な $D_4$ 型について、ここでは
+円錐曲線が横断する表示から出発する。中心の随伴次数は Pomerleano
+\cite[Theorem 1.2]{pom} による。この情報だけでは式\eqref{eq:double}の六係数が残る。
+一方、Gross--Siebert \cite{gs-intrinsic} の積のうち三つを数えると
+式\eqref{eq:d4-theta}が得られる。曲線類を一に特殊化した結果と
+$\SH^0$ を比べるため、境界を平滑化し、その内側の固定領域で Tonkonog
+\cite[Theorem 1.1, Proposition 5.12]{ton} の Borman--Sheridan 類を用いる。
+外側の切り口だけを非退化に変え \cite[Theorem A.1]{abw-contact}、
+Merry--Uljarevi\'c \cite[Theorem 3.10]{mu-max} の最大値原理で二動径の継続を扱う。
+有限段の代表に対する作用の下限からこの類が重み一以下であることを示し、
+局所系の捻りで三成分を分け、二つの三重点を交換する対合を利用する
+（補題\ref{lem:d4-cap}、定理\ref{th:d4-torus}）。
+一般の曲線計数理論の間の比較定理は用いない。
+
+二重被覆には $D_4$ と $A_1$ の特異軸が現れる。定理\ref{th:d4-resolution}で
+二軸の交点を含めて解消する。Van den Bergh \cite{vdb-flop} の傾斜束と
+Iyama--Wemyss \cite{iw-bo,iw-mm} の導来同値・極大化を用い、
+原点での直既約成分の個数だけで非可換クレパント解消を判定する
+（定理\ref{th:d4-six}）。軸上の他の点での障害を消すには形式的な軸方向の微分を使う。
+系\ref{cor:d4-hms}はこの判定を全 wrapped HMS に適用する。
+命題\ref{prop:d4-section}では実三単体を使って切断を構成し、
+系\ref{cor:d4-gram}では二軸での射加群のファイバー次元による判定を与える。
+さらに定理\ref{th:d4-num}で固有対象の数値格子を求める。
+六つの実領域には数値的な関係が一本あり、一つを移送すれば整数基底になる
+（命題\ref{prop:d4-move}）。この基底で生成を示すには
+系\ref{cor:d4-numerical-generation}により射の次数集中で十分である。
+一方、移送前の二大領域の間には両向きに一次射が一本ずつ残る。
+半周弦に関する条件 (L) の下での計算を定理\ref{th:d4-recognition}に、
+この条件を用いない証明を定理\ref{th:d4-real-images}に与える。
+この移送は反対側の実シートを保つため、数値基底に替えても一次射の障害が残る
+（命題\ref{prop:d4-fixed}）。そこで $D_4$ 軸の構造層の第二シジジーを用いて
+六成分の非可換クレパント解消を明示する（定理\ref{th:d4-syzygy}）。
+この代数計算は (L) に依存しない。
+定理\ref{th:d4-axis-object}で最後の一対象の実現を軸上の対象の検査に帰着する。
+さらに定理\ref{th:d4-orthogonal}、命題\ref{prop:d4-ball}では、
+一つの切断だけと交わる混合実形の三次元球体から拡大を構成する。
+同じファイバーで実三球面 $K$ を取り、四小領域と拡大 $J$ からの射が消え、
+負の大領域からの射が一本だけ残ることを示す。これで原点の完備化後にも
+六番目の成分を検出できる。従って巻き数付き中心の同定、一切断と五対象の
+次数集中から全同値を得る（系\ref{cor:d4-reduction}）。
+以下の主結果には条件 (L) も六球面による数値格子の決定も用いない。
+
+\begin{maindfour}[定理\ref{th:d4-full}]
+$H$ 上で二次切断が二本の滑らかな円錐曲線の和を切り出し、
+これらが相異なる二点で横断する場合を考える。$Q,H,S$ 自身は滑らかとする。
+$R_\star$ を式\eqref{eq:d4-target}の二重被覆の座標環とすると、
+$\SH^0(X)\simeq R_\star$ であり、
+\[
+ \operatorname{Perf}\cW(X)\simeq_{R_\star}\operatorname{Perf}(\widetilde Z)
+\]
+が整数次数付きで成り立つ。ここで $\widetilde Z$ は定理\ref{th:d4-resolution}の
+射影的クレパント解消である。
+\end{maindfour}
+
+\paragraph{最後の一次射を消す方法}
+第一の要点は、Ganatra--Pomerleano \cite[§2]{gp} と Pomerleano
+\cite[§§2.3, 4.1]{pom} の閉側の対数 PSS および有限傾きでの積を用いて、
+開側の三重点での弦数を一般階数の上界に変えることである。
+一つの丸めを固定し、重み $w$ 以下の閉入力を任意の非共鳴傾き
+$m>w$ から取れることを示す。開側では総周数による濾過を構成し、
+異なる入力傾きの和で積を評価する。
+補題\ref{lem:d4-growth}により、小領域は切断となり、そこでの閉開写像は
+濾過付き同型になる。逆向きの射との合成で下界も得られ、
+小領域から大領域への射加群の階数はちょうど二である。
+また、大領域間の一次射は原点に台を持つ。さらに一般点での合成を
+Rees 加群に持ち上げることで、六対象の随伴次数加群の有限生成性が従う。
+第二の要点は、五成分を経由する射を除くと六番目の成分の自己射環が
+剰余体になるという計算である（補題\ref{lem:d4-corner}）。
+これを使い、階数二以下の加群について、他の五成分との射の深さから
+自己射の深さを導く（命題\ref{prop:d4-low-rank}）。
+最後に Calabi--Yau 双対性から得た式\eqref{eq:d4-defect-length}で
+一次自己射の長さが零となる。
+さらに系\ref{cor:d4-global}では巻き数作用を使い、傾斜生成元の直和因子が
+定める加法圏を、明示した非可換クレパント解消の有限生成射影加群の圏と
+中心の全体にわたって同定する。
+補題\ref{lem:d4-polynomial}と定理\ref{th:d4-global-images}では、
+二大領域への射加群そのものを式\eqref{eq:d4-defect-matrices}で記述する。
+原点での二候補を区別するには、$K$ を一つの臨界値の周りで動かしたときの
+局所変分を使う（定理\ref{th:d4-real-images}）。
+Krishna--Ravi \cite[Theorem 1.4(1)]{kr-equiv} から得るのは
+多項式環上の対合の各固有加群の斉次基底である。
+二つの基底を $z$ の作用と両立させるため、分岐面 $e=0$ 上での標準化の後、
+$hs=e$ 上での像の直線を第一の面を動かさずに揃える。
+
+元の六実領域が検出できない部分も求まる。
+定理\ref{th:d4-axis-heart}で四小領域と $F_-$ の右直交圏を計算する。
+そこに $F_+$ からの消滅も課すと、$D_4$ 軸上の原点以外の各点に
+一つずつ、有限個の点だけを同時に使う直和が残る。
+各成分の生成元の自己射は $S^1\times S^2$ のコホモロジー環と同型で形式的である
+（定理\ref{th:d4-six-perp}）。原点での検出には二大領域間の両方向の一次射を使う。
+さらに原点で完備化した代数の完全圏では、六実領域の右直交圏は零になるが、
+六実領域は分裂生成しない（系\ref{cor:d4-incomplete}）。
+これに対し、四小領域と $J$ の右直交圏は、原点に台を持つ一つの単純加群で
+生成される。これは上の $K$ の像であり、右直交圏の中で負次数の自己射の消滅と
+零次自己射環によって特徴付けられる（系\ref{cor:d4-dual-sphere}）。
+さらに、この球面を上半平面の迂回路に沿って戻し、正の大領域の像の極小射影複体で
+負の大領域に対応する頂点が次数 $-1$ に一度だけ現れることを示す（命題\ref{prop:d4-u-position}）。
+二つの階数二の頂点の間に、四小領域を経由しない射がある。
+これと一次自己射の消滅を使うと、正の大領域の像は式\eqref{eq:d4-three-terms}の
+三項複体に決まる。特に $N$ 頂点の商に沿う導来制限は
+$[\C[s]\xrightarrow{s}\C[s]]$ 一個である
+（定理\ref{th:d4-three-terms}）。さらに定理\ref{th:d4-explicit-positive}で
+この複体の両微分を中心全体で明示する。完備局所では一次自己射の消滅から
+基底変換を求め、大域的には切断からの射に $Z_+$ が現れることと反射性を使う。
+
+さらに楕円型と $D_4$ 型の両方で局所周期座標を得る（定理\ref{th:period}）。
+二円錐曲線の族でも大域復元ができる。交線の一般化 Jacobian を使うと、
+標識付きパラメータ空間は五次元トーラスから二十一の部分トーラスを除いたものになり、
+平行移送による Lutz の問題 \cite[Conjecture 1.1]{lutz} をこの順序付きの族内で解ける
+（定理\ref{th:d4-marked-open}、\ref{th:d4-transport-torelli}）。
+格子上の移送群を決め、両ミラーの自己同値による作用を得る
+（定理\ref{th:d4-monodromy}、系\ref{cor:mirror-transport}）。
+
+分類稿 \cite[定理44.4, 系44.15]{sl-intrinsic} と合わせると、周囲を指定せずに二つの同値を
+適用する条件が得られる（系\ref{cor:intrinsic-mirror}）。
+同じ一般ファイバー格子を持つ $\A^3$ の Fricke 補集合にも
+Gross--Siebert \cite{gs-intrinsic} の構成を適用する。
+定理\ref{th:fricke-five-theta}で三つの積を求め、
+定理\ref{th:fricke-localization}で二重被覆の解消の順序を替えることにより、
+新しいミラー候補が一枚の平面を除いて得られることを示す。
+完全圏での局所化には \cite{vdb-flop,iw-bo} を使う。
+他方で単元射の臨界点の一つを無限遠に送ると、指数三の Weinstein ハンドルが
+一つだけ外れる。Ganatra--Pardon--Shende \cite[Proposition 11.2]{gps} の
+局所化を適用すると、Fricke 補集合そのものの wrapped 深谷圏も
+一つの余芯で割って得られる（定理\ref{th:fricke-handle}）。
+実余芯の切り口を二球面として表示し、底の偏角に沿う移送を二根を結ぶ弧で追う。
+これによる弦数の上界と重み付きの双対性から自己射環を決定し
+（定理\ref{th:fricke-self}）、$e$ を逆にした商の同値を得る。
+平面の構造層に当たる二つの射影分解を求めると、自己射環だけでは固定した同値での台を
+決められないことも分かる。そこで傾斜生成元との混合射の次数を調べる
+（系\ref{cor:fricke-amplitude}）。
+最後に消滅路の移送を選び、実三球面と五つの球体への射から
+原点で完備化した極小複体の項と向きを決める。
+これにより余芯の像はシフトを除き平面の構造層になる
+（定理\ref{th:fricke-five-hms}）。この対応が、既存の局所化定理に加えて
+二つの商を比較するために必要な部分である。
+
+未査読の分類稿 \cite{sl,sl-intrinsic} は対象の選択、網羅性とモジュライの説明に使う。
+個々の方程式についての証明は分類の完成に依存しない。
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+\input{fricke-pairs/geometry}
+\setcounter{section}{20}
+\input{fricke-pairs/fricke}
+\input{fricke-pairs/d4-model}
+\input{fricke-pairs/d4-theta}
+\input{fricke-pairs/d4-torus}
+\input{fricke-pairs/d4-section}
+\input{fricke-pairs/d4-six}
+\input{fricke-pairs/d4-numerical}
+\input{fricke-pairs/d4-chords}
+\input{fricke-pairs/d4-defect}
+\input{fricke-pairs/d4-recognition}
+\input{fricke-pairs/d4-syzygy}
+\input{fricke-pairs/d4-thimble}
+\input{fricke-pairs/d4-real-model}
+\input{fricke-pairs/d4-growth}
+\input{fricke-pairs/d4-corner}
+\input{fricke-pairs/d4-modifying}
+\input{fricke-pairs/d4-global}
+\input{fricke-pairs/period}
+\input{fricke-pairs/d4-marked}
+\input{fricke-pairs/intrinsic-mirror}
+\input{fricke-pairs/fricke-theta}
+\input{fricke-pairs/fricke-localization}
+\input{fricke-pairs/fricke-real}
+\input{fricke-pairs/fricke-kernel}
+\input{fricke-pairs/fricke-self}
+\input{fricke-pairs/fricke-route}
+\input{fricke-pairs/fricke-mixed}
+\bibliographystyle{alpha}
+\bibliography{fricke-pairs}
+\end{document}

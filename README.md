@@ -1,10 +1,12 @@
 # d4-logcy
 
-2026-12-25 / v0.5.1　日本語研究草稿（主稿 v0.2、ミラー稿 v0.5.1）
+2026-12-25 / v0.6　日本語研究草稿（主稿 v0.2、ミラー稿 v0.5.1）
 
 最初に [研究方針](00_research_plan.md) と [作業指示](AGENTS.md) を読む。[研究ノート](01_research_notes.md) は外部入力と未解決箇所の照合用。[research-hub](https://github.com/uedakazushi/research-hub) から再開できる。現行資料はこのリポジトリの main で管理する。
 
-## 二つの論文
+## 三つの論文
+
+[二円錐曲線稿](papers/fricke-pairs.tex)（SLM）は X₆ の全 wrapped HMS（定理21.41）、実領域の像、周期、X₅ への局所化と全 wrapped HMS（定理24.24）の証明案を収める。第21–24節は [SL₂ 楕円型稿](https://github.com/uedakazushi/elliptic-logcy/blob/main/papers/quadric.tex) と通し番号で、E は同稿の参照を示す。種数二の定理10.5は X₆ の全同値を仮定しない。
 
 - [d4-logcy.tex](papers/d4-logcy.tex) は原始単元の一般ファイバーが D₄ 型となる三次元多様体の内在的分類を扱う。分割原稿は [境界の欠損](papers/sections/algebraic/defect.tex)、[N = 7 と最小の欠損例](papers/sections/algebraic/next.tex)、[整数交叉形式](papers/sections/algebraic/integral.tex)、[種数二曲線からの復元](papers/sections/algebraic/moduli.tex)。
 - [d4-logcy-mirror.tex](papers/d4-logcy-mirror.tex) は二つの補集合の局所化、[種数二の族の球面](papers/sections/mirror/spheres.tex)、両系列の全 wrapped 圏の非同値性と全 wrapped HMS の証明案を扱う。共通の [文献](papers/references.bib) と [組版設定](papers/d4-common.sty) を使う。各稿を単独で組版できる。
@@ -30,14 +32,14 @@
 
 これは系列を決める。個々の同型類については主稿第1節と定理3.1のパラメータの有限同一視を使う。網羅性は [sl2-logcy の引用版](https://github.com/uedakazushi/sl2-logcy/tree/10da851b039407141fcb0cd030d8a07874f34e17/papers) の模型・周期等を入力とする。具体式の整数交叉形式はこの網羅性に依存しない。
 
-X₆ から X₅ への局所化と両者の全 wrapped HMS の証明案は [sl2-logcy-mirror の引用版](https://github.com/uedakazushi/sl2-logcy-mirror/tree/7073d56d6675b76b8344601a4064e1e477a718e4/papers) にある。両稿とも独立査読、形式検証、初出性の確定は未了。
+各稿の証明案の独立査読・形式検証・初出性の確定は未了。
 
 ## 種数二の全 wrapped 圏
 
 - [第4節](papers/sections/mirror/torus.tex) の定理4.5で、V_y と V_z は整数次数付き ℂ 線形 dg 森田非同値となる。完全トーラスと正の同変理論で負巡回から周期的巡回への非消滅を証明し、固有対象全体の Euler 形式の基本因子を (1,2) と (1,1) に決める。以下の全圏の記述や他稿の HMS には依存しない。
 - [第5節](papers/sections/mirror/handles.tex) と [両端の直交性](papers/sections/mirror/ends.tex) に十一余芯、両端の核と中央の商の証明案がある。定理7.6で全圏を二つの同じ圏 C(Q) の C(M) 上のホモトピーファイバー積として表す。二つの制限の対応が系列に依存する。
 - [第6節](papers/sections/mirror/candidate.tex) で二つのミラー候補 Y_y, Y_z を構成する。[第7節](papers/sections/mirror/bridge.tex) は McKay 対応と局所化、[定理7.4](papers/sections/mirror/transition.tex) は重みを反転する貼り合わせの分類を扱う。整数格子でどの貼り方がどの系列に対応するかを決める。
-- **種数二の両系列の全 wrapped HMS**　[定理10.5](papers/sections/mirror/extension.tex) に、序論のパラメータ条件の下で C(V_y) ≃ Perf(Y_y), C(V_z) ≃ Perf(Y_z) を与える証明案がある。sl2-logcy-mirror の全圏の同値や実大領域の計算は仮定しない。第2節での X₅ への局所化の条件とは独立である。
+- **種数二の両系列の全 wrapped HMS**　[定理10.5](papers/sections/mirror/extension.tex) に、序論のパラメータ条件の下で C(V_y) ≃ Perf(Y_y), C(V_z) ≃ Perf(Y_z) を与える証明案がある。二円錐曲線稿の全圏の同値や実大領域の計算は仮定しない。第2節での X₅ への局所化の条件とは独立である。
 - [定理8.3](papers/sections/mirror/center-four.tex) は円板ポテンシャルから巻き数付き中心を決定する。[定理8.4](papers/sections/mirror/six-algebra.tex) は六加群の非可換クレパント解消を与える。[命題8.5](papers/sections/mirror/balls.tex) で四つの消滅円板を同時に分離する。[命題8.6](papers/sections/mirror/small.tex) の四つの実領域を使い、[定理8.9](papers/sections/mirror/direct.tex) で対合が保つ傾斜生成元を構成し、[定理8.10](papers/sections/mirror/deck.tex) で不変代数から C(Q) ≃ Perf(W) を得る。
 - [定理9.4・9.5](papers/sections/mirror/central.tex) では中央の商を λ の可逆化と同定し、遷移が中心の重みを反転することを示す。定理10.1の自己同値の延長は [例外鎖と組紐群](papers/sections/mirror/braid.tex) および [退化ファイバー上の相対捩り](papers/sections/mirror/relative-twists.tex) を使う独立の代数的結果。
 - [命題8.15](papers/sections/mirror/large-alt.tex) は生成元の一成分を交換し、仮定8.11に列挙した三項複体などの条件を圏内で実現する。これらの対象と実大領域との同一視は未検証。定理10.5はこの別経路を用いない。解析的な移送・巻き付けと大域の貼り合わせの再検査を優先する。
@@ -49,6 +51,8 @@ X₆ から X₅ への局所化と両者の全 wrapped HMS の証明案は [sl2
 ```sh
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/d4-logcy.tex"
 latexmk -norc -r "$PWD/.latexmkrc" "$PWD/papers/d4-logcy-mirror.tex"
+latexmk papers/fricke-pairs.tex
+python3 computations/fricke.py
 python3 computations/check.py
 python3 computations/check_mirror.py
 ```
@@ -60,3 +64,5 @@ python3 computations/check_mirror.py
 証明内の小見出しには `d4-common.sty` の `\proofstep{見出し}` を使う。LaTeX の版によって `\paragraph` が証明環境のリスト処理と競合する問題を避けるためである。
 
 2026-12-25 に両稿を空の補助ファイルから上記レシピ相当で組版（主稿16頁、ミラー稿80頁）。未定義参照・引用、組版ログの行幅超過、欠落文字なし。SyncTeX の圧縮ファイル、VS Code 設定の JSON、検算の実行を確認した。VS Code の画面操作は未実施。
+
+二円錐曲線稿の検算は中心、六加群と三項複体、総周数の有限範囲、21壁、Fricke 補集合の余芯と二つの商を扱う。

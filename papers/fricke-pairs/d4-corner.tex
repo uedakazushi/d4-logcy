@@ -1,0 +1,139 @@
+% !TeX root = ../fricke-pairs.tex
+\subsection{原点での一成分の商}\label{sub:d4-corner}
+
+定理\ref{th:d4-syzygy}の六成分のうち $U$ を取り出し、他の五成分を経由する
+自己射を零としたときの環を求める。この小節では原点で完備化し、加群の完備化の記号を省く。
+すなわち
+\[
+ S=\C[[h,s,e]],\quad p=hs-e,\quad b=ep,\quad d=b-4h,\quad
+ \widehat R=\widehat R_o=S[z]/(z^2-bd)
+\]
+とし、$Q(g)=(g,z)$、$N=\ker(\widehat R^3\xrightarrow{(h,\,e,\,z)}\widehat R)$
+とする。$U$ は $S^4$ に $z$ を次の行列 $Z$ で作用させたものである。
+\[
+ A=\begin{pmatrix}h&e\\e&se\end{pmatrix},\qquad
+ B=d\operatorname{adj}(A)=d\begin{pmatrix}se&-e\\-e&h\end{pmatrix},
+ \qquad Z=\begin{pmatrix}0&B\\ A&0\end{pmatrix}.
+\]
+
+\begin{lemma}\label{lem:d4-corner}
+$D_0=\widehat R\oplus Q(e)\oplus Q(p)\oplus Q(d)\oplus N$、
+$D=D_0\oplus U$、$\Gamma=\operatorname{End}_{\widehat R}(D)$ とし、
+$U$ への射影に対応する冪等元を $\varepsilon\in\Gamma$ とする。このとき
+\[
+ \Gamma/\Gamma(1-\varepsilon)\Gamma
+ \simeq\operatorname{End}_{\widehat R}(U)/[D_0](U,U)\simeq\C .
+\]
+ここで $[D_0](U,U)$ は $D_0$ の有限直和を経由する射のイデアルである。
+\end{lemma}
+
+\begin{proof}
+最初の同型は商で $U$ 以外の成分の恒等射が消えることによる。
+第二の同型を行列で示す。
+
+\paragraph{自己射の八つの座標}
+$Z$ と可換な行列を $\left(\begin{smallmatrix}X&W\\V&Y\end{smallmatrix}\right)$
+とする。$\det A=b$ なので、分数体上では
+\[
+ Y=AX\operatorname{adj}(A)/b,\qquad
+ W=d\operatorname{adj}(A)V\operatorname{adj}(A)/b
+\]
+で決まり、これで可換性の全ての式を満たす。
+$e,p$ は非同伴な素元で $d$ の因子ではない。従って二つの分子が
+$e,p$ それぞれで割れる条件を求めればよい。
+$e$ を法とすると $X_{12}=ey,\ V_{22}=ey'$ と書けることが条件である。
+$p$ を法とすると $A=h(1,s)^{\mathsf t}(1,s)$、
+$\operatorname{adj}(A)=h(s,-1)^{\mathsf t}(s,-1)$ となる。
+よって $S/(p)$ で $h^2s$ を消去すれば
+\[
+ X_{11}-X_{22}+sX_{21}-hy=0,\qquad
+ sV_{11}-V_{12}-V_{21}+hy'=0
+\]
+を得る。以上により対角ブロックの部分と非対角ブロックの部分に
+それぞれ独立な四座標を取れる。両者で同じ文字 $(a,c,y,w)$ を使い、順に
+\[
+ X=\begin{pmatrix}a&ey\\ c&a+sc-hy+pw\end{pmatrix},\qquad
+ V=\begin{pmatrix}a&c\\ sa-c+hy+pw&ey\end{pmatrix}
+\]
+と書く。対角部分では $V=0$、非対角部分では $X=0$ とする。
+
+\paragraph{階数一の成分を経由する射}
+$g=1,e,p,d$ とする。$Q(1)=\widehat R$ も含め、$Q(g)$ の $S$ 基底を
+$(g,z)$ とすれば $z$ の行列は
+$\left(\begin{smallmatrix}0&bd/g\\g&0\end{smallmatrix}\right)$ である。
+四次の列 $v$、行 $r$ に対し、二つの行列
+\[
+ Q(g)\longrightarrow U\colon\quad
+ \begin{pmatrix}v&Zv/g\end{pmatrix},\qquad
+ U\longrightarrow Q(g)\colon\quad
+ \begin{pmatrix}rZ/g\\ r\end{pmatrix}
+\]
+は成分が $S$ に入る限り $\widehat R$ 線形である。これは $Z^2=bdI_4$ による。
+従って $(vrZ+Zvr)/g$ は $Q(g)$ を経由する。
+
+二次の列 $x,t$ から $v,r$ を作る四通りを次に示す。
+右端は合成のうち指定すれば他のブロックが決まる部分である。
+\[
+\begin{array}{c|cc|c}
+ &v^{\mathsf t}&r&\text{合成}\\ \hline
+ 1&(x^{\mathsf t},0)&(0,t^{\mathsf t})&X=xt^{\mathsf t}A/g\\
+ 2&(0,x^{\mathsf t})&(t^{\mathsf t},0)&X=Bx t^{\mathsf t}/g\\
+ 3&(x^{\mathsf t},0)&(t^{\mathsf t},0)&V=Ax t^{\mathsf t}/g\\
+ 4&(0,x^{\mathsf t})&(0,t^{\mathsf t})&V=xt^{\mathsf t}A/g
+\end{array}
+\]
+$E_1,E_2$ を $S^2$ の標準基底、$u=(s,-1)^{\mathsf t}$ とする。
+次の各行では実際に $Zv$ と $rZ$ が $g$ で割れる。
+これは $AE_2=e(1,s)^{\mathsf t}$、$BE_1=de(s,-1)^{\mathsf t}$、
+$Au=pE_1$、$B=d\operatorname{adj}(A)$ と対称性から分かる。
+右端は上の合成に代入した四座標である。
+\[
+\begin{array}{c|ccc|c}
+ \text{型}&g&x&t&(a,c,y,w)\\ \hline
+ 1&e&E_2&E_2&(0,1,0,0)\\
+ 1&1&E_2&E_1&(0,h,0,-1)\\
+ 1&1&E_1&E_1&(h,0,1,0)\\
+ 1&1&E_1&E_2&(e,0,s,1)\\
+ 1&p&u&u&(s,-1,0,0)\\
+ 2&d&E_2&E_2&(0,0,-1,0)\\ \hline
+ 3&e&E_2&E_1&(1,0,0,0)\\
+ 3&1&E_1&E_1&(h,0,0,-1)\\
+ 4&1&E_2&E_1&(0,0,1,0)
+\end{array}
+\]
+例えば型1の第二行では $X$ の第二行が $(h,e)$ で、
+$e=sh-p$ より $w=-1$ である。
+上六行の $S$ 線形結合で、対角部分の $c,y,w$ の各基底と
+$a$ の基底の $h,s,e$ 倍を得る。下三行では非対角部分の
+$a,y,w$ の各基底を得る。
+
+\paragraph{第二シジジーを経由する射}
+非対角部分の $c$ の基底は $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$
+を用いて $V=J,\ W=dJ$ と書ける。
+$N$ の $S$ 基底を定理\ref{th:d4-syzygy}の
+\[
+ n_0=(-e,h,0),\quad n_1=(z,0,-h),\quad n_2=(0,z,-e),\quad n_3=(-esd,ed,z)
+\]
+とする。この順での $z$ の行列と、$F:U\to N$, $G:N\to U$ の行列を
+\[
+ Z_N=\begin{pmatrix}
+ 0&ed&esd&0\\ -e&0&0&-esd\\ h&0&0&ed\\ 0&-h&-e&0
+ \end{pmatrix},\quad
+ F=\begin{pmatrix}
+ 0&0&0&d\\1&0&0&0\\0&1&0&0\\0&0&-1&0
+ \end{pmatrix},\quad
+ G=\begin{pmatrix}
+ 1&0&0&0\\0&0&0&d\\0&0&1&0\\0&-1&0&0
+ \end{pmatrix}
+\]
+と書く。行列積を取ると
+\[
+ Z_NF=FZ,\qquad ZG=GZ_N,\qquad
+ GF=\begin{pmatrix}0&dJ\\J&0\end{pmatrix}.
+\]
+よってこの基底も $[D_0](U,U)$ に入る。
+
+以上から商は恒等射の $\C$ 倍で張られる。恒等射が消えるなら $U$ は
+$D_0$ の有限直和の直和因子となる。完備局所環上の Krull--Schmidt 性と
+定理\ref{th:d4-syzygy}の六成分の直既約性、相異性に反するので商は $\C$ である。
+\end{proof}

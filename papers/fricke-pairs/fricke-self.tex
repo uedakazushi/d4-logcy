@@ -1,0 +1,153 @@
+% !TeX root = ../fricke-pairs.tex
+\subsection{余芯の自己射環と混合射の次数}\label{sub:fricke-self}
+
+$V=D_{\mathrm{out}}$ とし、第\ref{sub:fricke-nccr-kernel}小節の
+$P,A,B,R$ を用いる。この小節の重みは巻き数の負号である。
+すなわち $h,e,s,z$ の重みは $2,1,-1,2$ であり、
+$\langle j\rangle$ は重みを $j$ 増す。コホモロジー次数とは独立である。
+
+\begin{theorem}\label{th:fricke-self}
+外側の余芯の自己射環は中心作用を含めて式\eqref{eq:fricke-kernel}と一致する。
+\[
+ HW^*(V,V)=\C[e,b]\otimes\bigwedge(\nu),\qquad
+ (h,s,e,z)=((b^2-e^2)/4,0,e,eb).
+\]
+$b$ は零次で重み一、$\nu$ は一次で重み二である。
+従って定理\ref{th:fricke-spiral}の上界は全て等号である。
+\end{theorem}
+
+\begin{proof}
+\paragraph{重み付きの双対}
+$C=\operatorname{RHom}(V,V)$ と置く。
+定理\ref{th:d4-full}の傾斜生成元 $T$ を用いて
+\begin{equation}\label{eq:fricke-weighted-duality}
+ C\simeq\mathbf R\operatorname{Hom}_P(C,P)\langle2\rangle
+\end{equation}
+を重み付きで使えることを確かめる。六頂点の大域行列表示が
+特定の基底で重みを保つことまでは要らない。
+
+実領域、混合実形の $W$ と $V$ 上では単元の偏角が持ち上がる。
+移送後も持ち上げを運べる。弦の偏角の増分を両端の値で補正して
+整数の巻き数が定まり、多角形の境界に沿う加法性から全ての積が斉次である。
+定理\ref{th:d4-orthogonal}の二つの錐で使う $q,\xi$ は順に
+$\C[s]$ 上自由階数一の加群の斉次生成元に取れる。
+実際、有限生成性から重みは上に有界であり、$s$ を法とする基底を
+斉次に持ち上げて重みについて降下帰納法を使えばよい。
+従って錐の各項の重みをずらせば $J$ も重みを持つ。
+
+$\Lambda=\operatorname{End}(T)$ と置く。
+コホモロジー次数零への集中による形式性は重みを保つ。
+実際、最小模型への縮約を重みごとに取り、高次積は次数で消える。
+従って $V$ の米田加群も重み付きで扱え、全重みの射の直和で自己射複体を計算できる。
+詳しくは、コホモロジーが有限生成で $\Lambda$ の大域次元は有限だから、
+各コホモロジー加群の斉次生成元による自由分解を有限段で切れる。
+通常の射影性から重み付きの射影性へは分裂の重み零成分を取ればよい。
+切断三角を順次使って有限生成重み付き射影加群の有界複体に戻せるので、
+射の計算に直積を取る必要はない。
+
+切断 $E$ からの射を取れば $\Lambda$ は重み付き加群の自己準同型環である
+（定理\ref{th:d4-full}の証明）。
+その行列の跡は重み零で、$R$ 上の完全な対を与える。
+これは高さ一での行列環の計算と反射性による。
+さらに $R=P\oplus Pz$ から $z$ 係数を取る完全対は重み $-2$ である。
+$\Lambda$ は $P$ 上射影的なので、有限射影複体の項ごとにこの対を取り、
+超跡の符号を付ければ式\eqref{eq:fricke-weighted-duality}を得る。
+
+\paragraph{二つの加群}
+定理\ref{th:fricke-real}、系\ref{cor:fricke-inverse}、
+定理\ref{th:fricke-spiral}から $C$ のコホモロジーは
+$M=H^0 C,\ N'=H^1 C$ だけで、どちらも $s$ が殺す。
+$M$ は非負の重み、$N'$ は二以上の重みを持ち、各々 $A$ 上有限生成である。
+$A=P/(s)$ の長さ一の分解から、$A$ 加群 $H$ に対し
+\[
+ \mathbf R\operatorname{Hom}_P(H,P)
+   \simeq\mathbf R\operatorname{Hom}_A(H,A)\langle1\rangle[-1]
+\]
+である。切断三角 $M\to C\to N'[-1]$ を双対化すると
+\begin{align}
+ M&\simeq\operatorname{Hom}_A(N',A)\langle3\rangle,\label{eq:fricke-self-zero}\\
+ 0&\longrightarrow\operatorname{Ext}^1_A(N',A)\langle3\rangle\longrightarrow N'
+ \longrightarrow\operatorname{Hom}_A(M,A)\langle3\rangle
+ \longrightarrow\operatorname{Ext}^2_A(N',A)\langle3\rangle
+ \longrightarrow0 .\label{eq:fricke-self-one}
+\end{align}
+ここで必要なのはコホモロジー上での $s$ の消滅である。
+
+$A$ は正則二次元環なので、式\eqref{eq:fricke-self-zero}より $M$ は反射的で局所自由である。
+原点の基底を斉次に持ち上げれば自由基底になる。
+重み $n$ での次元は $n+1$ 以下であり、
+$A_n$ の次元は $\lfloor n/2\rfloor+1$ なので階数は二以下。
+単位があるので非零で、$K=\operatorname{Frac}(A)$ 上では
+$z^2=e^2(e^2+4h)$ が既約なため、ちょうど二である。
+従って $M_K=K[b]$、$b=z/e$ であり、
+$A$ 上の有限性と $B$ の整閉性から
+\[
+                  A\oplus Aeb=R/(s)\ \subseteq M\subseteq B=A\oplus Ab .
+\]
+よって $M=A\oplus Ib$、$(e)\subseteq I\subseteq A$ となる。
+反射性から $I$ は高さ一で決まり、$I=(e)$ または $A$ である。
+
+式\eqref{eq:fricke-self-one}の最後の項は負の重みしか持たない。
+実際、$N'$ の原点台の部分を除いた商は深さが原点で一以上なので、
+その二次 Ext は零となる。原点以外にも深さ零の閉点はない。
+随伴素点は有限で重み作用で不変だからである。
+原点台の有限長部分は重み $j\ge2$ の剰余体で濾過でき、
+Koszul 分解よりその二次 Ext の重みは $-3-j$ である。
+一方、$M$ の二通りの基底の重みは $(0,2)$ または $(0,1)$ だから、
+$\operatorname{Hom}_A(M,A)\langle3\rangle$ は正の重みしか持たず、
+従って最後の項は零である。
+
+$M=R/(s)$ なら $N'$ の商に重み一が現れて矛盾する。
+ゆえに $M=B$ であり、$N'$ は $B\langle2\rangle$ に全射する。
+実際 $b$ 係数による双対性を使った。重み $n\ge2$ でこの商の次元は
+$n-1$ だから定理\ref{th:fricke-spiral}より全射は同型である。
+$e$ は $N'$ 上非零因子なので、$eb=z$ の中心性から
+$b$ の両側作用は一致し、上の同型も $B$ 線形である。
+一次同士の積は次数から零であり主張を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:fricke-amplitude}
+$T$ を定理\ref{th:d4-full}の傾斜生成元とする。
+$V$ が二つの錐\eqref{eq:fricke-two-cones}のいずれかのシフトであるための
+必要十分条件は、ある整数 $l$ について
+\begin{equation}\label{eq:fricke-amplitude}
+ \operatorname{Hom}^{>l}(T,V)=0,\qquad
+ \operatorname{Hom}^{>1-l}(V,T)=0
+\end{equation}
+となることである。これが成立すれば $X_5$ の全 wrapped HMS を得る。
+\end{corollary}
+\begin{proof}
+$V$ を $V[l]$ に取り替えて $l=0$ とする。
+$C_1=\operatorname{RHom}(T,V)$ と逆向きの $C_2$ は、重みを忘れて
+$P$ 上互いに双対である。これは式\eqref{eq:fricke-weighted-duality}と同じ証明でよい。
+式\eqref{eq:fricke-amplitude}から各閉点で $C_1$ の導来ファイバーは
+次数 $-1,0$ に入る。従って局所極小複体は二項である。
+$s$ を逆にすれば零なので、二項は同じ階数で微分は単射である。
+よって $Y=H^0 C_1$ だけが残る。射影次元は $P$ 上高々一で、
+$sY=0$ だから各頂点で $A$ 上局所自由である。
+
+定理\ref{th:fricke-self}の $B$ は合成により各頂点に作用し、
+$A$ の正則列を使うと各頂点は $B$ 上でも局所自由である。
+$V(s)$ の一般点では $R$ は正則であり、$\Lambda$ は行列環である。
+そこで $Y$ は剰余体上の単純加群一つである。実際、$s$ が殺し、
+自己準同型環がその剰余体だからである。
+従って $E,E_e$ の頂点はともに $B$ 上階数一であり、
+$\operatorname{Pic}(B)=0$ から系\ref{cor:fricke-two-tests}を適用できる。
+逆は命題\ref{prop:fricke-two-cones}の二項表示から直ちに従う。
+\end{proof}
+
+\begin{corollary}\label{cor:fricke-local-hms}
+$e$ を逆にすれば、式\eqref{eq:fricke-amplitude}を仮定せず
+$\mathcal C(X_5)[e^{-1}]^\natural\simeq
+\operatorname{Perf}(\widetilde Z_5|_{e\ne0})$ を得る。
+ここで左辺の中心作用は式\eqref{eq:fricke-viterbo}の商から誘導する。
+\end{corollary}
+\begin{proof}
+$\operatorname{Spec}R$ の $e\ne0$ の部分は滑らかであり、そこで解消は同型である。
+$V$ の像の台は系\ref{cor:fricke-inverse}と定理\ref{th:fricke-self}から
+ちょうど $V(s)$、すなわち $T$ のこの開集合への制限である。
+アフィン上の台による分類を系\ref{cor:fricke-support}と同じく用いると、
+両方の核が一致する。中心元の可逆化と一対象を殺す商とは普遍性により可換である。
+ここでは $e$ の可逆化を $e$ 倍の錐を全対象について殺す操作とし、
+いずれも最後に冪等完備化する。
+\end{proof}

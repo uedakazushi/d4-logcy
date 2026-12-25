@@ -1,0 +1,72 @@
+% !TeX root = ../fricke-pairs.tex
+\section{開三次元多様体からの判定と Fricke 曲面の補集合}\label{sec:intrinsic-mirror}
+
+\subsection{一般ファイバーと交叉形式から選ぶミラー}
+ここでは抽象代数多様体 $U$ を入力にする。
+$\mathcal C(U)$ は標準アファイン完備化での第\ref{sec:geometry}節の圏とする。
+厳密な log Calabi--Yau とは滑らかな射影コンパクト化の被約境界が
+単純正規交叉反標準因子となることをいう。対数体積形式の直線は $U$ に内在する。
+実際、二つのコンパクト化の共通対数解消を取ると、
+対数微分の引き戻しは高々単純極を持ち、逆に単純極の条件は各境界成分の
+一般点に降ろせる。よって両者の大域対数最高次形式の空間は一致する。
+従って以下の同型による完備化の移送では整数次数も運ばれる。
+具体的には同型先の正の対の偏極と計量を引き戻して完備化を取れる。
+
+\begin{corollary}\label{cor:intrinsic-mirror}
+$U$ は滑らかな連結アフィン厳密 log Calabi--Yau 三次元多様体で、
+$\operatorname{Pic}(U)=0,\ \C[U]^*/\C^*=\langle [t]\rangle\simeq\Z$ とする。
+
+原始単元 $t:U\to\Gm$ の一般ファイバーを $F$、
+$H_2(F;\Z)$ の交叉形式の根基とその商を $R,L$ とする。
+$N=-\chi_c(U)$、
+$\iota$ を $H_3(U;\Q)$ の交叉形式の階数とする。
+次の各行の下で、右辺への整数次数付き dg 森田同値が存在する。
+\[
+\begin{array}{c|c|c}
+ F & U &\mathcal C(U)\\ \hline
+ \operatorname{rank}R=2,\ b_2(F)=7&N\le 8&\operatorname{Perf}(Y_*)\\
+ \operatorname{rank}R=1,\ L\simeq D_4(-1)&N=6,\ \iota=0&
+ \operatorname{Perf}(\widetilde Z)
+\end{array}
+\]
+ここで $D_4(-1)$ は負定値の根格子である。各行は対応する幾何的な族への所属も
+特徴付ける。二つの圏は、式を与えるパラメータによらず互いに森田同値でない。
+\end{corollary}
+\begin{proof}
+分類稿 \cite[定理44.4, 系44.15]{sl-intrinsic} により第一行では
+第E3節の横断対、第二行では補題\ref{lem:fricke-pair}の
+二円錐曲線の対の補集合を復元でき、逆も成り立つ。
+特に後者の二次切断はアフィン部分で滑らかであり、無限遠では交線の滑らかな点で
+横断し、二節点でも二次切断自体は滑らかである。
+ここに定理E19.5と定理\ref{th:d4-full}を適用する。
+固有対象の Euler 汎関数が張る格子 $V_\Z$ は森田不変で、
+定理E6.1と定理\ref{th:d4-num}からそれぞれ階数八と六である。
+\end{proof}
+
+\begin{corollary}\label{cor:mirror-transport}
+この二つのミラー上の完全圏の $\C$ 線形 dg 森田自己同値が
+$V_\Z$ 上に誘導する群は、同定を選べば順に次の群を含む。
+\[
+\begin{aligned}
+ &\operatorname{Hom}(D_6,\Z^2)\rtimes
+        \bigl(\mathrm{SL}_2(\Z)\times W(D_5)\bigr),\\
+ &\operatorname{Hom}(D_5,\Z)\rtimes
+        \bigl(\{\pm1\}\times W(D_4)\bigr).
+\end{aligned}
+\]
+また各族で移送により得た二つの圏の同値が $V_\Z$ 上の射影周期を保てば、
+その格子上の作用は対の射影同型により実現される。
+第二行では二本の円錐曲線を順序付けて移送する。
+\end{corollary}
+\begin{proof}
+基点で同値を一つ固定し、補題\ref{lem:transport}の閉路の作用をこれで共役する。
+体積形式は閉路上で始終点を一致させて取れる。移送球面での
+$\lambda_K\mapsto[K]$ はこの作用と可換であり、これらが格子を生成する。
+従って定理E5.1と定理\ref{th:d4-monodromy}から包含が従う。
+射影周期とはこの同定で運んだ $\lambda_K\mapsto\int_K\eta$ の直線であり、
+その保存に系E5.7と定理\ref{th:d4-transport-torelli}を適用する。
+\end{proof}
+
+ここで周期の直線は追加データである。圏の同値類だけは各族内で一定である。
+また $N=6$ でも $\iota=4$ なら、分類稿の式 (44.6) にある種数二の曲線が現れ、
+第二行の同値は適用していない。分類稿の定理44.13, 44.14 により、$N\le6$ では臨界スキームは自動的に有限で長さが $N$ に等しい。以下では $N=5$ の場合を考える。

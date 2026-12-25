@@ -1,0 +1,367 @@
+% !TeX root = ../fricke-pairs.tex
+\subsection{階数二以下の加群の自己射}\label{sub:d4-low-rank}
+
+引き続き原点で完備化する。$D_0$ の五成分との射についての深さの条件から、
+小さい階数の加群の自己射についても同じ条件を導く。
+\cite[Theorem 4.17]{iw-mm}の部分傾斜加群と modifying 加群との対応に関連するが、
+ここでは自己拡大の消滅を一頂点の商から直接示す。
+
+\begin{proposition}\label{prop:d4-low-rank}
+補題\ref{lem:d4-corner}の記号を使う。$M$ が階数二以下の有限生成
+反射的 $\widehat R$ 加群であり、
+$\operatorname{Hom}_{\widehat R}(D_0,M)$ が極大 Cohen--Macaulay ならば
+$\operatorname{End}_{\widehat R}(M)$ も極大 Cohen--Macaulay である。
+さらに、この条件を満たす直既約加群のうち
+$\operatorname{add}D$ に入らないものは同型を除き高々一つである。
+\end{proposition}
+\begin{proof}
+右 $\Gamma$ 加群 $X=\operatorname{Hom}_{\widehat R}(D,M)$ を取る。
+$D$ が $\widehat R$ を含むので、この関手は充満忠実である。
+実際、$\widehat R$ 成分に制限して元の加群の間の写像を読み取り、
+$\widehat R\to D$ の各射と合成すれば他の全成分も決まる。
+とくに有限生成射影加群は $\operatorname{add}D$ に対応し、
+$\varepsilon\Gamma$ は $U$ に対応する。
+
+\paragraph{極小表示の長さ}
+$\Gamma$ は定理\ref{th:d4-syzygy}による NCCR の完備化で、$S$ 上自由である。
+その有限生成加群の射影次元は有限である。実際、完備化前の局所化で
+左単純加群の有限射影分解を取り完備化する。単純加群は中心の剰余体上にあり
+完備化で変わらないから、これらと右加群の極小射影分解のテンソルを取ると
+有限性が従う。ここでは完備局所環上有限な環が半完全であることを使った。
+
+一般点での行列の跡は
+$\Gamma\simeq\operatorname{Hom}_{\widehat R}(\Gamma,\widehat R)$
+を両側加群として与える。これは余次元一で完全対となり両辺が反射的だからである。
+$z$ の係数を取って $S$ 双対に移すと、射影分解に対する随伴により
+\[
+ \operatorname{Ext}^j_\Gamma(X,\Gamma)\simeq\operatorname{Ext}^j_S(X,S)
+\]
+を左 $\Gamma$ 加群として得る。$X$ は $S$ 上深さ二以上である。
+実際、$M$ は仮定から $S$ 上自由で、$D$ の有限表示に
+$\operatorname{Hom}_{\widehat R}(-,M)$ を施せば $X$ は自由 $S$ 加群間の写像の核になる。
+よって右辺は $j\ge2$ で零である。有限な極小射影分解の最終項を双対化すると
+その頂部は消えないから、射影次元は高々一である。
+
+\paragraph{一頂点への制限}
+$X$ が射影的なら結論は明らかである。それ以外のとき、極小射影分解を
+\[
+ 0\longrightarrow P_1\longrightarrow P_0\longrightarrow X\longrightarrow0
+\]
+と書く。$T=\operatorname{Ext}^1_\Gamma(X,\Gamma)$ は零でなく、
+$(1-\varepsilon)T=0$ である。後者は $X(1-\varepsilon)$ が $S$ 上自由であることによる。
+補題\ref{lem:d4-corner}より $T$ は $\varepsilon$ に対応する左単純加群の
+直和である。双対を $(-)^\vee=\operatorname{Hom}_\Gamma(-,\Gamma)$ とすると、
+極小性から
+\[
+ P_1^\vee=(\Gamma\varepsilon)^a,\qquad
+ \operatorname{im}(P_0^\vee\longrightarrow P_1^\vee)
+       =\operatorname{rad}(\Gamma\varepsilon)^a,\qquad a=\dim_\C T.
+\]
+実際、像は根基に入り、商が半単純なので像は根基に等しい。
+また $\operatorname{rad}(\Gamma\varepsilon)=
+\Gamma(1-\varepsilon)\Gamma\varepsilon$ であるから、
+この根基の射影被覆には $\Gamma\varepsilon$ が現れない。
+
+$P_0^\vee$ からこの像への全射は基底変換の後、射影被覆と零写像との和になる。
+従って $P_0$ に $\varepsilon\Gamma$ が現れれば、それは $X$ の直和因子となる。
+このとき $M$ には階数二の $U$ が直和因子として現れ、
+階数上界と無捩れ性から $M\simeq U$ となり、$X$ が射影的でないことに反する。
+よって $P_0$ の全成分は $D_0$ の成分に対応する。
+
+\paragraph{深さと一意性}
+長さ一の表示を使い、有限生成射影加群に対する
+$X\otimes_\Gamma P_i^\vee=\operatorname{Hom}_\Gamma(P_i,X)$ から
+\[
+ \operatorname{Ext}^1_\Gamma(X,X)=X\otimes_\Gamma T=0
+\]
+を得る。実際、$P_0\otimes_\Gamma T=0$ である。従って
+\[
+ 0\longrightarrow\operatorname{End}_\Gamma(X)
+ \longrightarrow\operatorname{Hom}_\Gamma(P_0,X)
+ \longrightarrow\operatorname{Hom}_\Gamma(P_1,X)\longrightarrow0
+\]
+が完全である。中央は仮定から $S$ 上自由、右端は $X$ の有限直和の
+直和因子だから深さ二以上であり、左端は深さ三である。
+充満忠実性によりこれが求める自己射環である。
+
+さらに、$M$ が直既約で $X$ が非射影的なら、上の射影被覆の余分な
+零写像の部分はない。従って $P_0^\vee\to P_1^\vee$ は
+$\operatorname{rad}(\Gamma\varepsilon)$ の射影被覆と包含の合成を $a$ 個並べたものである。
+双対を取り直して余核を取ると $X$ も同じ加群の $a$ 個の直和となる。
+よって $a=1$ であり、射影被覆の一意性により $M$ の同型類も一意である。
+\end{proof}
+
+\subsection{大領域の一次自己射の消滅と全同値}\label{sub:d4-full}
+
+以下は条件 (L) のどの部分も仮定しない。
+四小領域と消滅円板から得た五対象を先に使い、$F_-$ の自己射だけを最後に調べる。
+
+\begin{theorem}\label{th:d4-full}
+補題\ref{lem:fricke-pair}の二円錐曲線の族に対して、複素数体上、整数次数付きの
+$R_\star$ 線形 dg 森田同値
+\[
+ \operatorname{Perf}\cW(X)\simeq_{R_\star}\operatorname{Perf}(\widetilde Z)
+\]
+が成り立つ。実モデルにおける傾斜生成元は
+\[
+ E_0\oplus E_1\oplus E_2\oplus E_3\oplus J\oplus F_-
+\]
+である。ここで $J$ は定理\ref{th:d4-orthogonal}の拡大である。
+特に $HW^1(F_-,F_-)=0$ である。
+\end{theorem}
+
+\begin{proof}
+\paragraph{切断からの射}
+定理\ref{th:d4-torus}で中心を同定し、補題\ref{lem:d4-real-model}と
+補題\ref{lem:d4-growth}を適用する。$E=E_0$ と置く。
+四つの小領域は切断であり、各小領域と $F_-$ との間の双方向の射を含め、
+$T_5$ の射のうち $F_-$ の自己射を除く全てが次数零に集中する。
+従って命題\ref{prop:d4-ball}の $W$ を使い、定理\ref{th:d4-orthogonal}により
+$J$ を構成できる。とくに $E$ から $J$ への射は $N$ であり、$J$ を含む全対の
+射は次数零に集中する。$F_-$ の自己射の消滅をこの構成に使っていない。
+
+$T_0=E_0\oplus E_1\oplus E_2\oplus E_3\oplus J$ と置く。
+命題\ref{prop:d4-criterion}より $E$ からの射を取る関手は
+$\operatorname{add}T_0$ で充満忠実である。
+各 $Q_i=\operatorname{Hom}^0(E,E_i)$ は階数一の反射的加群である。
+実際、一般点では切断の間の射は一次元で、両方向の次数集中から
+$Q_i$ は極大 Cohen--Macaulay である。
+これらは互いに非同型である。実際、命題\ref{prop:d4-ball}の $W$ への射は
+四小領域のうち $E_0$ からだけ非零である。符号変更は四小領域に推移的に作用するので、
+$W$ の像への射の消滅と非消滅で任意の二小領域を区別できる。
+従って充満忠実性により $Q_i$ も互いに異なる。
+第\ref{sub:d4-torus}小節の類群計算より、これらは順序を除き
+$R,Q(e),Q(p),Q(d)$ を与える。従って $T_0$ の像を原点で完備化すると
+補題\ref{lem:d4-corner}の $D_0$ となる。
+
+\paragraph{自己射を除く深さの条件}
+$M=\operatorname{Hom}^0(E,F_-)$ と置く。補題\ref{lem:d4-growth}より
+$\operatorname{rank}_R M=2$ である。ここでは上界だけで足りる。
+$L$ を $T_0$ の任意の成分、$M_L=\operatorname{Hom}^0(E,L)$ とすると、
+合成は
+\[
+ \operatorname{Hom}^0(L,F_-)\simeq\operatorname{Hom}_R(M_L,M)
+\]
+を与え、両辺は極大 Cohen--Macaulay である。
+実際、両方向の次数集中と式\eqref{eq:d4-defect-duality}から左辺と $M_L,M$ は
+$P=\C[h,s,e]$ 上局所自由である。正則部分での同型
+\cite[Corollary 5.49]{pom} を反射性で延長すればよい。
+従って原点で $\operatorname{Hom}_{\widehat R}(D_0,\widehat M_o)$ は
+極大 Cohen--Macaulay である。ここで平坦な完備化はこれらの有限表示と両立する。
+また完備化後も階数は変わらない。実際、$M$ は $P$ 上局所自由であり、
+完備化後の二重被覆も整域である。
+
+\paragraph{最後の自己射}
+命題\ref{prop:d4-low-rank}により $\operatorname{End}_{\widehat R}(\widehat M_o)$
+は極大 Cohen--Macaulay である。
+$F_-$ の自己射の振幅は $[0,1]$、一次は原点台の有限長である。
+よって定理\ref{th:d4-defect}の証明のうち、反射性と長さの公式までを適用できる。
+すなわち $HW^0(F_-,F_-)=\operatorname{End}_R(M)$ であり、
+\[
+ 2\dim_\C HW^1(F_-,F_-)
+ =\dim_\C\operatorname{Ext}^1_P(\operatorname{End}_R(M),P)=0 .
+\]
+最後の消滅は、原点では上で得た深さ三と忠実平坦性から、
+原点の外では一次の消滅と導来ファイバーの双対性から従う。
+ここでは $M$ の作用行列を仮定していない。
+
+以上から系\ref{cor:d4-reduction}が適用できる。原点での生成判定には
+命題\ref{prop:d4-ball}の球面 $K$ が $T_0$ の各成分からの射を消し、
+$F_-$ からの射を検出することを使う。
+最後に補題\ref{lem:fricke-pair}の族内の移送で任意の元に戻す。
+\end{proof}
+
+\subsection{六実領域の像と二方向の一次射}\label{sub:d4-real-images}
+
+全同値を得た後、実領域の組を替えると何が起こるかを調べる。
+ここでは符号変換が中心を各元ごとに固定することも必要ない。
+
+\begin{theorem}\label{th:d4-real-images}
+定理\ref{th:d4-full}の実モデルで、条件 (L) を課さずに
+定理\ref{th:d4-recognition}の三つの結論が成り立つ。特に
+\[
+ \widehat{\operatorname{Hom}^0(E_0,F_\pm)}_o\simeq(S^4,Z_\pm),
+ \qquad HW^1(F_+,F_-)\simeq HW^1(F_-,F_+)\simeq R/\mathfrak m_o .
+\]
+ここで $Z_\pm$ は式\eqref{eq:d4-defect-matrices}の行列である。
+四小領域と二大領域の直和は分裂生成しない。
+\end{theorem}
+\begin{proof}
+\paragraph{二通りの補完}
+原点で完備化し、階数一の反射的加群 $Q$ による捻りを
+$T_Q(L)=\operatorname{Hom}_{\widehat R}(Q,L)$ と書く。
+正則部分での直線束の双対とのテンソルを反射的に延長するから、
+反射的加群の圏の自己同値であり、$Q=Q(g)$ では二乗が恒等となる。
+$T_e=T_{Q(e)}$ と略記し、$N'=T_e(N)$ と置く。
+これは直既約であり、$h$ 軸の一般点で $Q(e)$ 二個の和になる。
+実際、$h$ が可逆なら $N$ は自由で、$U$ も自由である。
+後者は $d$ が単元となり、$A_-$ が対角成分 $1,ep$ の行列に同値になることから分かる。
+一方、$Q(e),Q(p)$ はこの軸では同型な非自由加群で、
+$Q(d)$ は自由である。実際、前二者の二元生成系の一次部は独立である。
+よって $N'$ は $\operatorname{add}D$ に入らない。
+
+$\operatorname{Hom}_{\widehat R}(D_0,N')$ は極大 Cohen--Macaulay である。
+階数一の四成分については $T_e$ を両変数に施せば
+定理\ref{th:d4-syzygy}に帰着する。$N$ との射には同定理の軸に沿う平坦性を使う。
+実際、$N'$ は $N$ の中の $zn\in eN$ を満たす元全体と同定でき、
+基底は $e n_0,e n_1,n_2,n_3$ である。
+これは $Z_N\bmod e$ の核が後二本で張られることによる。
+この基底で $z$ の行列は
+\[
+ \begin{pmatrix}
+ 0&ed&sd&0\\ -e&0&0&-sd\\ eh&0&0&ed\\ 0&-eh&-e&0
+ \end{pmatrix}.
+\]
+従って全成分が $(h,e)$ に入り、$(N')^*/I(N')^*$ は $\C[[s]]$ 上自由である。
+定理\ref{th:d4-syzygy}の完全列と双対性により主張を得る。
+
+ここで $M_\pm=\widehat{\operatorname{Hom}^0(E_0,F_\pm)}_o$ と置き直す。
+定理\ref{th:d4-full}の証明から $M_-$ は階数二以下で、
+$\operatorname{Hom}_{\widehat R}(D_0,M_-)$ は極大 Cohen--Macaulay である。
+また系\ref{cor:d4-reduction}の証明で $K$ への射を用いて示したように、
+$M_-$ は $\operatorname{add}D_0$ に入らない。
+命題\ref{prop:d4-low-rank}を各直既約成分に使うと、
+$D_0$ にない成分は $U$ または $N'$ に限る。いずれも階数二なので
+\[
+                   M_-\simeq U\quad\text{または}\quad M_-\simeq N'
+\]
+となる。
+
+\paragraph{符号変換と捻り}
+補題\ref{lem:d4-real-model}の二つの符号変換を使う。
+対数体積形式は定数倍に移り、実形の二乗位相を共通に持ち上げた次数を保つように
+自己同値を取れる。各領域は可縮なのでスピン構造の選択も変わらない。
+中心の誘導自己同型は、横断特異点の型から二軸を個別に保ち原点を固定する。
+この自己同型による加群の移送は、四つの階数一の類を置換する。
+これは完備化前の類群についての主張を完備化したものである。
+また $N$ の同型類を固定する。実際、軸の素イデアル $I$ を保ち、
+局所環での二組の極小生成系は可逆行列で移り合う。
+従って $D_0$ を保ち、上の二候補も集合として保つ。
+$h$ 軸での自由性の違いから、各候補を個別に保つ。
+
+$Q_i$ は以下では原点での完備化を表す。
+$x,y$ を同時に反転すると $E_0$ は $E_3$ に移り $F_-$ は不変である。
+従って $T_{Q_3}(M_-)\simeq M_-$ となる。
+実際、左辺は合成による充満忠実性から $E_3$ から $F_-$ への射であり、
+右辺は今述べた中心の自己同型を経ても変わらない。
+$h$ 軸ではどちらの候補も自由二個または非自明な階数一加群二個の和なので、
+この軸で $Q_3$ は自由である。よって $Q_3\simeq Q(d)$ であり、
+$Q_1,Q_2$ は順序を除いて $Q(e),Q(p)$ である。これは大域的にも成り立つ。
+実際、四つの大域的な類は完備化後も異なる。
+
+$x,r$ の同時反転と $y,r$ の同時反転のうち、
+$E_0$ を $Q(e)$ に対応する小領域に送る方を使う。
+この変換は $F_-$ を $F_+$ に送る。従って
+\[
+                 M_-\simeq T_e(M_+),\qquad M_+\simeq T_e(M_-).
+\]
+第一式の左辺では $M_-$ の中心の自己同型による不変性を使い、
+右辺では小領域と $F_+$ の間の射に補題\ref{lem:d4-plain}と
+正則部分からの反射的延長を用いた。第二式は $T_e^2\simeq\mathrm{id}$ による。
+
+\paragraph{原点での候補の排除}
+$M_-\simeq N'$ と仮定する。このとき $M_+\simeq N$ となる。補題\ref{lem:d4-plain}と補題\ref{lem:d4-growth}により
+二大領域間の一次射は原点台である。
+定理\ref{th:d4-defect}の証明の式\eqref{eq:d4-defect-length}までを使えるので、
+$N,N'$ の間の射が極大 Cohen--Macaulay であることから両方向の一次射は消える。
+自己射は定理\ref{th:d4-full}と符号変換で既に次数零に集中している。
+このとき六実領域の直和 $T'$ は完備化後に互いに異なる六直既約成分を与え、
+系\ref{cor:d4-hms}で傾斜生成する。
+
+そこで $\Lambda=\operatorname{End}^0(T')$ と置き、
+$\mathcal C(X)\simeq\operatorname{Perf}(\Lambda)$ を原点で完備化する。
+$K_0(\operatorname{Perf}(\widehat\Lambda_o))$ は六実領域の像を基底とする自由群である。
+実際、半完全環上の有限生成射影加群は六つの直既約射影加群の直和であり、
+有界射影複体の類は各項の交代和で決まる。
+この基底の全てで消え、$J$ で消えない Euler 汎関数を次のように作る。
+
+\paragraph{一つの臨界値の周りの変分}
+命題\ref{prop:d4-ball}の $c>1$ と $a<\lambda<b$ に戻る。
+$X_\lambda=G\setminus f_c^{-1}(\lambda)$ において、実区間を $b=-c$ の直前まで進み、
+$b$ を小さく一周して同じ道を戻る移送を $\mathcal T_A$ とする。
+$A$ は $w=1,\ p=q=t=0$ の臨界点である。
+この道には補題\ref{lem:fricke-pair}と補題\ref{lem:transport}を使える。
+実際、無限遠の二円錐曲線は固定され、その交点での定義式の $r$ 微分は
+$-cw\ne0$ で、$b$ にある臨界点は $A$ だけである。
+$K'=\mathcal T_A K$ とし、向きは $K$ から移送する。
+このとき $A$ の消滅二球面を実区間に沿って戻したものを $\delta_A$ として
+\[
+                 [K']-[K]=\pm\operatorname{Tube}(\delta_A)
+                    \quad\text{in }H_3(X_\lambda;\Z).
+\]
+ここでは式\eqref{eq:d4-sphere-variation}の証明の局所計算だけを使う。
+実際、$f_c|_K\ge b$ だから一周の直前まで同じサイクル $K$ を使える。
+$A$ では通常の実形上で $f_c$ は非退化な極大を持ち、
+$b$ の左からの短い消滅円板は実三平面に接する。これに $K$ は虚三平面で
+一点横断する。従って Milnor 球の外を自明化したときの差は球内の管の倍数で、
+円板の向きの反転と境界の自己交叉 $-2$ から係数は $\pm1$ となる。
+
+命題\ref{prop:d4-ball}の移送を逆に辿り、$K,K'$ を元の圏の対象とする。
+その Euler 汎関数の差を $\ell=\lambda_{K'}-\lambda_K$ と置く。
+両球面は単連結だから巻き数を定める円周値写像を実数値に持ち上げられ、
+零次自己射は巻き数零の単位で張られる。閉開写像は巻き数を保つから
+非零巻き数の $h,s,e,z$ は
+いずれも零に作用する。各球面からの射は原点台の有限長であり、
+完全複体間の射を平坦に完備化しても次元は変わらない。
+従って $\ell$ は $K_0(\operatorname{Perf}(\widehat\Lambda_o))$ を経由する。
+
+第一変数がコンパクトなので、実領域と $W$ への $\ell$ は全体の符号を除いて
+上の管との交叉数である。管を取る操作と交叉対は対の移送と両立するので、
+各領域を実形で表せるファイバーで計算すればよい。
+命題\ref{prop:d4-move}の証明と同じ上半円で
+$b$ を迂回して零に戻すと、$\delta_A$ は実部分と交わらない。
+実際、上半円では消滅球を Milnor 球内で移送でき、
+$b$ の直後の除去曲面にはこの球内に実点がない。以後は $c=1$ に戻すまで
+共役と可換に移送できる。
+従って十分細い管は六実領域の全てを避け、$\ell$ は基底上で零となる。
+一方、$X_\lambda$ で $W$ の閉包の境界は $P_+$ の消滅二球面 $\delta_+$ である。
+同命題の二球面の計算から $|\delta_A\cdot\delta_+|=1$ であり、
+法円が $W$ の法半直線を一度横断するから $|\ell(W)|=1$ である。
+従って $[J]=2[E_0]-[W]$ より $|\ell(J)|=1$ となり矛盾する。
+
+\paragraph{残る行列}
+従って $M_-\simeq U,\ M_+\simeq T_e(U)$ となる。
+$U$ の上二座標の基底を $f_1,f_2$、下二座標を $g_1,g_2$ とする。
+$T_e(U)$ は $zu\in eU$ を満たす元で、基底 $ef_1,f_2,g_1,eg_2$ では
+左下ブロックは $\left(\begin{smallmatrix}he&e\\ e&s\end{smallmatrix}\right)$ である。
+上下の各二本を入れ替えると $A_+$ になり、右上も $Z_+$ のものに決まる。
+これで定理\ref{th:d4-defect}から一次射が求まる。
+最後に $s$ 軸の一般横断面でこの二つの行列はともに階数一の和になる。
+定理\ref{th:d4-recognition}の証明の最後の局所化の議論により非生成が従う。
+\end{proof}
+
+\subsection{大域的な非可換クレパント解消との対応}\label{sub:d4-global}
+
+完備化での同型を大域的な加群の同型へ代数化する必要はない。
+非可換クレパント解消を一つに固定するには、射影加群のなす加法圏を同定すればよい。
+
+\begin{corollary}\label{cor:d4-global}
+定理\ref{th:d4-syzygy}の大域的な加群 $D$ と $\Lambda_D=\operatorname{End}_R(D)$ を使い、
+$T=T_0\oplus F_-$、$M_T=\operatorname{Hom}^0(E_0,T)$ と置く。このとき
+\[
+ \operatorname{add}_R M_T=\operatorname{add}_R D,\qquad
+ \mathcal C(X)\simeq_R\operatorname{Perf}(\Lambda_D).
+\]
+同値は $T$ の各成分 $L$ を右射影加群
+$\operatorname{Hom}_R(D,\operatorname{Hom}^0(E_0,L))$ に送る。
+従って四小領域と $J$ は大域的に、$F_-$ は原点での完備化後に、
+それぞれ四つの階数一加群と $N$、および $U$ の頂点射影加群に対応する。
+\end{corollary}
+\begin{proof}
+$D,M_T$ はいずれも巻き数に関して次数付き加群にできる。
+実際、$N$ と各イデアルは斉次な表示を持ち、
+$U$ では上二本、下二本の基底の巻き数を順に $0,1,0,-1$ とすれば
+$Z_-$ の作用は次数 $-2$ を持つ。$F_-$ への射には実領域の巻き数を使い、
+必要なら全ての巻き数を二倍してトーラス作用にする。
+$J$ の成分は $N$ との同型を通して次数を与えればよい。
+
+$A=\operatorname{End}_R(D\oplus M_T)$ で二つの射影を $p_D,p_T$ とする。
+どちらの $p$ に対しても有限 $R$ 加群 $A/ApA$ の台は閉でトーラス不変である。
+正則部分では両加群が正階数の局所自由加群なので台は二軸に含まれる。
+原点では定理\ref{th:d4-real-images}により完備化後に両加群は同型であり、
+忠実平坦性から台は原点を含まない。
+各軸上の非零点の軌道の閉包は原点を含むので、台は空である。
+こうして両射影が充満となる。恒等射を他方の有限直和を経由して書けるから、
+二つの加法圏は一致する。定理\ref{th:d4-full}の傾斜同値に
+この森田同値を合成すればよい。
+\end{proof}

@@ -1,0 +1,194 @@
+% !TeX root = ../fricke-pairs.tex
+\subsection{二つの階数二加群の間に残る一次射}\label{sub:d4-defect}
+
+二対象の自己射がそれぞれ次数零に集中しても、直和を取ると一次射が残り得る。
+ここでは原点台の一次射の長さを、切断からの射加群を用いて決定する。
+式\eqref{eq:d4-target}の分岐式の第一因子をこの節では $b$ と書き、
+\[
+ P=\C[h,s,e],\qquad p=hs-e,\qquad b=ep,\qquad d=b-4h,
+ \qquad R=R_\star=P[z]/(z^2-bd)
+\]
+と置く。$P$ の原点での完備化を $S=\C[[h,s,e]]$ とする。
+その上にある $\operatorname{Spec}R$ の点は原点 $o$ だけなので
+$R\otimes_P S=\widehat R_o$ である。次の行列を用いる。
+\begin{equation}\label{eq:d4-defect-matrices}
+ A_+=\begin{pmatrix}s&e\\ e&he\end{pmatrix},\qquad
+ A_-=\begin{pmatrix}h&e\\ e&se\end{pmatrix},\qquad
+ Z_i=\begin{pmatrix}0&d\operatorname{adj}(A_i)\\ A_i&0\end{pmatrix}
+ \quad (i=+,-).
+\end{equation}
+$\operatorname{adj}$ は余因子行列で、$\det A_i=b$ より $Z_i^2=bdI_4$ である。
+
+\begin{theorem}\label{th:d4-defect}
+$\mathcal C(X)$ の中心を $R$ と同定し、ホモロジー的切断 $E$ と
+二対象 $F_+,F_-$ に対し次を仮定する。
+\begin{enumerate}
+\item $E$ と各 $F_i$ の間の射は両方向とも次数零に集中する。
+$M_i=\operatorname{Hom}^0(E,F_i)$ の完備化は $S^4$ で、
+ある基底で $z$ の作用が \eqref{eq:d4-defect-matrices} の $Z_i$ となる。
+\item $C_{ij}=\operatorname{RHom}(F_i,F_j)$ のコホモロジーは
+次数零と一に集中し、$V_{ij}=H^1 C_{ij}$ は原点 $o$ に台を持つ。
+これは $i=j$ の場合も含む。
+\item $F_+,F_-$ を交換する次数付き $\C$ 線形自己同値がある。
+\end{enumerate}
+このとき $M_i$ は階数二の極大 Cohen--Macaulay 加群であり、
+合成による写像
+\[
+ U_{ij}:=H^0 C_{ij}\longrightarrow\operatorname{Hom}_R(M_i,M_j)
+\]
+は反射的加群の同型である。一次射は
+\[
+ V_{++}=V_{--}=0,\qquad
+ V_{+-}\simeq V_{-+}\simeq R/\mathfrak m_o
+\]
+である。特に $\operatorname{End}_R(R\oplus M_i)$ は極大 Cohen--Macaulay であるが、
+$\operatorname{End}_R(R\oplus M_+\oplus M_-)$ は原点で深さ二である。
+\end{theorem}
+
+\begin{proof}
+\paragraph{有限次元の商での双対性}
+$P$ の任意の閉点 $a$ で、三座標からその点での値を引いたものを
+$t_1,t_2,t_3$ と書き、$N\ge1$ に対し
+$D_{a,N}=P/(t_1^N,t_2^N,t_3^N)$ と置く。
+$R$ は $P$ 上自由なので $R\otimes_P D_{a,N}$ は $R$ 上も正則列による商である。
+$B,B'$ を任意の二対象、$C(B,B')=\operatorname{RHom}(B,B')$ とすると、
+補題\ref{lem:shared-duality}を $B$ と
+$B'\otimes_P^{\mathbf L}D_{a,N}$ に適用して
+\begin{equation}\label{eq:d4-defect-duality}
+ \bigl(C(B,B')\otimes_P^{\mathbf L}D_{a,N}\bigr)^{\vee_\C}
+ \simeq C(B',B)\otimes_P^{\mathbf L}D_{a,N}
+\end{equation}
+を得る。右辺では長さ三の Koszul 複体の自己双対性がシフト $[3]$ を相殺した。
+
+射複体は全コホモロジーが $P$ 上有限生成で、$P$ は正則なので $P$ 上完全である。
+$N=1$ として局所環で極小自由複体を取ると、各項の階数は導来ファイバーの対応する
+コホモロジーの次元である。従って両方向が次数零に集中する場合、
+両方の導来ファイバーは非正次数に集中し、\eqref{eq:d4-defect-duality}により
+次数零のみに集中する。これを $E,F_i$ に使えば $M_i$ は $P$ 上局所自由である。
+原点での階数から $P$ 上の階数は四、$R$ 上は二である。
+各閉点で $P$ の正則パラメータが $M_i$ 上の正則列を与えるので、
+$M_i$ は $R$ 上極大 Cohen--Macaulay である。
+
+\paragraph{零次射の反射性}
+$C_{ij}$ に対しては両方向の導来ファイバーの最高次数が一以下なので、
+同じ議論により局所極小自由複体は次数 $-1,0,1$ の三項で足りる。
+$P$ の原点以外では両方向の一次射が消えており、そこで $U_{ij}$ は $P$ 上局所自由である。
+原点の局所環で三項を $G^{-1}\to G^0\to G^1$ と書く。
+第二の写像の像は自由加群の部分加群だから深さ一以上であり、
+核は深さ二以上である。第一の写像は負次数消滅により単射で、
+この核を $G^{-1}$ の像で割った $U_{ij}$ も深さ二以上である。
+ここでは零加群の深さを無限大とした。
+
+$P$ 上のこの深さの下界は $R$ 上でも成り立つ。
+実際、各素イデアルで下の局所環の正則列をさらに局所化すればよく、
+有限平坦拡大 $P\subset R$ の上下の素イデアルの高さは等しい。
+従って $U_{ij}$ は $R$ 上 $S_2$ で、正の高さの随伴素イデアルを持たない。
+定理\ref{th:d4-resolution}の正規性より反射的である。
+正則な主開集合上では切断 $E$ による米田関手が同値である
+\cite[Corollary 5.49]{pom}。従って合成写像はそこで同型である。
+$M_j$ が反射的なので $\operatorname{Hom}_R(M_i,M_j)$ も反射的であり、
+余次元一での同型は全体に延びる。
+
+\paragraph{両方向の一次射の長さ}
+$C=C_{ij},\ U=U_{ij},\ V=V_{ij}$ と略記し、
+$C^\vee=\operatorname{RHom}_P(C,P)$ とする。
+$V$ は有限長なので $\operatorname{Ext}^k_P(V,P)$ は $k=3$ 以外で消え、
+$k=3$ では長さが $V$ と等しい。これは剰余体の Koszul 分解と組成列から従う。
+切断三角 $U\to C\to V[-1]\to U[1]$ を双対化し、
+$H^2(C^\vee)=0$ を使うと
+\[
+ 0\longrightarrow H^1(C^\vee)\longrightarrow\operatorname{Ext}^1_P(U,P)
+ \longrightarrow\operatorname{Ext}^3_P(V,P)\longrightarrow0
+\]
+を得る。$H^1(C^\vee)$ は原点台である。
+$D=D_{0,N}$ は最高単項式 $(t_1t_2t_3)^{N-1}$ の係数を取ることで
+$D^{\vee_\C}\simeq D$ を満たす。よって $C$ の完全性と
+\eqref{eq:d4-defect-duality}から、$C^\vee\otimes_P^{\mathbf L}D$ と
+$C_{ji}\otimes_P^{\mathbf L}D$ の一次コホモロジーは同次元である。
+どちらも基底変換前に一次より上が消えるので、これは
+$H^1(C^\vee)\otimes_P D$ と $V_{ji}\otimes_P D$ の次元の等しさである。
+$N$ を十分大きく取れば両方とも元の有限長加群の次元となる。以上より
+\begin{equation}\label{eq:d4-defect-length}
+ \dim_\C V_{ij}+\dim_\C V_{ji}
+       =\dim_\C\operatorname{Ext}^1_P(U_{ij},P).
+\end{equation}
+この段階で決まるのは二方向の和である。
+
+\paragraph{完備化した射加群}
+右辺は原点での完備化で計算できる。平坦性と有限表示により、
+$U_{ij}\otimes_P S$ は $Z_j\Phi=\Phi Z_i$ を満たす $S$ 上の四次正方行列
+$\Phi$ 全体である。対角ブロックと非対角ブロックを分けて
+\[
+ \Phi=\begin{pmatrix}X&0\\0&Y\end{pmatrix}
+       +\begin{pmatrix}0&W\\V'&0\end{pmatrix}
+\]
+と書く。分数体上で $A_i^{-1}=\operatorname{adj}(A_i)/b$ を使えば
+\[
+ Y=A_jX\operatorname{adj}(A_i)/b,\qquad
+ W=d\operatorname{adj}(A_j)V'\operatorname{adj}(A_i)/b
+\]
+となり、これで残る二つのブロックの条件も満たす。
+$e,p$ は非同伴な素元であり、$d$ はそのいずれでも割れない。
+従って
+\[
+ A_j X\operatorname{adj}(A_i),\qquad
+ \operatorname{adj}(A_j)V'\operatorname{adj}(A_i)
+\]
+の各成分がそれぞれ $e$ と $p$ の両方で割れることが必要十分である。
+
+$e=0$ では $A_i$ の左上成分だけが非零であり、その成分は
+$S/(e)$ の非零因子である。従って条件は $X_{12}=e y$, $V'_{22}=e y'$
+と書けることである。次に $r_+=h,r_-=s$ とし、
+$u_i=(1,r_i)^{\mathsf t}$, $v_i=(r_i,-1)^{\mathsf t}$ と置く。
+$p=0$ では $e=hs$ なので
+\[
+ A_i=c_i u_i u_i^{\mathsf t},\qquad
+ \operatorname{adj}(A_i)=c_i v_i v_i^{\mathsf t},\qquad
+ c_+=s,\quad c_-=h .
+\]
+$S/(p)$ は整域で、各ベクトルには単元の成分がある。従って残る条件は
+\begin{align*}
+ u_j^{\mathsf t}Xv_i
+   &=r_i X_{11}-hs y+r_i r_j X_{21}-r_j X_{22}\equiv0\pmod p,\\
+ v_j^{\mathsf t}V'v_i
+   &=r_i r_j V'_{11}-r_j V'_{12}-r_i V'_{21}+hs y'\equiv0\pmod p .
+\end{align*}
+ここで等号の右辺は $S/(p)$ で書いた。
+
+$i=j$ なら、各式を $r_i$ で割ってよい。第一式で $X_{11}$、
+第二式で $V'_{12}$ の係数はそれぞれ $1,-1$ になる。
+従って各ブロックで他の三変数と、割った式を $p$ の倍数と書いたときの商を
+自由に取れる。これで自己射加群は $S^8$ である。
+
+$i=+,j=-$ なら、二式の左辺はそれぞれ
+\[
+ h\bigl(X_{11}+s(X_{21}-y)\bigr)-sX_{22},\qquad
+ h\bigl(sV'_{11}-V'_{21}+s y'\bigr)-sV'_{12}
+ \pmod p
+\]
+となる。括弧の中を新変数とする変換は $S$ 上可逆である。
+どちらも自由な二変数のほかに、$h\alpha-s\beta\in pS$ を満たす二変数
+$\alpha,\beta$ が残る。$\gamma=(s\beta-h\alpha)/p$ は一意なので、
+後者は $(\alpha,-\beta,\gamma)$ により
+\[
+ K=\ker\bigl(S^3\xrightarrow{(h,\,s,\,p)}S\bigr)
+\]
+と同型である。逆方向は $h,s$ の交換で同じ計算になる。
+従って
+\begin{equation}\label{eq:d4-defect-hom}
+ U_{ii}\otimes_P S\simeq S^8,\qquad
+ U_{ij}\otimes_P S\simeq S^4\oplus K^{\oplus2}\quad(i\ne j).
+\end{equation}
+$h,s,p$ は $S$ の正則パラメータである。その Koszul 分解から
+$0\to S\to S^3\to K\to0$ が完全で、第一の写像の成分は符号と順序を除き
+$h,s,p$ である。従って $\operatorname{Ext}^1_S(K,S)=\C$、
+$K$ の深さは二である。
+
+式\eqref{eq:d4-defect-length}の右辺は自己射で零、異なる二対象では二となる。
+交換対称性より二方向の次元は等しいので、後者は各一次元である。
+台が $o$ に含まれるため、一次元の加群は $R/\mathfrak m_o$ と同型である。
+各 $E\oplus F_i$ には命題\ref{prop:d4-criterion}が適用できる。
+二つを同時に加えた場合には \eqref{eq:d4-defect-hom} の混合項の深さが二である。
+実際、$S$ の極大イデアルが生成するイデアルの根基は $\widehat R_o$ の極大イデアルなので、
+この深さは $\widehat R_o$ 上でも同じである。以上で最後の主張も従う。
+\end{proof}

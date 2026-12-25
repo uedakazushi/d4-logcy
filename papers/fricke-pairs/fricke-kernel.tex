@@ -1,0 +1,284 @@
+% !TeX root = ../fricke-pairs.tex
+\subsection{平面の構造層の二通りの加群表示}\label{sub:fricke-nccr-kernel}
+
+平面 $T$ を除く局所化の核を、定理\ref{th:d4-global-images}の六頂点で記述する。
+本小節では $R=R_\star$ とし、$P=\C[h,s,e]$、$p=hs-e$、$d=ep-4h$、
+$D=R\oplus Q(e)\oplus Q(p)\oplus Q(d)\oplus U\oplus N$ と
+$\Lambda_D=\operatorname{End}_R(D)$ は定理\ref{th:d4-syzygy}の記号とする。
+さらに
+\[
+ A=\C[h,e],\qquad B=A[b]/(b^2-e^2-4h)=\C[e,b],\qquad s|_B=0,\quad z|_B=eb
+\]
+と置く。$B$ は $T$ の座標環である。$R$ 加群の双対を $(-)^*$ で表す。
+
+\begin{theorem}\label{th:fricke-nccr-kernel}
+$\operatorname{Perf}(\widehat Z)$ から右 $\Lambda_D$ 加群の完全圏への
+$R$ 線形同値を二通りに選んで、$\mathcal O_T$ の像をそれぞれ次の
+次数零の加群にできる。
+\[
+ M^T_+=\operatorname{Hom}_R(D,B),\qquad
+ M^T_-=\operatorname{Hom}_A\bigl(\operatorname{Hom}_R(D^*,B),A\bigr).
+\]
+いずれの加群も各頂点では $B$ 上自由であり、上の順に階数 $1,1,1,1,2,2$ を持つ。
+\end{theorem}
+
+\begin{proof}
+\paragraph{二本の切断の余核}
+$f:\widehat Z\to\operatorname{Spec}R$ とし、
+第\ref{sub:fricke-five-localization}小節の第一段の底のブローアップから
+$[s:e]$ の鉛筆を引き戻す。対応する可逆層
+$\mathcal L=(s,e)\mathcal O_{\widehat Z}\subset\mathcal O_{\widehat Z}$
+は $s,e$ で生成され、その切断 $s$ の零因子は $T$ である。
+実際、式\eqref{eq:fricke-chart-s}では $s$ は枠であり、
+式\eqref{eq:fricke-chart-e}では $e$ を枠として $s=te$ である。
+また $z=sa=eb$ も切断で、
+\[
+ f_*\mathcal L=J_h:=(s,e,z)\subset R .
+\]
+一方の包含は三切断から従う。逆に $f_*\mathcal O_{\widehat Z}=R$ の元で
+$\mathcal L$ に入るものは、$s=e=z=0$ の軸の逆像上で消えるので、
+軸の素イデアル $J_h$ に属する。
+
+$\mathcal V$ を次の完全列で定める。
+\[
+ 0\longrightarrow\mathcal L^{-1}
+ \xrightarrow{(s,e,z)^{\mathsf t}}\mathcal O_{\widehat Z}^3
+ \longrightarrow\mathcal V\longrightarrow0 .
+\]
+三つ組は各図表で $(1,r,a)$、$(t,1,b)$ であるから、$\mathcal V$ は大域生成される
+階数二のベクトル束である。第二、第三の標準基底の像を取ると
+\begin{equation}\label{eq:fricke-plane-resolution}
+ 0\longrightarrow\mathcal O_{\widehat Z}^2
+ \longrightarrow\mathcal V\longrightarrow\mathcal O_T\longrightarrow0
+\end{equation}
+を得る。実際、残る第一の座標に課される関係は第一図表では単元、
+第二図表では $t$ である。二切断は稠密開集合上で独立だから左も完全である。
+
+\paragraph{傾斜加群の向き}
+$R^1 f_*\mathcal O_{\widehat Z}=0$ は系\ref{cor:d4-vdb}と同じ消滅である。
+定義列の双対で $R^3\to J_h$ が全射なので
+$R^1 f_*\mathcal V^\vee=0$ である。従って $\mathcal V$ は
+Van den Bergh の $^{-1}\!\operatorname{Per}$ の射影対象となり、
+$\mathcal O_{\widehat Z}$ とともに射影生成元 $\mathcal P$ の直和因子に取れる
+\cite[Propositions 3.2.5--3.2.6]{vdb-flop}。
+$W=f_*\mathcal P$、$\Gamma=\operatorname{End}_R(W)$ とすれば
+$\operatorname{End}(\mathcal P)=\Gamma$ は NCCR であり、
+$\mathbf R\operatorname{Hom}(\mathcal P,-)$ が右 $\Gamma$ 加群への同値を与える
+\cite[Corollary 3.2.8, Proposition 3.2.10, Corollary 3.2.11]{vdb-flop}。
+特に $N_h=\ker(R^3\xrightarrow{(s,e,z)}R)$ とすれば
+$f_*\mathcal V^\vee=N_h$、$f_*\mathcal V=N_h^*$ である。
+後者は $\mathcal O_{\widehat Z},\mathcal V$ 間の両方向の射が
+極大 Cohen--Macaulay であり、余次元一で互いに双対であることからも分かる。
+
+三次元の正規 Gorenstein 整域 $R$ 上で
+$\operatorname{Hom}_R(D,W)$ は右 $\Lambda_D$ 傾斜加群であり、
+その自己準同型環は $\Gamma$ である
+\cite[Theorem 3.5, Corollary 3.6]{iw-bo}。
+従って右 $\Gamma$ 加群から右 $\Lambda_D$ 加群へは
+$-\otimes_{\Gamma}^{\mathbf L}\operatorname{Hom}_R(D,W)$ を使う。
+この合成は $\mathcal P$ の直和因子 $\mathcal F$ を
+$\operatorname{Hom}_R(D,f_*\mathcal F)$ に写し、射には後合成で作用する。
+式\eqref{eq:fricke-plane-resolution}の順像は
+\[
+ 0\longrightarrow R^2\longrightarrow N_h^*\longrightarrow B\longrightarrow0
+\]
+である。$D$ は極大 Cohen--Macaulay なので $\operatorname{Ext}^1_R(D,R)=0$。
+従って二切断の錐の像はちょうど $M^T_+$ である。
+
+\paragraph{双対によるもう一つの表示}
+$D^*$ についても同じ同値を取り、前後で双対を取る。
+すなわち最初に $\mathbf R\mathcal Hom(-,\mathcal O_{\widehat Z})[1]$ を施す。
+$T$ の法束は自明だから $\mathcal O_T$ は再び $\mathcal O_T$ となる。
+$\Lambda_{D^*}=\Lambda_D^{\mathrm{op}}$ であり、最後は
+$\mathbf R\operatorname{Hom}_{\Lambda_{D^*}}(-,\Lambda_{D^*})[1]$ を施す。
+ここで $\Lambda_{D^*}$ は $P$ 上自己双対な両側加群である。
+実際、$R$ 上の行列の跡による双対性は余次元一で成り立ち、
+反射性で大域的に延びる。さらに $R=P\oplus Pz$ で $z$ 係数を取る汎関数が
+$R$ を $P$ 上自己双対にする。従って最後の関手は $P$ 上の双対に
+$[1]$ を施したものに等しい。
+
+任意の直和因子 $D_i$ に対して $\operatorname{Hom}_R(D_i,B)$ は
+$D_i\otimes_R B$ の $B$ 双対であり、正則二次元環 $B$ 上反射的であるから
+局所自由で、Quillen--Suslin の定理により自由である。
+$V(s)$ の一般点は $R$ の正則点なのでその階数は $D_i$ の階数に等しい。
+$D_i^*$ についても同じである。$B$ は $A$ 上自由階数二で、$b$ 係数によって
+自己双対であるから、これらの $A$ 双対も同じ階数の自由 $B$ 加群である。
+$P=A[s]$ 上 $s$ で消える自由 $A$ 加群の導来双対は一次に集中し、
+一次が $A$ 双対となる。これで $M^T_-$ の表示と階数が従う。
+\end{proof}
+
+\begin{proposition}\label{prop:fricke-two-cones}
+定理\ref{th:d4-explicit-positive}の $r_e,r_p$ を用い、
+$r=(r_e,r_p)^{\mathsf t}:U\to Q(e)\oplus Q(p)$ と書く。
+$M^T_+,M^T_-$ はそれぞれ、次の二項複体に項ごとに
+$\operatorname{Hom}_R(D,-)$ を施したものに同型である。
+\begin{equation}\label{eq:fricke-two-cones}
+ U\xrightarrow{\ r\ }Q(e)\oplus Q(p),\qquad
+ Q(e)^*\oplus Q(p)^*\xrightarrow{\ r^*\ }U^* .
+\end{equation}
+次数は $-1,0$ で、いずれも射影分解である。
+特に $\mathcal C(X_6)$ で商の核を与える対象を、
+負の大領域 $F_-$ から $Q(e),Q(p)$ に対応する二小領域の直和への射の錐、
+または逆向きの射の錐に取れる。ここで射は式\eqref{eq:fricke-two-cones}で指定する。
+\end{proposition}
+\begin{proof}
+$P$ 基底を $(e,z),(p,z)$ の順に取ると $r$ の列は
+\[
+ (1,0,1,0)^{\mathsf t},\quad (s,0,0,0)^{\mathsf t},\quad
+ (0,0,0,s)^{\mathsf t},\quad (0,1,0,-1)^{\mathsf t}
+\]
+である。行列式は符号を除いて $s^2$ であり、余核は最初の二つの基底の像
+$u,v$ を基底とする自由 $A$ 加群である。$zu=ev$、
+$zv=pd\,u=e(e^2+4h)u$ だから $u\mapsto1,v\mapsto b$ により
+\[
+ 0\longrightarrow U\xrightarrow{\ r\ } Q(e)\oplus Q(p)
+ \longrightarrow B\longrightarrow0
+\]
+を得る。$Q(a)^*\simeq Q(a)$ は積を $a$ で割る対、
+$U^*\simeq U$ は $P$ 双対で $Z_-^{\mathsf t}$ の二ブロックを交換することで得られる。
+これは $R$ 双対から $P$ 双対への移行に $z$ 係数を用いたものである。
+
+$D'=D,D^*$ のどちらに対しても、上の完全列は
+$\operatorname{Hom}_R(D',-)$ を施して完全である。実際、右端の全射性は
+$s$ が単元なら自明で、正則点では $D'$ が局所自由だから従う。
+残る原点以外の $h$ 軸上では $h,d$ が単元であり、
+$A_-$ の基本変形から $U\simeq R\oplus Q(d)$ は局所自由である。
+従ってここでは $\operatorname{Ext}^1_R(D',U)=0$ が使える。
+原点で左の二項は NCCR の成分なので深さ三、それらの射の余核は深さ二以上である。
+この余核は $\operatorname{Hom}_R(D',B)$ に単射で入り、差は有限長である。
+後者も $A$ 上自由で深さ二だから、深さ補題により差は零である。
+$D'=D$ で第一の分解を得た。$D'=D^*$ のときは前定理で用いた
+導来双対と $[1]$ により第二の分解を得る。実際、$D^*$ の直和因子 $W'$ では
+射影加群の双対は $\operatorname{Hom}_R(W',D^*)\simeq
+\operatorname{Hom}_R(D,(W')^*)$ である。
+\end{proof}
+
+\begin{corollary}\label{cor:fricke-two-tests}
+定理\ref{th:d4-global-images}の傾斜生成元の六成分を $L_i$ と書き、
+$R,Q(e)$ に当たる成分をそれぞれ $E,E_e$ とする。
+$V\in\mathcal C(X_6)$ が一つの共通シフトの後で次を満たすと仮定する。
+\begin{enumerate}
+\item 各 $\operatorname{Hom}^*(L_i,V)$ は次数零に集中し、$A$ 上有限自由である。
+\item $\operatorname{Hom}^0(E,V)\simeq B$ が $R$ 上で成り立つ。
+\item $\mathfrak q=(e)\subset A$ で局所化したとき
+$\operatorname{Hom}^0(E_e,V)_{\mathfrak q}\simeq B_{\mathfrak q}$ が
+$R_{\mathfrak q}$ 上で成り立つ。
+\end{enumerate}
+このとき $V$ の右 $\Lambda_D$ 加群は $M^T_+$ または $M^T_-$ であり、逆も成り立つ。
+特に $D_{\mathrm{out}}$ がこの試験を満たせば $X_5$ の全 HMS が成り立つ。
+\end{corollary}
+
+\begin{proof}
+次数零への集中により、傾斜同値の像は通常の右加群 $Y$ である。
+$Y_i=\operatorname{Hom}^0(L_i,V)$ とし、第二条件の同型を一つ固定する。
+合成により右 $\Lambda_D$ 線形写像
+\[
+ Y\longrightarrow M^T_+,\qquad
+ Y_i\longrightarrow\operatorname{Hom}_R(D_i,B)
+\]
+が得られる。これは $e$ を逆にすれば同型である。実際、この開集合で
+$R$ は正則で、$D$ は $R$ を含む射影生成元となるので Morita 同値を使える。
+従って第一条件により写像は単射であり、$sY=0$ も従う。
+両辺とも $A$ 上自由だから、像は高さ一での像の共通部分である。
+残るのは $\mathfrak q$ での計算だけである。
+
+$A_{\mathfrak q}$ 上で $h$ は単元であり、$Y$ の台上では
+$d=e(hs-e)-4h$ も単元である。
+従って $d$ を逆にして計算できる。このとき $N,U,Q(d)$ は自由である。
+実際、$N$ では $h$ を消去でき、$U$ では
+式\eqref{eq:d4-defect-matrices}の $A_-$ を $\operatorname{diag}(1,ep)$ に
+簡約すれば $R\oplus Q(d)$ が得られる。また $Q(e)$ から $Q(p)$ への
+$z/e$ 倍は $(e,z)$ を $(z,pd)$ に移す同型である。
+従って $R$ の頂点と $Q(e)$ の頂点だけで像が決まる。
+
+$Q(e)$ の生成元 $e$ における評価は
+$\operatorname{Hom}_R(Q(e),B)\simeq B$ を与える。
+実際、$e$ の像を $y$ とすると $z$ の像は $by$ であり、
+この指定は $z^2=epd$ と $b^2=e^2+4h$ により常に整合する。
+この同定で $Y_{E_e}$ の像を局所化して $I$ と置けば
+\[
+                    eB_{\mathfrak q}\subseteq I\subseteq B_{\mathfrak q}.
+\]
+左の包含は $Q(e)\hookrightarrow R$ と $1\mapsto e$ の合成から従う。
+第三条件から $I$ は $b$ 倍で安定である。実際、同型を通じた $b$ 倍は
+$e$ を掛けると $z$ の作用になり、$B_{\mathfrak q}$ で $e$ は零因子でない。
+$B_{\mathfrak q}/eB_{\mathfrak q}=\C(h)[b]/(b^2-4h)$ は体だから、
+$I$ は上の両端のどちらかに等しい。
+
+上端は $M^T_+$ が与える。下端は $M^T_-$ が与えることを確かめる。
+$Q(e)^*\simeq Q(e)$ は積を $e$ で割る対により実現される。
+これは $P$ 上の基底 $e,z$ に対し、積を $e$ で割った後の $z$ 係数の
+行列が対角成分零、非対角成分一であることから従う。
+$1\mapsto e$ の双対はこの同定の下で包含 $Q(e)\hookrightarrow R$ となる。
+従って $\operatorname{Hom}_R(D^*,B)$ 側で対応する写像は
+$B\to B$ の $e$ 倍であり、その $A$ 双対も $e$ 倍である。
+よって $M^T_-$ に対して $I=eB_{\mathfrak q}$ となる。
+いずれも $R$ 頂点の $B$ との同型の変更は単元倍に限られ、像の判定に影響しない。
+以上から $A$ 上の反射性で $Y$ の二通りの表示を得る。
+逆は定理\ref{th:fricke-nccr-kernel}とその証明による。
+最後に式\eqref{eq:fricke-viterbo}と定理\ref{th:fricke-localization}の商を取ればよい。
+\end{proof}
+
+\begin{corollary}\label{cor:fricke-parity-test}
+系\ref{cor:fricke-two-tests}の第一条件を仮定する。
+$E$ と $E_e$ から $V$ への二つの零次射加群が、それぞれ
+$h,e,s,z$ の重み $-2,-1,1,-2$ と両立する整数次数を持ち、
+$A$ 上で偶数重み一本、奇数重み一本の斉次基底を持てば、
+同系の結論が成り立つ。ここで重みはコホモロジー次数と独立で、
+二つの加群の重みの原点は別々に選べる。
+\end{corollary}
+\begin{proof}
+いずれかの加群を $M$ とする。重みは上に有界で、$s$ は正の重みを持つ。
+従って $s$ の作用は二つの生成元を十分高い冪で殺し、冪零である。
+$K=\operatorname{Frac}(A)$ 上で
+$(M\otimes_A K)/s(M\otimes_A K)$ は非零であり、
+$z^2=e^2(e^2+4h)$ が成り立つ。$e^2+4h$ は $K$ の平方でないから
+この商は $K$ 上少なくとも二次元である。従って $s$ は既に
+$M\otimes_A K$ 上零であり、$A$ 上の自由性から $M$ 上でも零となる。
+
+次に $M/eM$ で $z$ の作用を見る。$\C[h]$ の重みは全て偶数なので、
+基底の重みの偶奇から $z$ は対角行列である。二乗が零なので対角成分も消える。
+従って $zM\subseteq eM$ であり、$b=z/e$ の作用により $M$ は
+$B$ 加群となる。$B$ 上で階数一であり、$A$ 上自由なので各閉点で深さ二である。
+実際、その点の下の $A$ の閉点で局所座標二つが正則列を与える。
+ゆえに $M$ は正則環 $B$ 上局所自由であり、$\operatorname{Pic}(B)=0$ から
+$M\simeq B$ を得る。系\ref{cor:fricke-two-tests}を適用すればよい。
+\end{proof}
+
+\subsection{自己射環の条件と台}\label{sub:fricke-end-support}
+
+\begin{proposition}\label{prop:fricke-end-support}
+$V\in\operatorname{Perf}(\widehat Z)$ の自己射環が中心の作用も含めて
+式\eqref{eq:fricke-kernel}の通りであるとする。このとき
+\[
+ \operatorname{Supp} V\subseteq T
+ \quad\Longleftrightarrow\quad
+ V\simeq\mathcal O_T[j]\quad(j\in\Z)
+\]
+である。一方、この自己射環の条件だけから台の包含は従わない。
+\end{proposition}
+\begin{proof}
+包含を仮定し、系\ref{cor:fricke-support}の証明のアフィン開集合に制限する。
+そこでは自己射群の計算が局所化できる。台の一点で極小自由複体の
+最初と最後の非零項の次数を $i,k$ とすれば、次数 $k-i$ の自己射群は非零である。
+実際、その次数の内部 Hom の項は非零自由であり、境界は極大イデアル倍に入る。
+従って $k-i\le1$ である。一般点で零になる複体だから、
+二項の間の写像は同じ階数の自由加群の間の単射でなければならない。
+従って局所的には一つの層のシフトであり、射影次元は一である。
+
+自己射環の $R$ 上の台は $V(s)$ 全体であり、$T\to V(s)$ は有限双有理なので
+$V$ の台は $T$ 全体となる。従って局所的なシフトは $T$ の連結性から一定である。
+得られた層は余次元一の Cohen--Macaulay 層なので、
+$T$ 上で恒等的に消えない $e$ はこの層上の非零因子である。
+$s=et$ が零作用することから $t$ も零作用する。こうして $T$ 上の
+極大 Cohen--Macaulay 層を得る。平面の正則性から局所自由であり、
+零次自己射環の可換性により階数一である。$\operatorname{Pic}(T)=0$ を用いればよい。
+逆は明らかである。
+
+最後に定理\ref{th:fricke-nccr-kernel}で $\mathcal O_T$ を $M^T_+$ に送る同値を固定し、
+$V$ を $M^T_-$ の逆像とする。他方の同値により自己射環の条件は満たされる。
+しかし系\ref{cor:fricke-two-tests}の証明での像 $I$ は二つの加群で異なり、
+両者は次数零に集中しているからシフトを許しても同型でない。
+従って $V$ の台は $T$ に含まれない。
+これは固定した同値での障害であり、同値の取り替えは実際に効く。
+\end{proof}

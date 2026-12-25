@@ -1,0 +1,276 @@
+% !TeX root = ../fricke-pairs.tex
+\subsection{一枚の平面を除く局所化}\label{sub:fricke-five-localization}
+
+$Z_5=\operatorname{Spec} R_5$ と置く。$s$ はどちらの境界でも除く曲面に
+対応する変数である。二つの環を $s$ の零点を含めて比較する。
+
+\begin{theorem}\label{th:fricke-localization}
+次の代入は $s$ を逆にすると同型になる単射 $R_\star\to R_5$ を与える。
+\begin{equation}\label{eq:fricke-map}
+ h=x+y,\qquad e=sx,\qquad z=s^2xy-2sw,\qquad s\longmapsto s .
+\end{equation}
+$Z_\star,Z_5$ の射影的クレパント解消 $\widehat Z,\widetilde Z_5$ を、
+$\widetilde Z_5$ が $\widehat Z$ から一枚の閉じた平面 $T\simeq\A^2$ を除いたものに
+なるように取れる。両解消のファイバーは高々一次元である。
+さらに $R_\star$ 上で
+\[
+ \operatorname{Perf}(\widetilde Z)\simeq\operatorname{Perf}(\widehat Z),
+ \qquad
+ \big(\operatorname{Perf}(\widehat Z)/\operatorname{thick}(\mathcal O_T)\big)^\natural
+      \simeq\operatorname{Perf}(\widetilde Z_5)
+\]
+を得る。商は dg 商、上付き $\natural$ は冪等完備化を表す。
+核の生成元の自己射代数は
+\begin{equation}\label{eq:fricke-kernel}
+ \operatorname{Ext}^*_{\widehat Z}(\mathcal O_T,\mathcal O_T)
+   =\C[e,b]\otimes\bigwedge(\nu),\qquad |\nu|=1,\qquad
+ (h,s,e,z)=((b^2-e^2)/4,0,e,eb)
+\end{equation}
+である。最後の式は中心の作用を与える。
+\end{theorem}
+
+\begin{proof}
+代入すると $P=s^2xy$ であり、
+$z^2-P(P-4h)=4s^2(w^2-(sw-x-y)xy)$ となる。
+$s\ne0$ では順に $x=e/s,\ y=h-x,\ w=(P-z)/(2s)$ で逆が得られる。
+$R_\star$ は整域なので単射である。
+
+\paragraph{二つの図表}
+定理\ref{th:d4-resolution}とは順序を替え、まず底 $\A^3_{s,h,e}$ の直線
+$s=e=0$ を吹いて二重被覆を正規化する。二つの図表は
+\begin{align}
+ e=sr,\ z=sa:\quad &a^2=r(h-r)\bigl(s^2r(h-r)-4h\bigr),\label{eq:fricke-chart-s}\\
+ s=et,\ z=eb:\quad &b^2=(th-1)\bigl(e^2(th-1)-4h\bigr).\label{eq:fricke-chart-e}
+\end{align}
+各図表の分岐式は平方因子を持たず超曲面は正規である。
+第一図表は $r=x,\ h=x+y,\ a=sxy-2w$ により $Z_5$ そのものである。
+その補集合は第二図表の $t=0$、すなわち
+$b^2=e^2+4h$ となる平面 $T$ である。ここでは $h$ 微分が消えず、
+$T$ は滑らかな部分に入る。底の中心の一般点では二枚が分岐に寄与する。
+従って底の標準因子の増分と分岐因子の半分の減少分はともに例外因子一個で相殺する。
+あるいは $ds\wedge dh\wedge de/z$ を両図表に引き戻せばクレパント性が分かる。
+
+\paragraph{残る特異点}
+式\eqref{eq:fricke-chart-s}の三分岐面の交わりはどの二面でも $r=h=0$ である。
+第三面の方程式は $h(s^2r-4)-s^2r^2=0$ で、面上で $s^2r-4$ は消えない。
+従って三面は滑らかで、共通の直線上の三つの法方向は常に異なる。
+底のこの直線を吹き、正規化すると、分岐は例外面と互いに交わらない三面になる。
+一般重複度三なので二重被覆の座標を例外方程式で一回割り、この段もクレパントである。
+三面は例外面と横断し、三つの切断上の特異点は $A_1$ と直線との局所的な積である。
+各特異直線を吹くと随伴によりクレパントな解消を得る。
+この操作は $T$ から離れた閉中心で行え、全て射影的である。
+$Z_5$ 上で例外ファイバーは中央の射影直線とそれに会う三本で、
+$s=0$ でもこの記述は変わらない。最初の段の各ファイバーは射影直線上の有限被覆の
+閉部分であり、後で解消した特異直線は $Z_\star$ の $\ell_s$ に同型に写る。
+従って合成でも二次元のファイバーは生じない。
+
+\paragraph{完全圏}
+系\ref{cor:d4-vdb}の証明を $\widehat Z$ にも使えば、二つの完全圏は
+$R_\star$ 上の NCCR を介して線形に同値である
+\cite[Corollaries 3.2.8, 3.2.11]{vdb-flop}\cite[Theorem 1.5]{iw-bo}。
+開制限の核は $T$ に台を持つ完全複体である。滑らかさよりコホモロジー層に帰着し、
+$T$ のイデアルの冪で濾過すれば、各商は平面上の連接層の順像である。
+平面上の連接層は有限自由分解を持つから、これで核は $\mathcal O_T$ から生成される。
+
+局所化の同値も直接確認する。完全複体 $E,F$ の開集合上の射は
+$\operatorname{Hom}(E,F(jT))$ の $j\ge0$ に関する帰納極限である。
+実際、局所方程式の逆を許した層はこの帰納極限であり、有限アフィン被覆の
+\v{C}ech 複体で計算できる。商圏で $F\to F(jT)$ は同型となる。
+逆に分母 $E'\to E$ の錐が $T$ 上に台を持てば、錐とそのシフトから
+$F(jT)$ への射の帰納極限は零である。よって商圏の屋根による射も正に同じ極限を与える。
+全シフトで成り立つので dg 商からの関手は準充満忠実である。
+開集合上の連接層は連接層として延長でき、全空間は滑らかなので像が生成する。
+最後に $T$ は第二図表の主因子である。その法束は自明であり、
+一つの局所方程式の自由分解と $T$ のアフィン性から式\eqref{eq:fricke-kernel}を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:fricke-kernel}
+二円錐曲線の補集合 $X_6$ の完全 wrapped 深谷圏に、式\eqref{eq:fricke-kernel}
+の自己射環と中心作用を持つ対象 $K_T$ が存在し、
+\[
+ \left(\mathcal C(X_6)/\operatorname{thick}(K_T)\right)^\natural
+             \simeq\operatorname{Perf}(\widetilde Z_5)
+\]
+となる。右辺の次数零 Hochschild コホモロジーは $R_5$ である。
+\end{corollary}
+\begin{proof}
+定理\ref{th:d4-full}と定理\ref{th:fricke-localization}で $\mathcal O_T$ を移せばよい。
+滑らかな解消の対角層の次数零自己射は大域正則函数であり、
+$Z_5$ は正規なので固有双有理射を通してその環は $R_5$ である。
+\end{proof}
+
+
+\subsection{無限遠に向かう臨界点と一つの余芯}
+\label{sub:fricke-handle}
+
+定理\ref{th:fricke-five-theta}の $f$ に対し、$\A^3\times\Gm$ 内の族
+\[
+ X(\epsilon)=\{ f(a,b,c)=t(1-\epsilon c)\}
+\]
+を考える。$X(0)=X_5$ で、十分小さい非零 $\epsilon$ では $X(\epsilon)$ は
+二円錐曲線の族 $X_6$ に属する。実際、$m=1/\epsilon$ とし単元を
+$-\epsilon t$ に替えると分類稿 \cite[定理18.1]{sl-intrinsic} の表示になり、
+$m^2\ne4$ で、$a,b$ の二次式の臨界値は $m^2+O(m)$、
+零で除く曲面は指定した滑らかな曲面である。
+
+\begin{theorem}\label{th:fricke-handle}
+標準アファイン完備化を与える Weinstein 領域を選ぶと、
+$X_6$ は $X_5$ に指数三のハンドルを一つ付けて得られる。
+その余芯 $D_{\mathrm{out}}$ の $V_\Z^\vee$ における数値類は、
+向きを除いて第\ref{sec:d4-marked}節の $n$ である。整数次数付きで
+\begin{equation}\label{eq:fricke-viterbo}
+ \mathcal C(X_5)\simeq
+ \bigl(\mathcal C(X_6)/\operatorname{thick}(D_{\mathrm{out}})\bigr)^\natural .
+\end{equation}
+この主張は $X_6$ の HMS を用いない。
+\end{theorem}
+\begin{proof}
+\paragraph{底の臨界値}
+$x=(a,b,c)$ と書く。$t$ の臨界スキームの長さは $\epsilon=0$ で五、
+十分小さい $\epsilon\ne0$ で六である。この事実には分類の網羅性は要らない。
+各非零有限値の上で、射影三次曲面の無限遠の三角形に沿い族は対として滑らかである。
+従って特異点は孤立し、Milnor 球の外では局所自明なので、
+長さは $-\chi_c(X(\epsilon))$ に等しい。除く曲面が同じで
+$\chi_c(\A^3)=1,\ \chi_c(G)=0$ だから主張の数になる。
+$\epsilon=0$ の各臨界点の小近傍に局所長の和五が残る。
+これは滑らかな全空間上の三つの偏微分の孤立零点の重複度の保存による
+（小近傍では $t=f/(1-\epsilon c)$）。
+
+残る一つを決める。$|c|$ が大きければ
+$2a+bc=\alpha,\ 2b+ac=\beta$ から $a,b=O(1/c)$ が一意に決まる。
+代入後の $f$ を $g(c)=c^2-\gamma c-\delta+O(1/c)$ とすれば臨界方程式は
+\[
+ (1-\epsilon c)g'(c)+\epsilon g(c)=0 .
+\]
+$v=\epsilon c$ として左辺に $\epsilon$ を掛けると、$v=2$ の近くで
+$\epsilon=0$ に正則に延び、剰余は $v(2-v)$ である。
+従って $\epsilon c\to2,\ \epsilon^2t\to-4$ の一単根を得る。
+二変数の Hessian は可逆なのでこれは $t$ の複素 Morse 点である。
+これで全長を使い尽くした。
+
+\paragraph{アファイン完備化と外側の評価}
+\[
+ \rho=\log(1+\|x\|^2),\qquad
+ H(t)=\log(|t|^2+|t|^{-2}),\qquad \Phi_K=\rho+K H(t),\quad K\ge1
+\]
+を使う。$\Phi_K$ は滑らかな強多重劣調和な固有函数である。
+各 $\epsilon$ を固定し、正の対のコンパクト化と
+$\PP^3_x\times\PP^1_t$ 内の閉包の共通対数解消を取る。
+$\rho,H$ はそれぞれ非負係数の $-\log|z_i|^2$ の和と滑らかな函数の和である。
+実際、$\rho$ は無限遠超平面、$H$ は $0,\infty$ に対応する。
+境界の各成分で少なくとも一方の係数は正である。両座標が有限かつ $t\ne0$ の部分では
+もとのグラフが閉じているためである。従って固定した $K$ なら、
+正の対から作る函数と線型補間しても境界近くに臨界点はない。
+各局所座標の半径を同時に縮める方向に微分すればよい。
+共通の高い部分レベルで切って補題\ref{lem:transport}の流れを使えば、
+$\Phi_K$ でも同じ標準完備化を得る。
+
+さらに固定した $\epsilon$ で $H(t)$ が十分大きい部分には、$K\ge1$ に一様に
+臨界点がない。実際、$t=0,\infty$ の逆像の各点でそこを通る全境界の半径を
+同時に縮める方向を取ると、$H$ の微分は正の定数で下から抑えられ、
+$\rho$ の微分の負の部分は零に近づく。有限被覆を取ればよい。
+一方、$t$ が固定したコンパクトな環帯にあるとき、
+$\|x\|\to\infty$ でも臨界点はない。三角形の近くで $t$ を固定して
+無限遠の枝の半径を同時に縮めると $\rho$ は狭義に増加する。
+こちらは環帯を固定すれば小さい $\epsilon$ と全 $K$ に一様である。
+実際、三角形の辺の内部では辺に横断する偏微分、頂点では斉次化変数の
+偏微分が消えず、パラメータに相対的な正規交叉座標が使える。
+
+\paragraph{部分領域と指数}
+まず $\epsilon=0$ で上の二つの評価を用い、全 $K\ge1$ の臨界点が
+$\Phi_K/K<A-2$ に入るように $A$ を十分大きく取る。
+$A-2>\log 2$ とし、$t$ の五個分の臨界値も $H<A-2$ に入れておく。
+次に非零 $\epsilon$ を十分小さく選ぶ。線分 $[0,\epsilon]$ 上で
+$A-1\le H\le A$ には $t$ の臨界点はなく、外に出る一つは非零パラメータで
+$H>A+1$ にある。
+
+この線分全体で、十分大きい $K$ に対して
+$\{\Phi_K\le KA\}$ は滑らかなコンパクト Stein 領域の族になる。
+実際、境界の臨界点候補は $H\le A$ なので、上の環帯での評価により
+$\rho$ も一様に有界である。すると $H=A-\rho/K$ は $A$ に近づくが、
+このコンパクト部分では $dH$ が零から離れるため $d\Phi_K=0$ にはならない。
+従って内側の完備化は $X_5$ のものに同型である。
+
+終点の $\epsilon$ を固定した上でさらに $K$ を大きくする。
+外側 $\Phi_K\ge KA$ の臨界点候補は先の二評価から一つのコンパクト集合内にあり、
+$H\ge A-1$ である。ここで $\Phi_K/K$ は $H$ に滑らかに収束する。
+$H$ の唯一の臨界点は外に出た複素 Morse 点であり、そこでの実 Hessian は
+非零複素数倍した非退化複素二次形式の実部である。よって指数は三である。
+陰函数定理とコンパクト性から $\Phi_K$ にも外側の臨界点はただ一つで同じ指数である。
+内側を境界から離れて Morse 摂動し、高い正則値で外側を切ると、
+\cite[\S6.1, Lemma 6.6]{giroux-pardon} によって一つの Weinstein ハンドルを得る。
+
+最後に族全体で
+\[
+ \operatorname{Res}\frac{da\wedge db\wedge dc\wedge dt}
+ {t\bigl(f-t(1-\epsilon c)\bigr)}
+\]
+を取る。零では符号を除き $da\wedge db\wedge dc/f$ であり、
+非零では単元の定数倍と分類稿第18節の変数変換
+$u=c-m,\ v=-\epsilon t-u-ab-2m+\gamma$ によって
+二次曲面の留数体積形式を単元で割ったものの定数倍になる。
+従って内側の次数付けは一致する。内側と補コボルディズムがともに
+Weinstein なので、Ganatra--Pardon--Shende \cite[\S11.1, Proposition 11.2]{gps}
+の制限関手により、外にある唯一の余芯で割ればよい。
+完全包と冪等完備化を取ると式\eqref{eq:fricke-viterbo}を得る。
+
+\paragraph{余芯の数値類}
+$H_2(X_5;\Z)=0$ である。実際、除いた滑らかな Fricke 曲面は
+定理\ref{th:d4-num}の証明で用いた $F$ と微分同相である。
+分類稿 \cite[定理18.1]{sl-intrinsic} の表示で、どちらも滑らかな射影
+Fricke 三次曲面から三角形を除いたもので、
+係数の許される開集合は連結、三角形を伴う対は局所自明である。
+従って $H_1(F;\Z)=0$ と $\A^3$ での Thom 列が使える。
+ハンドルを付ける前後の領域を $M_5\subset M_6$ とすれば、完全列から
+\[
+ H_3(M_6;\Z)\longrightarrow H_3(M_6,M_5;\Z)=\Z
+\]
+は全射である。写像は向きを除き余芯との交叉数であるから、
+定理\ref{th:d4-num}で $D_{\mathrm{out}}$ は原始な数値類を持つ。
+
+さらに $H_3(M_5)$ の像には式\eqref{eq:d4-tubes}の管が全て入る。
+実際、$t=0$ を加えた族での零ファイバーは固定した $f=0$ である。
+そこで $H_2$ の基底を表す有限個のコンパクトなサイクルを選び、
+その近くで $\epsilon=0$ から小さい $\epsilon$ まで一様に小さい半径の法円を取れる。
+$t$ はそこで法方向の座標になる。初めに $A$ をこれらの管上の $H$ より
+十分大きく選べば、$K$ が大きいとき各管は $\Phi_K<KA$ に含まれる。
+従って余芯との交叉数は $H_3(G)=\Z$ を経由し、原始性からその生成元で $\pm1$ である。
+$S$ を戻す写像は式\eqref{eq:d4-marked-lattice}では
+$\operatorname{Pic}(H)/\Z(1,1)$ への射影、すなわち $n$ である。
+\end{proof}
+
+\begin{corollary}[一つの余芯に対する台の判定]\label{cor:fricke-support}
+定理\ref{th:d4-full}と定理\ref{th:fricke-localization}による同値
+$\Psi:\mathcal C(X_6)\to\operatorname{Perf}(\widehat Z)$ を選ぶ。
+式\eqref{eq:fricke-viterbo}の核が $\Psi$ で開制限の核に移るための必要十分条件は
+\begin{equation}\label{eq:fricke-support}
+           \operatorname{Supp}\Psi(D_{\mathrm{out}})\subseteq T
+\end{equation}
+である。台は集合として取る。包含が分かれば等号も従い、さらに
+$\mathcal C(X_5)\simeq\operatorname{Perf}(\widetilde Z_5)$ を得る。
+\end{corollary}
+\begin{proof}
+必要性は相互の厚い生成から従う。逆に
+$B=\Psi(D_{\mathrm{out}})$ の台が $T$ に含まれると仮定する。
+定理\ref{th:fricke-localization}の証明の濾過で $K_0$ において
+$[B]=m[\mathcal O_T]$ となる。ここで $m$ は各商の $T$ 上の一般階数を
+コホモロジー次数の符号付きで足したものである。
+原始性から $m=\pm1$ であり、特に台は $T$ 全体となる。
+
+第二図表
+\eqref{eq:fricke-chart-e}のうち $th\ne1$ のアフィン開集合を取る。
+ここでは $T$ 全体を含み、その後の解消の中心と交わらない。
+実際、第一図表との共通部分では $r=1/t\ne0$ である。
+$T$ に台を持つ完全複体の間ではこの開集合への制限は充満忠実である。
+内部 Hom のコホモロジー層も $T$ に台を持つからである。
+アフィン上では完全複体の厚い部分圏はテンソルイデアルであり、
+Hopkins--Neeman--Thomason の定理 \cite[Theorem 4.6]{rouquier-dc} により
+台が等しい二対象は互いに厚く生成する。従って $\Psi(D_{\mathrm{out}})$ と
+$\mathcal O_T$ はもとの完全圏でも互いに厚く生成する。二つの商を比較すればよい。
+\end{proof}
+
+式\eqref{eq:fricke-support}の成立は同値の選択に依存する。開補集合での消滅を調べるには
+$s\ne0$ での消滅に加え、式\eqref{eq:fricke-chart-s}の $s=0$ の部分
+$a^2=-4r(h-r)h$ の解消上での導来ファイバーの消滅を示せばよい。
+後者は全体が $\ell_h$ に写るため、中心での台を求めるだけでは検出できない。
+一方、上の原始性により $T$ の一般点での非消滅は別途確かめる必要がない。

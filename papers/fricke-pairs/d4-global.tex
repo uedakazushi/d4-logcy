@@ -1,0 +1,856 @@
+% !TeX root = ../fricke-pairs.tex
+\subsection{二大領域の射加群の大域的な標準形}\label{sub:d4-matrices}
+
+加法圏の一致だけから個々の直和因子の同型は従わない。
+ここでは二枚を交換する対合を使って行列を二つのブロックに分ける。
+原点に近付かない巻き数作用の軌道もあるため、
+分岐面上の像を二面で同時に揃える必要がある。
+
+\begin{lemma}\label{lem:d4-polynomial}
+$P,R,U,S$ は第\ref{sub:d4-defect}、\ref{sub:d4-syzygy}小節のものとし、
+$h,s,e,z$ の次数を $-2,1,-1,-2$ とする。
+有限次数付き $R$ 加群 $M$ は $P$ 上射影的であるとする。
+次数を保つ $P$ 線形対合 $j$ が $jz=-zj$ を満たし、
+$M\otimes_P S\simeq U\otimes_P S$ が次数を忘れた $R\otimes_P S$ 加群として
+成り立てば、$M\simeq U$ が $R$ 上で成り立つ。
+\end{lemma}
+\begin{proof}
+\paragraph{二つの固有空間}
+$U$ の上二本に $+1$、下二本に $-1$ で作用する対合を $j_0$ とする。
+完備化での同型を $\phi$ とすると、$\phi\pm j_0\phi j$ はともに $R\otimes_P S$ 線形で、
+少なくとも一方は同型である。実際、$\phi^{-1}$ を右から合成すると
+和は $2$ 倍写像であり、定理\ref{th:d4-syzygy}による直既約性と
+完備局所環上の Krull--Schmidt 性から自己射環は局所環である。
+必要なら $j$ の符号を替え、対合と可換な同型を得る。
+
+二つの固有加群はともに階数二の次数付き射影 $P$ 加群である。
+Krishna--Ravi \cite[Theorem 1.4(1)]{kr-equiv} を、体 $\C$ 上で
+$\Gm$ が上記の重みで対角的に作用する多項式環に適用すると、
+それぞれ斉次基底を持つ。$z$ の行列を
+$\left(\begin{smallmatrix}0&B\\ A&0\end{smallmatrix}\right)$ と書く。
+$AB=BA=epd\,1_2$ である。完備化で $A$ は $A_-$ に左右同値だから
+\[
+                   \det A\in\C^\times ep .
+\]
+実際、$\det A$ は $(epd)^2$ の因子である。$e,p,d$ は相異なる素因子で、
+全て原点を通り完備化後も素因子である。$d=(es-4)h-e^2$ については
+係数が互いに素で原点での $h$ 微分が非零である。
+
+\paragraph{第一の面}
+完備化での成分イデアルが $(h,e)S$ なので
+$\C[s]\hookrightarrow\C[[s]]$ より $A\bmod e=hC_1$ と書ける。
+$C_1$ の行列式は零で、原点での階数は一である。
+二つの座標軸上の点の軌道の閉包は原点を含むので、
+斉次性から軸上でも階数一である。$hs\ne0$ では
+$\partial_e\det A|_{e=0}$ が非零なので $A$ は零行列にならない。
+従って $C_1$ は全平面上で一定階数一である。
+核、像、余核は次数付き直線束であり、同じ定理で斉次基底を持つ。
+像と余核の基底を斉次に持ち上げて両側の基底を選び、
+その基底変換を $\C[h,s]\subset P$ によって上げる。
+これで $A\bmod e=\operatorname{diag}(h,0)$ となる。
+第二行を定数倍して行列式を $ep$ に揃え、
+\[
+ A=\begin{pmatrix}h+e l&e b_1\\ e c_1&e f\end{pmatrix}
+\]
+と書く。行列式を比較すると $f=s+e k$、
+$b_1c_1=1+hk+ls+elk$ である。第二行と第二列を互いに逆の定数で
+倍すれば $b_1(0)=c_1(0)=1$ とできる。従って四成分の次数は順に
+$\left(\begin{smallmatrix}-2&-1\\-1&0\end{smallmatrix}\right)$ である。
+
+\paragraph{第二の面と同時の基底変換}
+$p=0$ で $e=hs$ を代入し、$t=hs^2$ と置くと
+\[
+ A|_{p=0}=h
+ \begin{pmatrix}a(t)&s b(t)\\s c(t)&s^2 q(t)\end{pmatrix},
+ \qquad aq=bc,\qquad a(0)=b(0)=c(0)=q(0)=1 .
+\]
+実際、次数零の単項式は $t$ の冪であり、次数一の $f|_{p=0}$ は
+$s$ の倍数である。最後の定数項は行列式から従う。
+$a,c$ の最大公約元を定数項一に取り、これで割ったものを $\alpha,\gamma$ とする。
+$\C[t]$ 上で $u\alpha+v\gamma=1$ とし、解に $(\gamma,-\alpha)$ の
+定数倍を加えて $v(0)=0$ とする。すると $u(0)=1$ である。
+\[
+ G=\begin{pmatrix}\alpha(es)&-v(es)/s\\s\gamma(es)&u(es)\end{pmatrix},
+ \qquad G_0=\begin{pmatrix}1&0\\s&1\end{pmatrix},\qquad L=G_0G^{-1}.
+\]
+$v(es)/s$ は $e$ の多項式倍なので $G\in\operatorname{SL}_2(P)$、
+$G\bmod e=G_0$ である。他方 $p=0$ の函数体上で $G$ の第一列は
+$A$ の像を張る。従って $LA$ と $A_-$ の像は $e=0$ と $p=0$ の
+各々の一般点で一致する。前者では第一座標軸、後者では $(1,s)^t$ の張る直線である。
+そこで
+\[
+ V=A_-^{-1}LA=\frac{\operatorname{adj}(A_-)\,LA}{ep}
+\]
+の分子は成分ごとに $e$ と $p$ で割れる。両者は互いに素だから
+$V\in\operatorname{SL}_2(P)$ である。$LA=A_-V$ を得た。
+残りのブロックは分数体上で $BA=epd\,1_2$ から一意に決まり、
+同じ基底変換で $d\operatorname{adj}(A_-)$ となる。
+\end{proof}
+
+\begin{theorem}\label{th:d4-global-images}
+定理\ref{th:d4-full}の実モデルで、条件 (L) を課さず、
+中心の座標を以下の対合と両立するように取る。このとき
+\[
+ \operatorname{Hom}^0(E_0,F_\pm)\simeq(P^4,Z_\pm),\qquad
+ M_T\simeq D,\qquad \operatorname{End}^0(T)\simeq\Lambda_D
+\]
+が大域的に成り立つ。系\ref{cor:d4-global}の同値で $F_-$ は
+$U$ の頂点射影加群に対応する。$R$ の頂点以外の冪等元の和を $\eta$ とすると、
+混合実形 $W$ は右加群 $\Lambda_D/\Lambda_D\eta\Lambda_D\simeq\C[s]$
+に対応する。
+\end{theorem}
+\begin{proof}
+\paragraph{二枚の交換を実モデルへ運ぶ}
+実モデルの反転 $\sigma:t\mapsto-t$ と第\ref{sub:d4-torus}小節の
+$\iota:P\leftrightarrow N$ は、二次形式について非等方的な直線に関する反射である。
+その直線は超平面 $H$ のベクトル空間内にある。
+$H$ の法線とこの直線を直交基底に含め、両モデルの $Q,H$ と反射を同一視する。
+$H$ 上の二本の円錐曲線の定義一次式はそれぞれ反射不変に取れる。
+これらを順序付きで $\ell_1,\ell_2$ とし、$H$ の法線上で零になるように延長する。
+$H$ の方程式を $r$ と書けば、両モデルの $S$ の方程式は
+$Q$ 上で定数倍を除き $\ell_1\ell_2+r\ell_3$ であり、$\ell_3$ も不変である。
+不変一次式のこのパラメータ空間で滑らかさと横断性は空でない Zariski 開条件で、
+二点をその中で道で結べる。第一の円錐曲線を族でブローアップし、
+補題\ref{lem:transport}の計量と水平持上げを反射不変に選ぶ。
+計量の対数と持上げを有限群で平均すればよく、Moser のベクトル場も不変となる。
+この移送により中心の座標を選ぶと、定理\ref{th:d4-torus}の証明から
+$\sigma$ は $P$ を固定し $z$ を $-z$ に移す。
+巻き数は順序付き境界への巻き数で決まるので移送で保たれる。
+
+\paragraph{固有空間の構成}
+補題\ref{lem:d4-real-model}の模型で反転は六領域を個別に保つ。
+対数体積形式は符号を変えるので二乗位相は保たれ、次数の持上げを
+シフト零に取れる。ここでは次数付き相対 Pin ブレーンの記述を用いる。
+可縮な各領域のスピン構造を Pin 構造へ延長すれば、接空間の向きを反転する
+写像に対しても持上げを選べる。その二つの選択は符号だけ異なる。
+反転を Floer データにも作用させて継続で戻すと、
+$M_\pm=\operatorname{Hom}^0(E_0,F_\pm)$ に中心作用と両立する作用が得られる。
+二乗はブレーンの持上げの符号を除いて恒等なので、定数倍して対合にする。
+巻き数の定義函数も反転不変で、従ってこの作用は巻き数を保つ。
+巻き数が整数の平行移動に入るときはそのずれを引いて整数次数とする。
+
+両加群は補題\ref{lem:d4-plain}の双方向の次数集中と双対性により $P$ 上射影的である。
+定理\ref{th:d4-real-images}と補題\ref{lem:d4-polynomial}から $M_-\simeq U$ を得る。
+$M_+$ には先に $T_e=\operatorname{Hom}_R(Q(e),-)$ を施す。
+$Q(e)$ は斉次かつ反転不変であり、$T_e(M_+)$ にも同じ種類の対合が入る。
+これは $Q(e)$ に対応する小領域から $F_+$ への射加群である。
+実際、定理\ref{th:d4-real-images}の証明の小領域の同定と、
+正則部分での合成による同型の反射的延長を使えばよい。
+従って $P$ 上射影的で、完備化は $T_e^2(U\otimes_P S)\simeq U\otimes_P S$ である。
+同じ補題を適用して $T_e(M_+)\simeq U$ を得る。
+反射的加群上 $T_e^2\simeq\mathrm{id}$ であり、
+定理\ref{th:d4-real-images}末尾の基底 $ef_1,f_2,g_1,eg_2$ は $P$ 上でも使える。
+従って $M_+\simeq T_e(U)\simeq(P^4,Z_+)$ である。
+系\ref{cor:d4-global}より残りの五成分を合わせれば $M_T\simeq D$ となり、
+合成により自己射環の同型も従う。
+
+\paragraph{軸上の加群}
+定理\ref{th:d4-orthogonal}の証明で $C(J,W)=0$ であり、
+$C(T,W)$ のコホモロジーは $R$ 頂点の零次の $R/I$ のみである。
+従って他の頂点を経由する $R$ の自己射は $I$ に入る。
+逆に $N\subset R^3$ の第三成分への射影に $n_1,n_2,n_3$ を入れると
+$-h,-e,z$ が得られ、$I$ の全てが $N$ を経由する。
+ゆえに商環はちょうど $R/I$ であり、一つの次数に集中する複体は
+そのコホモロジー加群と同型である。
+\end{proof}
+
+$F_+$ について決めたものは $E_0$ からの射加群である。
+$F_-$ からの一次射が残るので、$F_+$ 自身の像は頂点射影加群ではない。
+
+\subsection{五実領域の右直交圏と軸上の対象}\label{sub:d4-axis-heart}
+
+四小領域と $F_-$ を合わせた $T_5$ の右直交圏は、一つの多項式環から
+具体的に生成できる。この記述から、原点を除くと $F_+$ を加えても
+右直交圏が変わらないことが分かる。
+
+\begin{theorem}\label{th:d4-axis-heart}
+$\Lambda=\Lambda_D$ とし、$N$ 頂点以外の冪等元の和を $\epsilon$ とする。
+$A=\C[s]=R/I$ と書くと、自然な中心作用により
+\[
+ B_N:=\Lambda/\Lambda\epsilon\Lambda\simeq A .
+\]
+$B_N$ を右 $\Lambda$ 加群と見る。定理\ref{th:d4-global-images}の同値の下で
+\[
+ T_5^\perp=\operatorname{thick}(B_N)
+       \simeq\operatorname{Perf}\bigl(A[\xi]/(\xi^2)\bigr),\qquad |\xi|=2
+\]
+である。右辺の微分は零とする。
+特に $\lambda\in\C^\times$ に対し $B_N/(s-\lambda)B_N$ は
+六実領域全ての右直交圏に属する非零の固有対象である。
+\end{theorem}
+\begin{proof}
+\paragraph{残った頂点の商}
+商は $\operatorname{End}_R(N)$ を $N$ 以外の五成分を経由する射で割ったものである。
+式\eqref{eq:d4-extension}により、$n_0$ を零に送る自己射は $I$ を経由する。
+$I\to N$ は $R\to N$ に延長する。実際 $I$ は余次元一で $R$ に一致し、
+$N$ は反射的である。よって商の計算では $n_0$ の像を調べればよい。
+
+補題\ref{lem:d4-corner}の行列 $F,G$ は大域的に定義され、
+$FG(n_0)=n_1$ である。また $N\subset R^3$ の第一成分の負は
+$Q(e)$ に値を取り $n_0$ を $e$ に送る。$i=2,3$ に対して
+$zn_i\in eN$ だから、$e\mapsto n_i,\ z\mapsto zn_i/e$ は
+$Q(e)\to N$ を定める。この合成で $n_2,n_3$ も得られる。
+従って $P$ 基底のうち $n_0$ だけが残り、商は恒等射の $P$ 倍で尽くされる。
+第一、第二成分の $R$ への射影を使えば $e,h$ 倍も消え、
+$zn_0=-en_1+hn_2$ より $z$ 倍も消える。
+
+逆に $s$ 軸の一般点で完備化すると $N$ は階数二の直既約加群である。
+$U$ は $s$ が可逆なところで $Q(p)\oplus Q(e)$ に分解する。
+実際、$A_-$ の第二行の $1/s$ 倍を第一行から引き、列にも同じ操作をすれば
+$\operatorname{diag}(p/s,se)$ となる。従って他の五成分は階数一の和である。
+Krull--Schmidt 性により $N$ の恒等射はこれらの有限直和を経由しない。
+よって $A$ の非零元は商で零にならない。
+
+\paragraph{右直交条件と自己射}
+$T_5$ の像は $\epsilon\Lambda$ だから、右直交条件は各コホモロジー加群が
+$B_N$ 上の加群となることである。それらは $A$ 上有限生成で、
+有限自由分解を持つ。$\Lambda$ は有限大域次元を持つので $B_N$ 自身も完全であり、
+切断三角を順に使えば $T_5^\perp=\operatorname{thick}(B_N)$ を得る。
+
+$K=\operatorname{RHom}_\Lambda(B_N,B_N)$ を中心の $A=\C[s]$ 上で考える。
+$H^0K=A$ であり、$H^1K=0$ である。実際、短完全列の両端が $\epsilon$ で
+消えるとき中央項も消え、$A$ 上の自由加群の自己拡大は分裂する。
+$B_N$ の有限生成射影分解を使えば $K$ は各項が有限自由な $A$ 複体で表される。
+任意の $\lambda\in\C$ に対し $k_\lambda=A/(s-\lambda)$ とすると
+\[
+ K\otimes_A^{\mathbf L} k_\lambda
+ \simeq\operatorname{RHom}_\Lambda(B_N,B_N\otimes_A k_\lambda).
+\]
+第二変数が固有なので三次元 Calabi--Yau 双対性を使える。
+第一変数への $s-\lambda$ の錐を取ると、
+$\operatorname{RHom}_\Lambda(B_N\otimes_A k_\lambda,B_N)$ は
+$(K\otimes_A^{\mathbf L}k_\lambda)[-1]$ である。
+従って上のファイバーの第 $i$ 次と第 $2-i$ 次は双対になる。
+負次数はなく、第零次は一次元であるから、
+$H^{>2}K=0$ かつ $H^2K$ の全ての通常の閉ファイバーが一次元である。
+ここでは有限自由複体の最高次のコホモロジーと基底変換の可換性を使った。
+$A$ は単項イデアル整域なので $H^2K\simeq A$ となる。
+
+最後に有限射影分解の自己射 dg 代数を $A$ 上で取る。
+$\Lambda$ は有限射影 $P$ 加群で、$P$ は $A$ 上自由なのでこの代数の各項は
+$A$ 上射影的である。境界も自由、コホモロジーも自由なので、
+単位を単位に持ち上げる収縮を選べる。具体的にはサイクルから
+コホモロジーへの全射を単位を指定して分裂させ、さらに各項から
+次の境界への全射を分裂させる。これによるホモトピー移送は
+厳密単位的である。高次積で残り得るのは $\xi$ だけを入力とするものだが、
+入力数 $n\ge2$ で出力次数は $n+2>2$ となる。
+従って $K$ は $A$ 上形式的であり、生成元による森田同値が従う。
+
+\paragraph{第六の実領域}
+$s$ を可逆にすると $A_+$ は $\operatorname{diag}(s,ep/s)$ と左右同値なので
+$M_+\simeq R\oplus Q(d)$ となる。ここで $Q(ep)\simeq Q(d)$ には
+$z/(ep)$ 倍を使った。定理\ref{th:d4-defect}と補題\ref{lem:d4-plain}により、
+四小領域と $F_+$ の間では零次の合成は加群の射と一致し、
+自己射についても同様である。従って分解の同型と逆同型を
+$s$ で局所化した圏に持ち上げると
+\[
+                  F_+\simeq E_0\oplus E_3\qquad(s\ne0)
+\]
+を得る。特に $s$ 可逆の圏で $T_5$ と六実領域の右直交圏は一致する。
+$B_N/(s-\lambda)B_N$ で $\lambda\ne0$ なら、その対象への射には既に
+$s$ が可逆に作用するので、局所化前にも消滅が従う。
+この加群は $\C$ 上一次元であるから固有である。
+\end{proof}
+
+\begin{corollary}\label{cor:d4-puncture}
+$Y_+$ を $F_+$ に対応する右 $\Lambda_D$ 完全複体とする。
+中心の原点を除く開集合では $Y_+$ は零次に集中し、その加群は
+$\operatorname{Hom}_R(D,(P^4,Z_+))$ の制限である。
+\end{corollary}
+\begin{proof}
+$s$ が可逆な部分では上の分解がある。$h$ が可逆なら $A_+$ で
+第二行の $1/h$ 倍を第一行から引き、同じ列操作をすれば
+$\operatorname{diag}(p/h,he)$ となる。従ってここでは
+$F_+\simeq E_1\oplus E_2$ となる。$h=s=0$ で原点を除いた残りは
+$ep$ が可逆な開集合に含まれ、そこで $A_+$ 自身が可逆なので
+$F_+\simeq E_0^{\oplus2}$ である。
+各開集合で高次射の消滅と零次の同型は小領域の直和についての主張に帰着し、
+同型は $E_0$ からの射との合成で定まるので重なりで一致する。
+\end{proof}
+
+\subsection{六実領域の右直交圏}\label{sub:d4-six-perp}
+原点では二大領域の間に残る一次射が、原点以外と異なる働きをする。
+以下で $\operatorname{thick}$ はシフト、錐、有限直和および直和因子での閉包を表す。
+
+\begin{theorem}\label{th:d4-six-perp}
+$T_{\mathrm{real}}=T_5\oplus F_+$、$S_\lambda=B_N/(s-\lambda)B_N$ と置く。
+定理\ref{th:d4-global-images}の同値の下で
+\[
+ \begin{aligned}
+ T_{\mathrm{real}}^\perp
+   &=\{X\in T_5^\perp\mid\widehat X_o=0\}
+     =\bigoplus_{\lambda\in\C^\times}\operatorname{thick}(S_\lambda),\\
+ \operatorname{thick}(S_\lambda)
+   &\simeq\operatorname{Perf}
+       \bigl(\C[\xi]/(\xi^2)\otimes_\C\textstyle\bigwedge_\C(u)\bigr),
+          \qquad |\xi|=2,\quad |u|=1 .
+ \end{aligned}
+\]
+右辺の代数は微分零で、直和は有限台を意味する。
+特にこの右直交圏の対象は全て固有である。
+\end{theorem}
+\begin{proof}
+\paragraph{原点における極小複体}
+$\Gamma=\widehat\Lambda_o$ とし、$\widehat Y_{+,o}$ を有界極小射影複体
+$P^\bullet$ で表す。これは半完全環上の有限射影複体から可縮な対を
+取り除いて得られ、各微分の像は次項の根基に入る。
+$N$ 頂点の射影加群がこの複体のどこかに現れることを示す。
+
+現れないと仮定する。$P^\bullet$ の各項は $T_5$ の五頂点の射影加群の和である。
+最右項が次数 $b$ であれば、極小性からその頂部は
+$H^b(P^\bullet)$ の商である。従って最右項の各直既約成分に対応する頂点では
+$H^b$ が非零である。一方、$T_5$ から $F_+$ への射は次数零と一に限られ、
+一次は $U$ 頂点の剰余体一個だけである。これは
+定理\ref{th:d4-real-images}と平坦な完備化による。
+従って $b=1$ で、最右項は $U$ 頂点の射影加群一個である。
+双対複体 $\operatorname{Hom}_\Gamma(P^\bullet,\Gamma)$ も左射影加群の
+極小複体であり、$F_+$ から $T_5$ への射について同じ結論がある。
+従って元の複体の最左項は次数 $-1$ にあり、これも同じ $U$ 頂点である。
+
+すると最左項から最右項への同型は自己射複体の次数二のコサイクルとなる。
+境界は微分を一回含むため根基に入り、この同型は境界にならない。
+これは定理\ref{th:d4-real-images}の $HW^2(F_+,F_+)=0$ に反する。
+ここで有界射影複体の自己射と平坦な完備化が可換であることを用いた。
+従って $N$ 頂点が現れる。特に $S_0$ への射は消えない。
+
+\paragraph{複体に対する検出}
+$X\in T_5^\perp$ が $\widehat X_o\ne0$ を満たすとする。
+その完備化のコホモロジーは $\Gamma$ の商 $\C[[s]]$ 上の有限生成加群である。
+$P^\bullet$ のうち $N$ 頂点を含む最左の次数を $i$、
+$H^q(\widehat X_o)\ne0$ となる最大の $q$ を取る。
+有界なスペクトル系列
+\[
+ E_1^{p,r}=\operatorname{Hom}_\Gamma(P^{-p},H^r(\widehat X_o))
+ \ \Longrightarrow\
+ H^{p+r}\operatorname{RHom}_\Gamma(P^\bullet,\widehat X_o)
+\]
+の $(-i,q)$ 成分は $H^q(\widehat X_o)$ の正個の直和である。
+入ってくる $d_1$ の像はこの直和の $s$ 倍に含まれる。
+実際、極小性に加え、全射 $\Gamma\to\C[[s]]$ が根基を根基に送ることを使う。
+従って Nakayama の補題により第二頁でもこの成分は非零である。
+以後の入射は $q$ より高い行を必要とし、出射は全て $i$ より左に
+$N$ 頂点を必要とするので、極限まで残る。よって完備化前にも
+$F_+$ から $X$ への射がある。
+
+逆に $\widehat X_o=0$ なら各コホモロジーは有限生成 $A$ 加群で
+原点での局所化が零だから、台は有限個の非零点に限られる。
+組成列と切断三角により $X$ は対応する $S_\lambda$ から作れる。
+定理\ref{th:d4-axis-heart}よりこれらは全て $F_+$ にも右直交する。
+異なる点の間では中心の作用から全次数の射が零となり、直和分解が従う。
+
+\paragraph{一点での代数}
+定理\ref{th:d4-axis-heart}の $A$ 線形同値で、$S_\lambda$ は
+自由加群に作用する $s-\lambda$ の錐である。
+従って自己射 dg 代数は $\C[\xi]/(\xi^2)$ と二項複体
+$[A\xrightarrow{s-\lambda} A]$ の $A$ 線形自己射 dg 代数のテンソル積となる。
+後者で単位と、左項から右項への恒等写像 $u$ は微分零の外積代数を張る。
+二項自由分解から零次と一次のコホモロジーは各々一次元であり、
+これらがその基底を与える。従ってこの部分代数の包含は擬同型である。
+\end{proof}
+
+\begin{corollary}\label{cor:d4-incomplete}
+$Y_+\otimes_\Lambda^{\mathbf L} B_N$ は $A$ 上で、
+$[A\xrightarrow{s^m}A]$（$m\ge1$）のシフトの空でない有限直和に同型である。
+特に $\widehat Y_{+,o}$ の極小複体に現れる $N$ 頂点の総重複度は正の偶数である。
+原点で完備化した代数 $\Gamma=\widehat\Lambda_o$ の完全圏では
+\[
+ \widehat T_{\mathrm{real},o}^{\,\perp}=0,\qquad
+ \operatorname{thick}(\widehat T_{\mathrm{real},o})
+           \subsetneq\operatorname{Perf}(\Gamma)
+\]
+が同時に成り立つ。
+\end{corollary}
+\begin{proof}
+導来テンソル積では $N$ 頂点の射影加群だけが自由階数一として残る。
+系\ref{cor:d4-puncture}の $s$ 可逆な部分での分解により、
+得られる $A$ 上の完全複体のコホモロジーは $s=0$ に台を持つ。
+一方で $s=0$ への導来ファイバーは零でない。実際、完備化後に
+定理\ref{th:d4-six-perp}の極小複体を使えば微分は全て零になり、
+残る各次数の次元はその項の $N$ 頂点の重複度である。
+$A$ は単項イデアル整域だから、有界自由複体の各微分を順に
+Smith 標準形にし、可縮な対を除けば主張の分解が従う。
+一つの二項複体から導来ファイバーに二次元が寄与する。
+
+完備化後の任意の完全複体について、五頂点からの射が消えれば
+コホモロジーは $\C[[s]]$ 上有限生成である。
+定理\ref{th:d4-six-perp}のスペクトル系列は完備化前の複体を必要としないので、
+さらに $F_+$ からの射が消えればこの複体は零である。
+
+他方、$\Gamma\to\C[[s]]\to\C((s))$ による基底変換
+\[
+          -\otimes_\Gamma^{\mathbf L}\C((s)):
+      \operatorname{Perf}(\Gamma)\longrightarrow\operatorname{Perf}(\C((s)))
+\]
+は五頂点を消し、上の二項複体の分解から $F_+$ も消す。
+しかし $N$ 頂点の射影加群は一次元ベクトル空間に移る。
+従って六実領域の厚い閉包は真部分圏である。
+ここで $\C((s))$ は $\Gamma$ 加群として有限生成でなく、
+完全圏内の右直交対象を与えるわけではない。
+この議論では原点で環を完備化しており、剰余体への特殊化は行っていない。
+\end{proof}
+
+\subsection{負の大領域に双対な三球面}\label{sub:d4-dual-sphere}
+
+四小領域に $F_-$ の代わりに拡大 $J$ を加えた場合には、
+右直交圏の台は軸全体から原点だけになる。
+
+\begin{corollary}\label{cor:d4-dual-sphere}
+$T_0=E_0\oplus E_1\oplus E_2\oplus E_3\oplus J$ とする。
+定理\ref{th:d4-global-images}の同値の下で、
+命題\ref{prop:d4-ball}の三球面 $K$ は $U$ 頂点の原点上の単純加群に対応し、
+\[
+ T_0^\perp=\operatorname{thick}(K)
+   \simeq \operatorname{Perf}\bigl(\C[\xi]/(\xi^2)\bigr),
+ \qquad |\xi|=3,\qquad d\xi=0 .
+\]
+さらに $T_0^\perp$ の対象 $X$ で
+$\operatorname{Hom}^{<0}(X,X)=0$ かつ $\operatorname{End}^0(X)=\C$
+を満たすものは、シフトを除き $K$ に限る。
+\end{corollary}
+\begin{proof}
+$D_0=R\oplus Q(e)\oplus Q(p)\oplus Q(d)\oplus N$ と書き、
+$D=D_0\oplus U$ の $U$ への射影を $\varepsilon_U\in\Lambda$ とする。
+まず大域的な商
+\[
+       B_U=\Lambda/\Lambda(1-\varepsilon_U)\Lambda
+\]
+が $\C$ であることを示す。$s$ が可逆なら定理\ref{th:d4-axis-heart}の
+証明のとおり $U\simeq Q(p)\oplus Q(e)$ である。
+$h$ が可逆なら $A_-$ の第一行の $e/h$ 倍を第二行から引き、
+列にも同じ操作をして $\operatorname{diag}(h,ep/h)$ を得る。
+従って $U\simeq R\oplus Q(ep)\simeq R\oplus Q(d)$ である。
+また $ep$ が可逆なら $A_-$ は可逆で $U\simeq R^2$ となる。
+この三つの開集合は原点の外を覆い、各々で $U$ の恒等射は
+$D_0$ の有限直和を経由する。従って有限 $R$ 加群 $B_U$ は原点に台を持ち、
+自身の原点完備化に一致する。完備化は自己準同型環と上記の商に可換なので、
+補題\ref{lem:d4-corner}から $B_U\simeq R/\mathfrak m_o=\C$ となる。
+
+命題\ref{prop:d4-ball}により、各 $E_i$ と $W$ から $K$ への射は全次数で消え、
+$F_-$ からは零次に一本だけある。
+定理\ref{th:d4-orthogonal}の二つの三角
+\[
+ B\longrightarrow E_0\longrightarrow W\longrightarrow B[1],
+ \qquad E_0\longrightarrow J\longrightarrow B\longrightarrow E_0[1]
+\]
+により $J$ から $K$ への射も消える。よって $\operatorname{RHom}(T,K)$ は
+零次に集中し、そのコホモロジーは一次元の右 $B_U$ 加群、すなわち $B_U$ 自身である。
+
+一方 $T_0$ は $(1-\varepsilon_U)\Lambda$ に対応する。
+従って右直交条件は、各コホモロジー加群が $B_U$ 上の加群であることに等しい。
+これらは $B_U$ の有限直和であり、有界な複体の切断三角から
+$T_0^\perp=\operatorname{thick}(K)$ が従う。
+$K$ の自己射のコホモロジーは $H^*(S^3;\C)$ である。
+体上で単位を保つ収縮により厳密単位的な極小模型を取ると、
+次数三の元だけを $n\ge2$ 個入力した積の次数は $2n+2>3$ である。
+従って自己射代数は形式的で、生成元 $K$ による森田同値が所要の同値を与える。
+
+最後に $X$ を右加群の複体と見て、コホモロジーの最低次数と最高次数を
+$a,b$ とする。$a<b$ なら、非零な加群写像 $H^b X\to H^a X$ を選び、
+\[
+ X\longrightarrow (H^b X)[-b]\longrightarrow
+ (H^a X)[-b]\longrightarrow X[a-b]
+\]
+と合成できる。両端は切断の標準射であり、合成は第 $b$ 次コホモロジーで
+選んだ写像を誘導する。これは非零の負次数の自己射となる。
+従って $a=b$ であり、零次自己射環の条件から $X\simeq K[-a]$ となる。
+\end{proof}
+
+\begin{proposition}[正の大領域の像に現れる $U$ 頂点]\label{prop:d4-u-position}
+命題\ref{prop:d4-ball}で指定した上半平面の迂回と次数に対し
+\[
+ HW^j(F_+,K)=
+ \begin{cases}\C&j=1,\\0&j\ne1.\end{cases}
+\]
+従って $\widehat Y_{+,o}$ の極小射影複体には $U$ 頂点の射影加群が
+ちょうど一個、次数 $-1$ に現れる。これが最左項の全体であり、
+最右項は正次数にある $N$ 頂点の射影加群の直和である。
+とくに系\ref{cor:d4-incomplete}の $B_N$ 上の二項複体は全て
+非負次数にある。
+\end{proposition}
+\begin{proof}
+\paragraph{三球面を動かす}
+$F_+$ を臨界値の左側で記述する代わりに、$K$ を右側へ移す。
+命題\ref{prop:d4-ball}で用いた $c>1$ を固定し、
+$a<\lambda<b$ から $b-\epsilon$ まで実区間を進んだ後、
+\[
+             \lambda=b+\epsilon\exp(\sqrt{-1}\theta),
+                  \qquad \pi\ge\theta\ge0
+\]
+を辿る。終点 $b+\epsilon$ から零までと $c$ を一に戻す実経路では
+通常の共役を保てるので、終点の六実領域との射を調べればよい。
+$\epsilon$ は以下の近傍を選んでから十分小さくする。
+
+$Y$ と偏極の計量は $\lambda$ に依存しないように取れる。
+実際、ブローアップの中心は固定され、正の計量を $\tau,\kappa_K$ で
+不変にして、対数ポテンシャルで境界を定める切断だけを替えればよい。
+従って $G$ の中でシンプレクティック形式は固定される。
+実区間では $K$ を動かす必要がない。$f_c|_K$ は
+$A=(1,0,0,0)$ でのみ最小値 $b$ を取る。
+$A$ で $z=(p,q,t)$ と書くと
+\[
+ f_c=b-\tfrac12\big((c-1)p^2+(c+1)q^2+ct^2\big)+O(|z|^4).
+\]
+$K$ はこの近傍で $z=\sqrt{-1}\,y,\ y\in\R^3$ である。
+
+$G$ の $A$ の小近傍に台を持つ Hamiltonian 流 $\varphi_\delta$ で、
+$A$ を固定し、その微分が $e^{-\sqrt{-1}\delta}$ 倍となるものを取る。
+これは点での Kähler 計量を使った負の二次 Hamiltonian を切り落とせばよい。
+$K$ 上で
+\[
+ \left.\frac{d}{d\delta}\right|_0
+     \operatorname{Im} f_c(\varphi_\delta(\sqrt{-1}y))
+ =-(c-1)y_1^2-(c+1)y_2^2-cy_3^2+O(|y|^3)
+\]
+となる。点を固定するので各 $\delta$ でも定数項と一次項はなく、
+二次項の連続性から、固定した小近傍で $A$ を除き、十分小さい
+正の $\delta$ に対し $\operatorname{Im}f_c|_{\varphi_\delta K}<0$ である。
+その外ではコンパクト性により $f_c$ の値は $b$ から一様に離れる。
+
+従って半円を辿る前に $b-\epsilon$ で小さい $\delta>0$ まで動かし、
+半円上では $\varphi_\delta K$ を固定すれば、全経路で除去曲面を避けられる。
+この球面の族はコンパクトで、十分高い共通の切り口の内側にあり、
+各球面は単連結なので完全である。移送で引き戻せばコンパクトな完全同位変形で、
+従ってこの族は移送された対象を与える。通常の実形との交点は微小な変形の後も
+二頂点だけである。実際、両方とも固定されて横断的であり、
+二点の近傍の外ではもともと互いに離れている。
+終点では $f_c(A)=b<b+\epsilon$ なので $A$ は $F_+$ に属し、
+負頂点は引き続き $F_-$ に属する。
+
+\paragraph{二頂点の次数差}
+二乗位相の持ち上げを一周一で測る。$L_0$ から $L_1$ への正の角を
+$\alpha_j\in(0,\pi)$、持ち上げを $\phi_i$ としたとき、用いる指数は
+\[
+              3+\phi_1-\phi_0-\sum_j\alpha_j/\pi
+\]
+である。一次元で第一の直線に微小な正の回転を施した場合の指数が零という
+補題\ref{lem:d4-plain}の規約であり、各角の直和を取った。
+$r=1$ で対数体積形式は定数倍を除き
+\[
+       \Omega_\lambda=
+       \frac{dp\wedge dq\wedge dt}{w(f_c-\lambda)}
+\]
+である。分子を $w$ で割った形は $w=0$ を越えて留数で延び、
+$K$ 上純虚で消えない。最初は $f_c-\lambda>0$ なので、$K$ の二乗位相の
+持ち上げは両頂点で等しい。通常の実領域は終点で共通の持ち上げを取る。
+負頂点では $f_c-\lambda$ が右半平面に留まり、半円で分母の偏角の総変化は零である。
+この頂点の通常の実形も、局所的には同じ実平面のまま移送できるので、
+$F_-$ に指定した基準の持ち上げは変わらない。
+正頂点では $f_c(A)-\lambda=-\epsilon e^{\sqrt{-1}\theta}$ の偏角が
+零から $-\pi$ まで変化する。従って正頂点での球面の持ち上げは負頂点より
+$1-3\delta/\pi$ 大きい。三つの角は負頂点で $\pi/2$、
+正頂点で $\pi/2-\delta$ であり、指数差はちょうど一となる。
+$F_-$ からの次数を零にしたので、唯一の $F_+$ からの交点は一次である。
+球面の近傍で零、その外で単調に増加する傾きについて共終な列を別に取れば、
+命題\ref{prop:d4-ball}と同じく巻き上げても変わらない。
+
+\paragraph{極小複体の端}
+系\ref{cor:d4-dual-sphere}によれば $K$ は $U$ 頂点の単純加群である。
+従って極小射影複体から $K$ への射複体の微分は零で、上の計算は
+$U$ の出現が次数 $-1$ の一個だけであることを示す。
+最左と最右の次数を $a',b'$ とする。大領域間の双方向の一次射から
+$a'\le-1,\ b'\ge1$ である。定理\ref{th:d4-six-perp}の証明と同じ頂部の
+議論を複体と双対複体に適用すると、小領域の射は両方向で零次しかないので、
+両端の直既約因子は $U,N$ のみである。よって最右は $N$ のみである。
+最左にも $N$ があれば、この共通因子上の恒等射が
+$b'-a'$ 次の非零自己射を与えて矛盾する。従って最左は上の $U$ 一個である。
+最後に $B_N$ への導来制限では $N$ の項のみが残り、原点で剰余体を取れば
+極小性から微分は零となる。系\ref{cor:d4-incomplete}の各二項複体の両次数は、
+この剰余体上にも現れるから非負である。
+\end{proof}
+
+\subsection{正の大領域の三項複体}\label{sub:d4-three-terms}
+
+ここからは完備局所環上で議論する。$\Gamma=\widehat\Lambda_o$ とし、
+$\widehat R_o$ 加群の記号を、対応する右射影 $\Gamma$ 加群にも使う。
+すなわち $\operatorname{Hom}_{\widehat R_o}(\widehat D_o,-)$ による同定の下で
+\[
+ L=R\oplus Q(e)\oplus Q(p)\oplus Q(d)
+\]
+を四小領域の和と書く。$[L]$ は $\operatorname{add}L$ を経由する射のイデアルである。
+$S=\C[[h,s,e]]$、$\mathfrak n=(h,s,e)\subset S$ とする。
+
+\begin{lemma}\label{lem:d4-two-vertices}
+二つの階数二の頂点について
+\[
+ s\,1_U\in[L],\qquad
+ F\notin[L](U,N),\qquad
+ \operatorname{End}(N)/[L](N,N)=\C[[s]]
+\]
+である。ここで $F$ は補題\ref{lem:d4-corner}の行列である。
+\end{lemma}
+\begin{proof}
+同補題の対角部分の表で第一行と第五行を足せば $s\,1_U$ を得る。
+次に $GF$ の左下ブロック $V$ の $(1,2)$ 成分は一である。
+$Q(g)$ を経由する任意の自己射で、この成分が $\mathfrak n$ に入ることを示す。
+同補題で $v^{\mathsf t}=(x^{\mathsf t},y^{\mathsf t})$、
+$r=(t^{\mathsf t},u^{\mathsf t})$ と書く。
+$Q(g)$ の基底を $(g,z)$ とすると $z$ との可換性から全ての射が
+そこで使った形になり、
+\[
+ V=(Ax t^{\mathsf t}+yu^{\mathsf t}A)/g,\qquad
+ Ax,Au,Bt,By\in gS^2
+\]
+を得る。$g=1$ なら明らかで、$g=d$ なら $A$ は $S/(d)$ の分数体上可逆だから
+$x,u\in dS^2$ となり同じである。$g=e,p$ ではそれぞれ $\sigma=0,s$ と置く。
+$g$ を法として $A=h(1,\sigma)^{\mathsf t}(1,\sigma)$、
+$B=dh(\sigma,-1)^{\mathsf t}(\sigma,-1)$ だから、
+$t_2\equiv\sigma t_1,\ u_1\equiv-\sigma u_2$ となる。
+従って $t_2\in\mathfrak n$ であり、さらに
+$(u^{\mathsf t}A)_2/g=e(u_1+s u_2)/g\in\mathfrak n$ である。
+これで主張を得る。特に $GF$、従って $F$ は $L$ を経由しない。
+
+最後の等式には定理\ref{th:d4-axis-heart}の商の計算で $U$ を経由した
+$n_0\mapsto n_1$ だけを置き換えればよい。$k=es-4$ は単元で $d=hk-e^2$ である。
+$N\to Q(d)$ と $Q(d)\to N$ を、同じ基底の規約で
+\[
+ r=(0,e,k,0),\quad
+ \begin{pmatrix}r Z_N/d\\ r\end{pmatrix},\qquad
+ v=n_1-(e/k)n_2,\quad
+ \begin{pmatrix}v& Z_Nv/d\end{pmatrix}
+\]
+と取る。実際 $r Z_N/d=(1,0,0,-4e)$ で、
+$Z_Nv/d=(e-e^2s/k)n_0-n_3/k$ である。合成は $n_0$ を $v$ に送り、
+$n_2$ は既に $Q(e)$ を経由して得られる。従って $[L]$ を法としても
+商は $\C[[s]]$ の像で尽くされる。さらに $U$ も消した商が
+$\C[[s]]$ であるから結論が従う。
+\end{proof}
+
+\begin{theorem}\label{th:d4-three-terms}
+上半平面の迂回を選ぶ。$\widehat Y_{+,o}$ の極小射影複体は、次数 $-1,0,1$ の
+\begin{equation}\label{eq:d4-three-terms}
+             U\xrightarrow{\,f\,} L\oplus N\xrightarrow{\,g\,}N
+\end{equation}
+である。$g$ の $N$ 成分の $[L]$ を法とした像は、基底を選んで $s$ とできる。
+完備化前にも
+\[
+ Y_+\otimes^{\mathbf L}_\Lambda B_N
+       \simeq [\,\C[s]\xrightarrow{s}\C[s]\,]\simeq \C_0[-1],
+ \qquad \C_0=\C[s]/(s)
+\]
+となる。角括弧の両項は次数零と一に置く。
+\end{theorem}
+\begin{proof}
+\paragraph{最右項の次数と重複度}
+極小複体を $P^\bullet$ とし、最右項を $P^b=N^{\oplus r}$ とする。
+命題\ref{prop:d4-u-position}より $b\ge1,\ r\ge1$ であり、
+$P^{b-1}$ の成分は四小領域と $N$ に限られる。
+$\mathfrak r_N$ を局所環 $\operatorname{End}(N)$ の根基として
+\[
+ V=\operatorname{Hom}(U,N)/
+    \big([L](U,N)+\mathfrak r_N\operatorname{Hom}(U,N)\big)
+\]
+と置く。これは有限次元であり、補題\ref{lem:d4-two-vertices}と
+中山の補題から零でない。実際、$[L]$ で割った加群は
+$\operatorname{End}(N)$ 上有限生成で、$F$ の像を含み、
+$\operatorname{End}(N)/\mathfrak r_N=\C$ である。
+極小性により $P^{b-1}$ から $P^b$ への微分の $N$ 間の成分は根基に入る。
+従って
+\[
+        H^b\operatorname{Hom}(U,P^\bullet)\longrightarrow V^{\oplus r}
+\]
+は全射である。左辺は定理\ref{th:d4-real-images}により $b>1$ で零、
+$b=1$ で一次元だから、$b=r=1$ と決まる。
+
+\paragraph{中央項}
+命題\ref{prop:d4-u-position}により $P^{-1}=U$ である。
+系\ref{cor:d4-incomplete}で $s=0$ の導来ファイバーを取ると、
+$N$ は次数零と一に同数現れるので $P^0$ にもちょうど一個である。
+残る四頂点の重複度を求めるため、原点の完備化から $s$ 軸の一般点へ移り、
+そこで再び完備化する。これは平坦で、係数体は $\C((s))$ となる。
+この環上で $F_+$ は $R\oplus Q(d)$、$U$ は $Q(e)\oplus Q(p)$ に分かれる
+（定理\ref{th:d4-axis-heart}）。四つの階数一加群はこの横断面で相異なる。
+実際、定理\ref{th:d4-syzygy}の証明の三分岐枝の一次部はこの体上でも相異なる。
+有界射影複体の $K_0$ で二つの $N$ を相殺し、
+直既約射影加群の重複度を比較すると、四頂点は各一個である。
+これで式\eqref{eq:d4-three-terms}の形を得た。
+
+\paragraph{微分の消滅次数}
+$B=L\oplus N$ と書き、射影を $\pi:B\to N$、包含を $j:N\to B$ とする。
+$\operatorname{End}(N)/[L]=\C[[s]]$ での $g j$ の像を $v$ とする。
+極小性から $v\in(s)$ である。
+小領域から $F_+$ への一次射は零だから
+\[
+           g_*:\operatorname{Hom}(L,B)\longrightarrow\operatorname{Hom}(L,N)
+\]
+は全射である。一方、$s\pi f=(\pi f)(s\,1_U)$ は
+補題\ref{lem:d4-two-vertices}により $L$ を経由する。従ってある $a:U\to B$ で
+$ga=-s\pi f$ となる。これは $(a,s\pi)$ が $P^\bullet$ の次数一の
+自己射複体で閉じることを意味する。
+$HW^1(F_+,F_+)=0$ と平坦性よりこの射は境界である。従ってある
+$b_0\in\operatorname{End}(B), b_1\in\operatorname{End}(N)$ により
+\[
+                       s\pi=gb_0-b_1g
+\]
+と書ける。右から $j$ を合成し、$[L]$ で割ると $s\in(v)$ を得る。
+従って $(v)=(s)$ である。この商はさらに $U$ を消しても変わらず、
+$B_N$ への制限の微分が単元倍の $s$ と決まる。
+系\ref{cor:d4-incomplete}の二項複体は全て原点に台を持つから、完備化前も
+同じ一つの二項複体しかない。
+\end{proof}
+
+\begin{theorem}[正の大領域の大域的な像]\label{th:d4-explicit-positive}
+完備化前の $R$ に戻り、$B=L\oplus N,\ k=es-4$ とする。
+定理\ref{th:d4-global-images}の同値において $Y_+$ は次の完全複体に同型である。
+各項には $\operatorname{Hom}_R(D,-)$ を施すものとする。
+\begin{equation}\label{eq:d4-explicit-positive}
+ U\xrightarrow{\,f_*\,} B\xrightarrow{\,g\,}N,\qquad
+ f_*=\begin{pmatrix}0\\-r_e\\r_p\\0\\F\end{pmatrix},\qquad
+ g=(q_1,q_e,q_p,q_d,s\,1_N).
+\end{equation}
+ここで $F$ は補題\ref{lem:d4-corner}の行列、$r_a:U\to Q(a)$ は
+基底 $(a,z)$ について
+\[
+ r_e=\begin{pmatrix}1&s&0&0\\0&0&0&1\end{pmatrix},
+ \qquad
+ r_p=\begin{pmatrix}1&0&0&0\\0&0&s&-1\end{pmatrix}
+\]
+である。$Q(1)=R$ とし、$q_a:Q(a)\to N$ は
+\[
+ \begin{array}{c|cc}
+ a&q_a(a)&q_a(z)\\ \hline
+ 1&n_0&-en_1+hn_2\\
+ e&n_2&sd n_0-n_3\\
+ p&n_2-sn_1&n_3\\
+ d&k n_1-e n_2&-4e n_0-n_3
+ \end{array}
+\]
+とする。
+\end{theorem}
+\begin{proof}
+$z$ との可換性は $Z_-,Z_N$ を掛ければ分かる。
+$k$ で分母を払ったので $k=0$ でも定義されている。
+列ごとに $q_e r_e-q_p r_p=sF$ となり、従って $gf_*=0$ である。
+この複体の像を $Y_*$ と書く。
+
+\paragraph{完備局所での最終微分}
+まず原点で完備化する。$\Delta=\operatorname{End}(B)$ と置く。
+定理\ref{th:d4-three-terms}の実際の最終微分による左合成は、
+右 $\Delta$ 加群の全射
+\[
+ \Delta\twoheadrightarrow
+ \operatorname{rad}(B,N)=
+ \operatorname{Hom}(L,N)\oplus\mathfrak r_N
+\]
+を与える。実際、$L$ からの射は全て最終微分を経由し、
+$N$ の自己射は $[L]$ を法として $\C[[s]]$ である。その根基の像は
+$(s)$ であり、同定理により $N$ からの根基の射も全て最終微分を経由する。
+
+表から作った $g$ も同じ全射を与えることを確かめる。
+$Q(a)$ からの射は $a$ の像 $v$ で決まり、条件は $Z_Nv\in aN$、
+$z$ の像は $Z_Nv/a$ である。$k$ はここでは単元であり、
+表の列は $R$ からの射を全て生成する。
+$a=e,p,d$ を法とした $Z_N$ の核はそれぞれ
+\[
+ \langle n_2,n_3\rangle,\qquad
+ \langle n_2-sn_1,n_3-sd n_0\rangle,\qquad
+ \langle k n_1-e n_2,n_3\rangle
+\]
+である。実際、最初は $e=0$、次は $e=hs$ を代入し、
+最後は $h=e^2/k$ を代入して整域で約せばよい。
+各対の第一の元は $q_a(a)$、第二の元は符号を除き順に
+$q_p(z),q_e(z),q_p(z)$ である。後者のための $Q(a)\to Q(a')$ は
+$a\mapsto z,\ z\mapsto epd/a$ で定まり、$a'=p,e,p$ の順で
+$a'$ が $epd/a$ を割る。残る $aN$ は $R$ を経由する。
+これで $L$ からの射が全て得られ、$s\,1_N$ と合わせれば根基を覆う。
+
+同じ有限生成加群への $\Delta$ からの全射は、始域の自己同型を除いて一意である。
+実際、半完全環上の射影被覆を分裂させると、どちらの全射も射影被覆と
+零写像との直和になる。残りの直和因子は Krull--Schmidt 性から同型である。
+従って $B$ の基底変換で実際の最終微分を $g$ にできる。
+
+この全射は射影被覆である。実際、$g$ の成分は一つも省けない。
+$N$ 成分は $[L]$ を法として非零である。$q_1$ と $q_d$ は
+$\mathfrak n$ を法とした像でそれぞれ $n_0,n_1$ 方向を与える唯一の成分である。
+$q_e$ と $q_p$ はともに $n_2$ 方向を与えるが、
+$Q(e)\to Q(p)$ で $e$ の像を $\alpha p+\beta z$ と書けば、
+$z$ の像が $Q(p)$ に入るため $e$ は $\alpha$ を割る。
+逆も同様だから、一方を他方と残りの成分で代用することはできない。
+$B$ は相異なる直既約の直和なので、これで十分である。
+詳しくは、被覆のほかに零写像の直和因子があれば、
+$\Delta$ の単元による変換の後で一成分が零になる。
+この変換は各対角成分が単元なので、もとの一成分が他を経由してしまう。
+特に $gb=cg$ で $c\in\operatorname{End}(N)$ が可逆なら $b$ も可逆である。
+
+\paragraph{最初の微分}
+実際の最初の微分を $f$ とする。
+$gf_*=0$ だから $(f_*,0)$ は実際の複体の次数一の自己射複体で閉じる。
+$HW^1(F_+,F_+)=0$ より、ある三つの自己射 $a,b,c$ が存在して
+\[
+                   f_*=bf-fa,\qquad gb=cg
+\]
+となる。三つから共通のスカラーを引いて $a$ を $\operatorname{End}(U)$ の根基に取る。
+ところが
+\[
+ \operatorname{End}(U)/\operatorname{Hom}(B,U) f
+           =H^1\operatorname{Hom}(P^\bullet,U)\simeq\C
+\]
+である。ここでは $P^\bullet$ は実際の極小複体で、最後の同型は
+定理\ref{th:d4-real-images}による。従って左辺の分母は根基そのものであり、
+$a=\alpha f$ と書ける。$b$ を $b-f\alpha$ に替えると
+$f_*=bf,\ gb=cg$ を得る。
+
+$B$ の $N$ 成分への射影と包含を $\pi,j$ とする。
+$[L]$ を法として $F=(\pi b j)\pi f$ である。
+$\mathfrak r_N$ はこの商で $(s)$ に写り、$s\,1_U$ は $L$ を経由するから、
+$\pi b j$ が根基に入れば $F$ も $L$ を経由してしまう。
+補題\ref{lem:d4-two-vertices}より $\pi b j$ は可逆である。
+$gbj=cgj$ を同じ商で読むと $s(\pi b j)=cs$ なので $c$ も可逆である。
+従って被覆の性質から $b$ は可逆で、所要の完備局所同型を得た。
+
+\paragraph{中心全体での切断からの射}
+ここから完備化を外す。まず $E_0$ からの射を取り、
+式\eqref{eq:d4-explicit-positive}を $P=\C[h,s,e]$ 上の自由複体として読む。
+中央項の座標を各基底の順に
+\[
+ (a_0,b_0),\quad (a_e,b_e),\quad (a_p,b_p),\quad (a_d,b_d),
+ \qquad (y_0,y_1,y_2,y_3)
+\]
+と書く。$f_*$ の $y_1,y_2,y_3,b_e$ への射影は可逆なので、
+この四座標を零にした代表が一意に取れる。$t=a_p-ea_d$ とすると
+$g=0$ の方程式は
+\[
+ \begin{gathered}
+ a_0=4eb_d-sy_0,\qquad a_e=-hb_0-t,\qquad
+ a_d=-(eb_0+st)/4,\qquad b_p=b_d .
+ \end{gathered}
+\]
+特に四つの式の消去には定数の単元しか要らず、$g$ は全射である。
+残る自由座標を
+\[
+       X=(b_0,-t)^{\mathsf t},\qquad Y=(-y_0,4b_d)^{\mathsf t}
+\]
+とする。$z$ を掛け、再び $f_*$ の像を引いて四座標を消すと
+\[
+              X'=A_+Y,\qquad Y'=d\operatorname{adj}(A_+)X
+\]
+となる。実際、$b_0'=4eb_d-sy_0,\ t'=ey_0-4ehb_d$、
+$y_0'=-ed(hb_0+t),\ 4b_d'=-d(eb_0+st)$ である。
+従って $(Y,X)$ の順で $Z_+$ を得る。これで
+$\operatorname{RHom}(E_0,Y_*)\simeq M_+$ が中心全体で分かった。
+
+\paragraph{大域同型}
+原点の外では、上の $R$ 加群の複体は局所的に $M_+$ とホモトピー同値である。
+実際、$s$ が単元なら最終微分は $N$ 成分で分裂し、
+$\binom{-r_e}{r_p}$ は行列式が符号を除き $s^2$ だから最初の射も分裂する。
+$h$ が単元なら $N$ は自由で、$U$ は $R\oplus Q(d)$ である。
+$h$ 軸上では $d$ が単元なので $U$ も自由である。
+この軸ではまず $g$ が分裂し、次いで
+$\operatorname{Ext}^1_R(M_+,U)=0$ を局所的に使う。
+これは Gorenstein 環上で $M_+$ が極大 Cohen--Macaulay であることによる。
+これで特異な二軸の原点以外を覆った。残る滑らかな点では各加群が局所自由なので
+同様に分裂する。
+従って系\ref{cor:d4-puncture}により $Y_*,Y_+$ は原点外で局所的に同型である。
+
+最後に完備局所同型と開集合上の同型を直接貼る必要はない。
+$Y_i,Y_j$ を $Y_*,Y_+$ の任意の組とすると、その間の射は零次に集中し、
+零次射加群は反射的である。これは原点では完備化と忠実平坦性から、
+他の点では上の局所同型から、$Y_+$ の自己射に対する同じ主張に帰着する。
+完全複体の間の射を取る操作はこれらの平坦な基底変換と可換である。
+さらに $E_0$ からの射を取る写像
+\[
+       \operatorname{Hom}^0(Y_i,Y_j)\longrightarrow\operatorname{End}_R(M_+)
+\]
+は余次元一で同型である。実際、そこで $D$ は自由であり通常の行列環の森田同値になる。
+両辺の反射性から大域的にも同型である。
+両方向で恒等射を持ち上げると、合成との両立性から互いに逆の同型が得られる。
+\end{proof}

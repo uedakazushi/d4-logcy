@@ -1,0 +1,243 @@
+% !TeX root = ../fricke-pairs.tex
+\subsection{特異軸の第二シジジーによる六番目の加群}\label{sub:d4-syzygy}
+
+二つの大領域に対応する行列のうち、$h$ 軸で自由になるものを選ぶ。
+不足している二次元表現は、もう一方の軸の定義イデアルの関係式から得られる。
+この構成には Floer 理論を用いない。
+
+\begin{theorem}\label{th:d4-syzygy}
+第\ref{sub:d4-defect}小節の環 $R$ 上で
+\[
+ I=(h,e,z),\qquad
+ N=\ker\bigl(R^3\xrightarrow{(h,\,e,\,z)}R\bigr)
+   =\Omega_R^2(R/I),\qquad Q(g)=(g,z)
+\]
+と置く。$U$ は $P^4$ に式\eqref{eq:d4-defect-matrices}の $Z_-$ で
+$z$ を作用させた加群とする。このとき
+\[
+ D=R\oplus Q(e)\oplus Q(p)\oplus Q(d)\oplus U\oplus N
+\]
+の自己準同型環は $R$ の NCCR であり、原点での完備化で基本的である。
+$N$ は $h$ 軸の一般点で自由階数二で、$s$ 軸の一般横断面では
+階数二の直既約加群である。
+\end{theorem}
+\begin{proof}
+\paragraph{関係式と二次元表現}
+$a=esd,\ b'=-ed$ と置くと $z^2=ha+eb'$ である。
+$N$ の $P$ 基底は
+\[
+ n_0=(-e,h,0),\quad n_1=(z,0,-h),\quad
+ n_2=(0,z,-e),\quad n_3=(-a,-b',z)
+\]
+である。実際、三成分の $z$ の係数を順に消すと、
+残るのは $P$ 上の $h,e$ の関係式だけであり、表示は一意である。
+この基底で
+\begin{align*}
+ zn_0&=-e n_1+h n_2,& zn_1&=-b'n_0-hn_3,\\
+ zn_2&=a n_0-e n_3,& zn_3&=-a n_1-b'n_2 .
+\end{align*}
+$h$ が可逆なら定義から自由である。
+$s$ 軸の一般点で完備化し、$h,e$ に関する一次部を取ると
+$a,b'$ は消える。$h,e$ の係数行列はそれぞれ二乗零で反交換し、
+$n_0$ とその二つの像および積による像は剰余体上の基底になる。
+従ってこれは二生成元の外積代数の左正則表現である。
+$z$ と可換な冪等行列を剰余体に落とすと、この二行列と可換になる。
+その可換環は外積代数の反対環で局所的なので、冪等元は零か単位元に限る。
+Nakayama の補題よりもとの冪等元も零か単位元である。
+原点では三変数の一次部を取って同じ議論ができる。
+
+\paragraph{五つの既知の成分の間の射}
+$D'=R\oplus Q(e)\oplus Q(p)\oplus Q(d)\oplus U$ とする。
+全ての直和因子は $P$ 上自由なので極大 Cohen--Macaulay である。
+$Q(g)$ は基底 $g,z$ で $z$ の作用の非対角成分が $g,epd/g$ である。
+階数一の三つの類はそれぞれ二倍が零で総和が零である。
+実際、素因子に沿う付値を取ればそれぞれの二倍は $g$ の主因子、
+総和は $z$ の主因子となる。従って階数一同士の射は反射性により
+再び四つの階数一のいずれかである。$U$ の自己射の計算は
+式\eqref{eq:d4-defect-hom}の自己の場合と同じで、$P$ 上でも階数八の自由加群となる。
+実際、そこで使った $P/(e),P/(p)$ の整域性と合同式の消去は多項式のまま成り立つ。
+
+$Q(g)$ から $U$ への射は $g$ の像を取ると
+\[
+ \{u\in U\mid zu\in gU\}
+\]
+となる。分数体で $z$ の像は $zu/g$ に決まるからである。
+この加群は $U\to U/gU$ による $\ker(Z_-\bmod g)$ の逆像である。
+$g=e$ では $A_-$ と $d\operatorname{adj}(A_-)$ はそれぞれ
+対角成分 $(h,0),(0,-4h^2)$ の行列になり、核は座標直和因子である。
+$g=p$ では両ブロックはそれぞれ $(1,s)^{\mathsf t},(s,-1)^{\mathsf t}$
+と自身の転置の積の非零倍になる。各ベクトルに単元成分があるので核は
+各ブロックで直和因子である。$g=d$ では第二ブロックは零、
+第一の行列式 $4h$ は $P/(d)$ の非零因子であり、やはり同様である。
+ここで $d=h(es-4)-e^2$ は原始的な一次多項式なので素元である。
+従って各場合とも局所的な基底で逆像は自由成分と $g$ の倍数の成分の和であり、
+$P$ 上局所自由である。逆向きも同じである。実際、反射的加群の間の射の
+双対は余次元一での跡による同型を延長して逆向きの射になり、
+$R$ 双対は $z$ の係数を取る完全対により $P$ 双対と同一視される。
+これで $\operatorname{End}_R(D')$ は極大 Cohen--Macaulay である。
+
+\paragraph{軸に沿う平坦性}
+$D$ の任意の直和成分 $L$ に対して $L^*=\operatorname{Hom}_R(L,R)$ と置く。
+定義の関係式を使うと
+\[
+ 0\longrightarrow\operatorname{Hom}_R(L,N)\longrightarrow
+ (L^*)^3\xrightarrow{(h,\,e,\,z)} L^*
+ \longrightarrow L^*/IL^*\longrightarrow0
+\]
+が完全である。最後の項は $\C[s]$ 上自由である。
+実際、$L=R$ なら明らかで、それ以外では $z$ の行列が全て
+$(h,e)$ に成分を持つ。$P$ 双対の基底では転置行列になるので同じことがいえる。
+よって最後の項は $P$ 上射影次元二以下であり、
+左端の加群は $P$ 上射影的である。逆向きは再び双対を使う。
+これで $L=N$ の場合も含め自己準同型環全体が極大 Cohen--Macaulay となる。
+
+\paragraph{原点での六成分}
+三つの $Q(g)$ は $s$ 軸で異なる非自明な指標を与える。
+これは定理\ref{th:d4-recognition}の小領域の段落にある、三分岐枝の一次部と
+類群についての計算だけによる。$N$ と $U$ はこの軸で区別できる。
+実際、$A_-$ は $s$ が単元のとき行と列の操作で対角成分 $p,e$ の行列になる。
+
+最後に $\widehat U_o$ が直既約であることを示す。
+式\eqref{eq:d4-defect-hom}の計算で自己準同型を
+$\left(\begin{smallmatrix}X&W\\V'&Y\end{smallmatrix}\right)$ と書く。
+$W$ は $d$ の倍数であり、$X_{12}\in(e)$ である。
+$p$ を法とする第一式を $s$ で割ると $X_{11}-X_{22}$ の定数項は零である。
+$Y A_-=A_-X$ の一次部を比較すると、原点で
+\[
+ X(0)=\begin{pmatrix}\alpha&0\\\beta&\alpha\end{pmatrix},
+ \qquad Y(0)=\begin{pmatrix}\alpha&\beta\\0&\alpha\end{pmatrix}.
+\]
+従って四次行列の固有値は一種類であり、冪等なら零か単位元である。
+再び Nakayama の補題を使えばよい。以上で六成分は完備化後も
+互いに非同型かつ直既約である。定理\ref{th:d4-six}を適用して結論を得る。
+\end{proof}
+
+\begin{corollary}[一対象の実現への帰着]\label{cor:d4-one}
+定理\ref{th:d4-recognition}と同じ仮定を置き、
+$T_5=E_0\oplus E_1\oplus E_2\oplus E_3\oplus F_-$ とする。
+$\mathcal C(X)$ の対象 $J$ が次を満たせば、$T_5\oplus J$ は傾斜生成元であり、
+式\eqref{eq:d4-hms}の全 wrapped HMS が成立する。
+\begin{enumerate}
+\item $E_0$ と $J$ の間の両方向の射は次数零に集中し、
+$\operatorname{Hom}^0(E_0,J)$ の原点での完備化は $\widehat N_o$ と同型である。
+\item $J$ と $T_5\oplus J$ の間の両方向の射は次数零と一に集中し、
+一次は原点に台を持つ。
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+定理\ref{th:d4-defect}の反射性までの議論により、全ての零次射は
+$E_0$ からの射加群の間の写像である。従って完備化後には
+定理\ref{th:d4-syzygy}の六加群の間の射となり、$S$ 上自由である。
+原点の外でも一次の消滅と双対性から $P$ 上局所自由である。
+式\eqref{eq:d4-defect-length}を各対に用いると、右辺は零なので
+両方向の一次射は全て消える。ここでは交換対称性は必要ない。
+最後に系\ref{cor:d4-hms}を適用する。
+\end{proof}
+
+\subsection{軸の構造層を使う同値な実現問題}\label{sub:d4-axis-object}
+
+$E=E_0,\ A=R/I=\C[s]$ と置く。直和 $T_5$ に含まれる各対象を $L$ とし、
+$M_L=\operatorname{Hom}^0(E,L)$ と書く。
+射の両方向や全ての積を求めずに済む形に実現問題を変える。
+
+\begin{theorem}\label{th:d4-axis-object}
+定理\ref{th:d4-recognition}と同じ仮定の下で、次の二条件は同値である。
+\begin{enumerate}
+\item[(i)] $T_5\oplus J$ の自己射が次数零に集中し、
+$\operatorname{Hom}^0(E,J)\simeq N$ が $R$ 上で成り立つ対象 $J$ がある。
+\item[(ii)] 対象 $V$ と零次射 $q:E\to V$ があり、次を満たす。
+\begin{enumerate}
+\item 各 $L$ から $V$ への射は次数零に集中し、$q$ との合成が
+\begin{equation}\label{eq:d4-axis-quotient}
+ \operatorname{Hom}^0(L,E)/I\operatorname{Hom}^0(L,E)
+ \xrightarrow{\ \sim\ }\operatorname{Hom}^0(L,V)
+\end{equation}
+を誘導する。
+\item $V$ の自己射は負次数と一次で消え、中心作用が
+$A\simeq\operatorname{End}^0(V)$ を誘導する。
+\end{enumerate}
+\end{enumerate}
+このとき $T_5\oplus J$ は傾斜生成元であり、全 wrapped HMS を得る。
+また $V$ の残る自己射は $\operatorname{Hom}^2(V,V)\simeq A$ のみである。
+式\eqref{eq:d4-axis-quotient}の両辺は $E_0,E_1,E_2,E_3,F_-$ の順に
+$A$ 上自由階数 $1,2,2,2,4$ である。
+\end{theorem}
+
+\begin{proof}
+\paragraph{軸上での階数}
+$M_L^*=\operatorname{Hom}^0(L,E)$ は $P$ 上局所自由である。
+$L\ne E$ のとき $z$ は $M_L^*/(h,e)M_L^*$ 上で零となる。
+実際、原点で完備化すれば定理\ref{th:d4-recognition}の行列とその転置から分かる。
+この商は $\C[s]$ 上射影的なので、原点での完備化への写像は単射である。
+従って $M_L^*/IM_L^*$ は主張した自由加群である。$L=E$ は明らかである。
+特に
+\begin{equation}\label{eq:d4-axis-kernel}
+ \ker\bigl((M_L^*)^3\xrightarrow{(h,\,e,\,z)}M_L^*\bigr)
+     =\operatorname{Hom}_R(M_L,N)
+\end{equation}
+は定理\ref{th:d4-syzygy}と同じく $P$ 上射影的である。
+
+\paragraph{二つのファイバー}
+(ii) を仮定し、$B=\operatorname{fib}(q)$ と置く。
+$E$ から $B$ への射は次数零の $I$ だけなので、三元 $h,e,z$ による
+$E^3\to B$ を取り、そのファイバーを $J$ とする。
+式\eqref{eq:d4-axis-quotient}から $\operatorname{RHom}(L,B)$ は
+次数零の $IM_L^*$ である。よって $\operatorname{RHom}(L,J)$ は
+次数零の式\eqref{eq:d4-axis-kernel}に等しい。特に $E$ からは $N$ を得る。
+以後、添字 $x$ は $P$ の閉点での導来ファイバーを表し、
+$C(Y,Z)=\operatorname{RHom}(Y,Z)$ と略記する。
+式\eqref{eq:d4-defect-duality}により $C(J,L)_x$ も次数零だけなので、
+$C(J,L)$ 自身も次数零だけで $P$ 上局所自由である。
+
+\paragraph{自己射の高次消滅}
+$C=C(V,V)$ は $P$ 上完全である。$I$ は $V$ の恒等射を消すので
+$H^j C$ は全て有限生成 $A$ 加群である。$H^0 C=A$ の $P$ 上射影次元は二であり、
+$j\ge2$ に対して $H^j C$ の射影次元は高々三である。従って
+$C_x$ は $-2$ より下で消え、$H^{-2}(C_x)$ は軸上で一次元である。
+実際、切断三角の正次数部分はファイバーで $-1$ 以上にしか寄与しない。
+自己双対性より $C_x$ は二より上で消え、軸上で $H^2(C_x)$ は一次元である。
+従って $H^{>2}C=0$ で、$H^2 C$ の通常のファイバーは軸上全点で一次元である。
+$\C[s]$ 上の有限生成加群の構造定理より $H^2 C\simeq A$ となる。
+
+$C(V,V)\to C(E,V)$ は零次で同型である。第一の三角から $C(B,V)$ は
+一次の $A$ だけであり、第二の三角から $C(J,V)$ は次数零だけで
+\[
+ 0\longrightarrow A^3\longrightarrow\operatorname{Hom}^0(J,V)
+ \longrightarrow A\longrightarrow0
+\]
+を得る。従って $C(J,V)_x$ は $-2$ 以上に集中する。
+二つの三角に今度は $C(J,-)_x$ を用いる。
+$C(J,E)_x$ は次数零なので、$C(J,B)_x$ は $-1$ 以上、
+$C(J,J)_x$ は零以上に集中する。自己双対性より最後の複体は次数零だけである。
+全閉点での極小自由複体を考えると $C(J,J)$ も次数零に集中する。
+こうして (i) が従い、系\ref{cor:d4-one}により生成と全同値も従う。
+
+\paragraph{逆の構成}
+(i) を仮定する。命題\ref{prop:d4-criterion}による加法圏上の充満忠実性で
+$N\hookrightarrow R^3$ を $J\to E^3$ に持ち上げる。
+その余ファイバーを $B$ とする。行 $(h,e,z)$ の合成は零なので $B\to E$ へ延びる。
+この射の余ファイバーを $V$ とし、$E\to V$ を $q$ とする。
+$L$ からの射を取ると、式\eqref{eq:d4-axis-kernel}から
+$C(L,B)=IM_L^*$、$C(L,V)=M_L^*/IM_L^*$ を次数零に得る。
+同じ議論は $L=J$ にも適用できる。
+
+最後に $C(E^3,V)\to C(J,V)$ は $A^3\to N^*/IN^*$ で、
+三つの座標射影を制限する写像である。$z$ の係数を取って
+$N^*$ を $P$ 双対と同定すると、三つの像は順に
+$n_1,n_2,n_3$ に双対な基底ベクトルである。
+従って写像は分裂単射で余核は $A$ である。
+これより $C(B,V)$ は一次の $A$ のみとなり、
+$C(V,V)$ は零次と二次にそれぞれ $A$ を持つ。
+零次の同型は $q$ への制限であり、$q$ は $C(E,V)$ の生成元なので
+中心による同型が得られる。
+\end{proof}
+
+\begin{remark}
+条件 (ii) の射の検査では $V$ から五対象への射と、$V$ の二次以上の
+自己射を入力する必要がない。ただし五つの自由階数の一致だけでは
+式\eqref{eq:d4-axis-quotient}を保証しない。
+巻き数付きで斉次な $q$ があり、右辺も指定された階数の自由 $A$ 加群で、
+$I$ が $V$ の恒等射を消すとする。この場合は $s=0$ で合成が全射であればよい。
+実際、余核は有限生成の次数付き $\C[s]$ 加群で下に有界なので、
+$s$ で割った商の消滅から零となる。同階数の自由加群間の全射は同型である。
+\end{remark}

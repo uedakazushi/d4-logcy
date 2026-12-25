@@ -1,0 +1,234 @@
+% !TeX root = ../fricke-pairs.tex
+\subsection{生成を原点で判定する}\label{sub:d4-six}
+非孤立特異点なので、原点での生成から直ちに全体での生成が従うわけではない。
+ここでは特異軸の原点以外での積構造を使ってその差を埋める。
+$\operatorname{add}N$ は $N$ の有限直和の直和因子全体とする。
+
+\begin{theorem}\label{th:d4-six}
+$R=R_\star$ とし、$N$ を零でない有限生成反射的 $R$ 加群とする。
+$\operatorname{End}_R(N)$ は極大 Cohen--Macaulay と仮定する。
+原点での完備化 $\widehat N_o$ の相異なる直既約直和因子の同型類の数を $b_o(N)$ とする。
+このとき
+\[
+ b_o(N)\le 6,\qquad
+ b_o(N)=6\quad\Longleftrightarrow\quad
+ \operatorname{End}_R(N)\text{ が NCCR である。}
+\]
+$N$ へのトーラス作用の持ち上げは仮定しない。
+\end{theorem}
+\begin{proof}
+仮定は $N$ が modifying 加群であることをいう。
+$R$ は正規な三次元 Gorenstein 環で、全閉点で純次元三、従って
+\cite{iw-mm} の意味で $3$-sCY である。系\ref{cor:d4-vdb}により NCCR を持つ。
+\cite[Theorems 4.16--4.17, Corollary 4.18]{iw-mm} により
+$N$ を直和因子に持つ極大 modifying 加群 $M$ を取れる。
+ここで NCCR を与える加群は極大 modifying であり、
+$\Gamma=\operatorname{End}_R(M)$ は NCCR と傾斜加群で導来同値なので有限大域次元を持ち、
+自身も NCCR である。
+
+この導来同値は基礎環上の傾斜加群から得られ、有限生成射影分解と生成の完全列を
+平坦な完備化で移せる。幾何的な傾斜束も同じ基底変換で傾斜生成元である。
+実際、有限射影分解を用いる傾斜同値の基底変換、または
+\cite[Proposition 3.2.7]{vdb-flop} の大域生成、一次消滅、行列式の豊富性の判定を使えばよい。
+従って $\operatorname{Perf}(\widehat\Gamma_o)$ の $K_0$ の階数は
+系\ref{cor:d4-vdb}より六である。完備局所環上有限な代数は半完全であり、
+その有限生成射影加群の圏は $\operatorname{add}\widehat M_o$ に同値なので
+$b_o(M)=6$ である。これは $N$ 自身が NCCR を与える場合にも適用できる。
+以上より上界と必要性が従う。
+
+等号を仮定する。$p\in\Gamma$ を $N$ への射影とし、
+$J=\Gamma/\Gamma p\Gamma$ と置く。Krull--Schmidt 性から
+$\widehat M_o\in\operatorname{add}\widehat N_o$、従って $\widehat J_o=0$ である。
+
+正則部分上でも $J=0$ である。これを確かめるため、また軸上でも使うために、
+次の微分に関する観察をする。
+
+閉点での完備局所環を $A$ とし、その NCCR を与える加群 $L$ を取り
+$\Lambda=\operatorname{End}_A(L)$ とする。$M_A=M\otimes_R A$ は再び modifying なので
+$T=\operatorname{Hom}_A(L,M_A)$ は \cite[Theorem 4.17]{iw-mm} により
+反射的部分傾斜加群である。特に $\operatorname{Ext}^1_\Lambda(T,T)=0$ で、
+反射的同値により $\Gamma\otimes_R A=\operatorname{End}_\Lambda(T)$ である。
+$A$ の導分 $\partial$ が $\Lambda$ に延びるとする。
+$T$ の各直和因子 $T_i$ には
+\[
+ \nabla_i(v\lambda)=\nabla_i(v)\lambda+v\partial(\lambda)
+\]
+を満たす $\C$ 線形写像が存在する。実際、
+$(v,w)\lambda=(v\lambda,w\lambda+v\partial(\lambda))$ で定める
+$T_i$ の自己拡大を分裂させればよい。$p$ による二分解にこの操作を施すと
+$\nabla=\bigoplus\nabla_i$ との交換子は $p$ を消す導分になる。
+従って $J\otimes_R A$ の $A$ 上の零化イデアルは $\partial$ で安定である。
+
+正則閉点なら $A$ は三変数形式冪級数環で $L=A$ と取れ、すべての偏微分が使える。
+$J$ は一般点で零なので零化イデアルは非零であり、最低次項を偏微分して単元を得る。
+よって正則部分で $J=0$ である。$J$ の台は二軸上の原点を含まない閉集合、
+従って有限集合である。
+
+最後に軸上の $o$ 以外の閉点で完備化する。定理\ref{th:d4-resolution}より、
+$A$ は有理二重点の完備局所環に軸の変数 $u$ を付けた形式冪級数環である。
+$\partial/\partial u$ が延びる NCCR が取れる。実際、
+$B=\C[[v,w,u]]$ として、$v,w$ にのみ作用する $\mathrm{SL}_2$ の有限部分群
+$G$ により $A=B^G$ と書ける。$A_1$ では $\{\pm 1\}$、
+$D_4$ では四元数群である。後者では
+$\operatorname{diag}(i,-i)$ と $(v,w)\mapsto(w,-v)$ を生成元とし、
+\[
+ l=v^2w^2,\quad m=v^4+w^4,\quad n=vw(v^4-w^4),\quad n^2=l(m^2-4l^2)
+\]
+が表示を与える。これは第一の生成元の不変環を $vw,v^4,w^4$ で書き、
+第二の生成元に関して対称部分と交代部分に分ければ分かる。
+$L=B$ とすると $\Lambda=B\#G$ である。実際、自然な写像は余次元一で
+有限エタール降下により同型で、両辺は反射的である。
+$B$ は $A$ 上極大 Cohen--Macaulay で、群平均により $B$ 上射影的な
+同変加群は $B\#G$ 上でも射影的なので有限大域次元を持つ。
+軸方向の微分は群作用と可換である。
+
+従ってこの場合にも零化イデアルは $\partial/\partial u$ で安定である。
+有限長なので $u^k$ がある $k$ についてイデアルに入り、微分を繰り返せば
+$1$ が入る。これで $J=0$、従って $M\in\operatorname{add}N$ である。
+両加群の自己準同型環は森田同値となり、十分性が従う。
+\end{proof}
+
+\begin{corollary}[全 wrapped HMS の十分条件]\label{cor:d4-hms}
+中心を \eqref{eq:d4-target} と同定できたとする。
+$\mathcal C(X)$ 内でホモロジー的切断 $E$ を直和因子に持ち、
+次数零に自己射が集中する $T$ を取る。
+このとき $T$ が分裂生成するための必要十分条件は
+\[
+ b_o\bigl(\operatorname{Hom}^0(E,T)\bigr)=6
+\]
+である。これが成立すれば \eqref{eq:d4-hms} を得る。
+特に $T$ の六つの直和因子から互いに非同型な非零直既約加群が
+完備化後に得られれば十分である。
+\end{corollary}
+\begin{proof}
+命題\ref{prop:d4-criterion}で得た加群に定理\ref{th:d4-six}を適用し、
+系\ref{cor:d4-vdb}を使う。
+\end{proof}
+
+\begin{remark}\label{rem:d4-rank}
+切断だけの有限直和でこの判定を満たすことはできない。
+実際、$\ell_s$ の一般点の完備局所環は $\C(s)$ 上の分裂した $D_4$ 型である。
+切断は正則部分で階数一なので、そこから得る反射的加群は一般階数一である。
+一方、二次元の NCCR を与える加群の加法閉包は反射的加群全体である
+\cite[Proposition 2.6 とその証明]{iw-bo}。
+ここには階数二の直既約加群もある。上の四元数群による表示で
+$\C(s)[[v,w]]$ の自己準同型環の半単純商は $\C(s)[G]$ で、
+その二次元表現に対応する原始冪等元の像がこれを与える。
+階数は一般点での正規基底定理から従う。Krull--Schmidt 性により階数一の和の
+直和因子にはならない。従って一つは階数二以上の対象が要る。
+この議論では全圏にわたる生成と射の次数集中を同時に要求している。
+\end{remark}
+
+\subsection{二軸の横断曲面で行う六列の検査}\label{sub:d4-probes}
+完備化での直既約分解を求めずに済む十分条件を与える。
+$\widehat R_o$ の中で二つの軸の素イデアルで局所化してから完備化する。
+得られる環を $A_s,A_h$ とする。係数体はそれぞれ $\C((s)),\C((h))$ である。
+$A_s$ は分裂した $D_4$ 型、$A_h$ は分裂した $A_1$ 型である。
+後者では $e$ と $(sh-e)(P-4h)$ が横断座標になるので $h$ の平方根を取る必要はない。
+
+$N$ の各直和因子 $N_i$ に対し、二つの環での反射的加群の直既約分解の重複度を
+\begin{equation}\label{eq:d4-test}
+   \nu(N_i)=(m_0,m_1,m_2,m_3,m_4\,;\,n_1)
+\end{equation}
+と書く。先の五項は四元数群の自明表現、三つの非自明一次元表現、二次元表現の順、
+最後は二元群の符号表現である。対応は各群 $G$ の二変数冪級数環を $B$ として
+$(B\otimes V)^G$ による。実際、前証明と同じ $B\#G$ の議論と
+\cite[§2]{iw-bo} により全反射的加群は $\operatorname{add} B$ に属し、
+その分解は半単純商の原始冪等元で読める。省いた自明表現の重複度は
+$m_0+m_1+m_2+m_3+2m_4-n_1$ である。
+
+\begin{proposition}\label{prop:d4-test}
+定理\ref{th:d4-six}の仮定の下で、$N$ の六つの直和因子の
+$\nu$ を列とする行列の行列式が非零なら、$\operatorname{End}_R(N)$ は NCCR である。
+特に、次の表を実現すれば十分である。最初の三つの非自明指標の順序は選び直してよい。
+\[
+\begin{array}{c|c|ccccc|c}
+ &\text{階数}&m_0&m_1&m_2&m_3&m_4&n_1\\ \hline
+ E_0&1&1&0&0&0&0&0\\
+ E_1&1&0&1&0&0&0&1\\
+ E_2&1&0&0&1&0&0&1\\
+ E_3&1&0&0&0&1&0&0\\
+ F_1&2&0&0&0&0&1&0\\
+ F_2&2&0&1&1&0&0&0
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+二つの制限は原点での完備化を経由し、重複度は直和について加法的である。
+従って行列の階数は $b_o(N)$ 以下である。表の行列式の絶対値は二である。
+\end{proof}
+
+\paragraph{数値の由来}
+定理\ref{th:d4-resolution}の解消上でこの行列の形を説明する。
+原点の五曲線を $C$ の狭義変換、$W$ による遠い方の曲線、
+式\eqref{eq:d4-three}の $a,b,c$ 軸の閉包の順に書く。
+直線束の次数が $(d_C,d_W,d_a,d_b,d_c)$ なら、
+二本の軸の一般点の横断解消の次数は、順序を選んで
+\begin{equation}\label{eq:d4-specialize}
+              (d_C,d_W,d_a+d_c,d_b+d_c\,;\,d_a+d_b)
+\end{equation}
+となる。実際、$\ell_s$ 上で第一段の例外直線の族の狭義変換は
+外側のチャート $v=0,\ y+w=s$ により $C$ に特殊化し、遠い方の曲線は積をなす。
+残りの二族は中心チャートで $b=0,ac=s$ と $a=0,bc=s$ である。
+$\ell_h$ 上の一族は $c=0,ab=h$ である。外側のチャートでは各双曲線の
+二つの遠端が付くだけである。例えば $b=0$ では $v=1/c$ の側で
+$v$ と $y=s$ が座標で $w=0$、もう一方も同様である。
+これらは平坦な曲線族で、各極限の係数は一なので次数の公式を得る。
+
+完備局所の基本傾斜束では各非自明直和因子の行列式の五次数は単位ベクトルである
+\cite[§3.5]{vdb-flop}。一般横断曲面に移した束も、生成性、一次消滅と
+大域生成が平坦な基底変換で保たれるので、同じ側の射影対象である。
+曲面では各例外曲線に次数一を持つ射影直既約の階数は、
+$D_4$ の中心で二、三本の腕および $A_1$ で一である。
+これは第一段の分岐に沿う長さ二と三つの $A_1$ 解消の長さ一からも分かる。
+従って行列式の次数が非自明直和因子の重複度を与える。
+押し下げた加群は構造層の成分を含む傾斜束の各成分から得られ、
+\cite[Proposition 3.2.10 の証明]{vdb-flop} の自己準同型環の同定で
+直既約性と相異性が保たれる。階数と \eqref{eq:d4-specialize} から
+表の順に構造層、$a,b$ 軸、遠い方の曲線、$C$、$c$ 軸に対応する。
+この表は代数側での計算であり、実領域が表の対象を与えることはまだ示していない。
+
+\begin{corollary}[射加群のファイバー次元だけを使う検査]\label{cor:d4-gram}
+系\ref{cor:d4-hms}の設定で $T=\bigoplus_{i=0}^5 T_i,\ T_0=E$ と置く。
+$M_{ij}=\operatorname{Hom}^0(T_i,T_j)$、$r_i=\operatorname{rank}_R M_{0i}$ とする。
+二軸の一般点の剰余体を $k_s=\C(s),k_h=\C(h)$ とし
+\[
+ g_{ij}=4r_ir_j-\dim_{k_s}(M_{ij}\otimes_R k_s)
+                 -\dim_{k_h}(M_{ij}\otimes_R k_h)
+\]
+と置く。$\det(g_{ij})\ne 0$ なら全同値 \eqref{eq:d4-hms} が成り立つ。
+命題\ref{prop:d4-test}の表ではこの行列は
+\[
+ \begin{pmatrix}
+ 2&0&0&1&2&2\\
+ 0&2&1&0&0&1\\
+ 0&1&2&0&0&1\\
+ 1&0&0&2&2&2\\
+ 2&0&0&2&5&4\\
+ 2&1&1&2&4&6
+ \end{pmatrix},\qquad \det(g_{ij})=40
+\]
+となる。ここでは通常のテンソル積を用いる。
+\end{corollary}
+\begin{proof}
+二軸の一般点でのファイバー次元は $A_s,A_h$ に移しても変わらない。
+二次元の各完備超曲面 $A=Q/(f)$ で、極大 Cohen--Macaulay 加群 $D$ の
+自由直和因子の重複度は $2\operatorname{rank}D-\dim_k D/\mathfrak mD$ に等しい。
+実際、自由部分を除いた階数 $r$ の加群を正則局所環 $Q$ 上で最小表示すると、
+射影次元一なので大きさ $l$ の正方行列 $U$ が得られる。
+$f$ が余核を消すので $UV=VU=fI$ となる $V$ がある。
+$V$ に単元があれば行列の基本変形で $U$ から $(f)$ が分かれ自由直和因子を生む。
+よって両行列の全成分は極大イデアルに入る。
+$f$ で局所化した長さから $\det U$ は $f^r$ の単元倍で、
+$\det V$ は $f^{l-r}$ の単元倍である。$\operatorname{ord} f=2$ なので
+$l\le 2r$ かつ $l\le 2(l-r)$、従って $l=2r$ である。
+
+命題\ref{prop:d4-criterion}により $M_{ij}$ は $M_{0i}$ から $M_{0j}$ への
+加群の Hom である。被覆の表現 $V_i,V_j$ に対しこの Hom は
+$(B\otimes\operatorname{Hom}(V_i,V_j))^G$ である。
+実際、余次元一での降下と反射性を使えばよい。
+従って自由部分の重複度は $\dim\operatorname{Hom}_G(V_i,V_j)$、すなわち
+直既約重複度ベクトルの内積である。二つの軸で加えると $g_{ij}$ は
+\eqref{eq:d4-test} に省略した自明表現の重複度も加えた七成分の Gram 行列になる。
+七つ目は他の成分の一次式なので、非退化なら命題\ref{prop:d4-test}を適用できる。
+\end{proof}

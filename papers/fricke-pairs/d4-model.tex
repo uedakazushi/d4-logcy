@@ -1,0 +1,101 @@
+% !TeX root = ../fricke-pairs.tex
+\subsection{全圏の比較先と二つの特異軸}\label{sub:d4-model}
+以後
+\begin{equation}\label{eq:d4-target}
+ P=e(sh-e),\quad D_\star=P(P-4h),\quad
+ R_\star=\C[h,s,e,z]/(z^2-D_\star),\qquad Z_\star=\operatorname{Spec} R_\star
+\end{equation}
+と置く。式\eqref{eq:double}の順序で $(a,b,c,d,f,g)=(0,-4,0,-2,4,1)$
+に当たる。以下の解消を $f_\star\colon\widetilde Z\to Z_\star$ と書く。
+目標は中心の同定と、それを通じた整数次数付きの dg 森田同値
+\begin{equation}\label{eq:d4-hms}
+     \operatorname{Perf}\cW(X)\simeq_{R_\star}\operatorname{Perf}(\widetilde Z)
+\end{equation}
+である。左辺は冪等完備化を含む。この式を以下の代数計算の仮定にはしない。
+
+\begin{theorem}\label{th:d4-resolution}
+$Z_\star$ は正規な Gorenstein 整三次元多様体で、特異集合は
+$\ell_s=V(h,e,z)$ と $\ell_h=V(s,e,z)$ の和である。
+原点 $o$ を除けば、それぞれ横断型 $D_4,A_1$ の局所的な積である。
+射影的クレパント解消 $f_\star$ で、全ファイバーの次元が高々一、
+$o$ 上の被約ファイバーが五本の $\PP^1$ の和で、概形論的ファイバーの
+各成分の一般点での長さが $2,2,1,1,1$ となるものがある。
+\end{theorem}
+\begin{proof}
+底 $\A^3$ の分岐面を
+\[
+ U=(e=0),\qquad V=(sh-e=0),\qquad W=(e(sh-e)-4h=0)
+\]
+と書く。$W$ 上では $se-4$ が消えない。他の二面も滑らかで、分岐式は平方因子を持たない。
+二面以上の交わりをとるとちょうど二軸の像になる。これで整性、超曲面の正規性と特異集合が従う。
+$h\ne0$ では $U,V$ の交わりは横断的で $W$ はそこを通らない。
+$s\ne0$ では $H=s^2h,\ E=se,\ Z=s^2z$ により
+\[
+ Z^2=E(H-E)\bigl(E(H-E)-4H\bigr)
+\]
+と $\Gm$ の積である。原点で三本の分岐枝の接線は相異なるので横断型は $D_4$ となる。
+実際、二本を座標軸に直し、第三の枝を二つの座標の単元倍の差で書けばよい。
+さらに $u=-E,\ v=E-H$ と置くと右辺は $(uv)^2+4uv(u+v)$。
+従って $Z=2w+2(u+v)+uv$ として
+$(u+v+w)^2+uvw=0$ という Fricke 三次曲面そのものを得る。
+
+まず底で $h=e=0$ を吹き、被覆を引き戻して正規化する。例外面を $G$ とする。
+$e=hr$ で $d=z/h$、$h=et$ で $d'=z/e$ と置くと
+\begin{equation}\label{eq:d4-first}
+ d^2=h r(s-r)\bigl(h r(s-r)-4\bigr),\qquad
+ (d')^2=e(ts-1)\bigl(e(ts-1)-4t\bigr).
+\end{equation}
+新しい分岐因子は狭義変換三面と $G$ の和である。第一チャートでは
+$h=r=s-r=0$ に三重点が一つあり、第二チャートで $G$ と $W$ の狭義変換は
+$e=t=0$ で横断する。$W$ の狭義変換は他の二つの狭義変換に交わらない。
+従って分岐因子は単純正規交叉であり、表示は正規である。
+底の標準因子の変化が $G$、分岐因子の変化が $-2G$ なので二重被覆の標準因子公式から
+クレパントである。
+
+次にこの被覆の被約特異集合を一度に吹く。分岐二面の交わりでは $A_1$ の最小解消と
+曲線の積である。三重点では単元の平方根をエタール局所で取り、
+\[
+ x=h,\quad y=r,\quad w=s-r,\qquad \delta^2=xyw
+\]
+に帰着する。式(E9.11)と同じく $(\delta,xy,yw,wx)$ を吹く。
+中心チャートと $yw$ のチャートはそれぞれ
+\begin{equation}\label{eq:d4-three}
+ (x,y,w,\delta)=(ab,ac,bc,abc),\qquad
+ (x,y,w,\delta)=(v^2yw,y,w,vyw)
+\end{equation}
+で、他の二つは巡回置換である。滑らかで、例えば $dx\wedge dy\wedge dw/(2\delta)$
+は各チャートで座標体積形式の符号倍になる。よってクレパントである。
+この二段の射は射影的である。
+
+第一段の $o$ 上の被約直線を $C$ と書く。$G$ 上で分岐するのでその狭義変換の一般点の
+長さは二である。この直線は上の三重点と、第二チャートの $e=t=s=0$ でのみ
+特異集合を通る。後者では $A_1$ の例外曲線が一本、長さ一で現れる。
+実際 $e$ と $(ts-1)(e(ts-1)-4t)$ を横断座標にすると、底の極大イデアルの
+引き戻しは $(e,s)$ で、$e$ の例外付値は一である。
+三重点では同じ引き戻しが $(x,y+w)$ となる。中心チャートでは
+\[
+                      (ab,c(a+b))
+\]
+なので三座標軸が現れ、$a,b$ 軸で長さ一、$c$ 軸で長さ二である。
+各軸は外側のチャートにより $\PP^1$ に完備化される。例えば $v=1/c$ のチャートで
+$(v^2yw,y+w)$ は $c$ 軸の遠端と $C$ の狭義変換 $v=y+w=0$ を与える。
+これで五成分を尽くす。原点以外では横断曲面の解消なので二次元のファイバーはない。
+\end{proof}
+
+\begin{corollary}\label{cor:d4-vdb}
+$R_\star$ には非可換クレパント解消（以下 NCCR）があり、そのいずれの完全圏も
+$R_\star$ 上で $\operatorname{Perf}(\widetilde Z)$ に同値である。
+原点で完備化した環上で $f_\star$ から得る Van den Bergh の基本傾斜束は
+階数 $1,1,1,1,2,2$ の六つの直既約成分を持つ。
+\end{corollary}
+\begin{proof}
+クレパント性と Grauert--Riemenschneider 消滅より
+$\mathbf R f_{\star *}\mathcal O_{\widetilde Z}=\mathcal O_{Z_\star}$ である。
+定理\ref{th:d4-resolution}から \cite[Corollaries 3.2.8, 3.2.11]{vdb-flop} を適用できる。
+他の NCCR との比較は、正規で等余次元の三次元 Gorenstein 環なので
+\cite[Theorem 1.5, §3]{iw-bo} による。比較は基礎環上の Hom からなる傾斜加群を
+用いるので線形な導来森田同値である。完備局所での階数は
+\cite[Proposition 3.5.4, Theorems 3.5.5--3.5.6]{vdb-flop} による。
+構造層のほか各曲線に一つずつ、その一般長を階数とする束が現れる。
+この階数の主張は指定した傾斜束に関するものである。
+\end{proof}
