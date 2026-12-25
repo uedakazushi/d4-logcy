@@ -1,0 +1,210 @@
+% !TeX root = ../../d4-logcy-mirror.tex
+\subsection{階数一の四加群と二つのシジジー型加群}
+
+以下の計算は深谷圏の同値や実領域の計算から独立である。
+\[
+ \begin{gathered}
+ P_0=\C[s,h,e],\qquad b=sh-e,\qquad d_*=eb-4h,\qquad
+ R=R_\star=P_0[z]/(z^2-ebd_*),\\
+ I=(h,e,z),\quad A_0=R/I=\C[s],\quad Q_c=(c,z)\quad(c=e,b,d_*),\\
+ N=\ker\bigl(R^3\xrightarrow{(h,e,z)}R\bigr),\qquad N'=\Hom_R(Q_e,N),\\
+ D'=R\oplus Q_e\oplus Q_b\oplus Q_{d_*}\oplus N\oplus N'
+ \end{gathered}
+\]
+と置く。定理\ref{th:mckay}の正規 Gorenstein 整域 $R$ の特異集合は
+$s$ 軸と $h$ 軸の和である。実際、分岐面 $e,b,d_*$ はそれぞれ滑らかで、
+二面以上の交わりの逆像がこの二軸である。
+
+\begin{theorem}\label{th:direct-nccr}
+$\operatorname{Cl}(R)\simeq(\Z/2)^2$ であり、反射的階数一加群の非自明な三つの類は
+$Q_e,Q_b,Q_{d_*}$ で代表される。
+$D'$ の六成分は原点で完備化しても互いに非同型な直既約加群であり、
+$\operatorname{End}_R(D')$ は $R$ の非可換クレパント解消である。
+\end{theorem}
+
+\begin{proof}
+\paragraph{階数一の類}
+$u=eb$ と置く。$ehb$ を逆にすると $4h=(u^2-z^2)/u$ および
+$s=(u/e+e)/h$ より
+\[
+ R[(ehb)^{-1}]=
+ \C[e^{\pm1},u^{\pm1},z,(z-u)^{-1},(z+u)^{-1}]
+\]
+を得る。右辺は一意分解整域で、単元は定数と $e,u,z-u,z+u$ で生成される。
+補集合の素因子は $E_c=V(c,z)$ $(c=e,b)$ と $H_\pm=V(h,z\mp u)$
+の四つである。これらが類群を生成し、関係はこの開集合の単元の主因子で尽きる。
+実際、四因子上に台を持つ主因子を与える函数は開集合で単元となる。
+\[
+ \operatorname{div}(e)=2E_e,\qquad \operatorname{div}(u)=2E_e+2E_b,\qquad
+ \operatorname{div}(z\mp u)=E_e+E_b+H_\pm
+\]
+である。最後の式は $E_e,E_b$ における $z,u$ の位数がそれぞれ一と二で、
+$(z-u)(z+u)=-4uh$ であることによる。従って二つの独立な位数二の類を得る。
+また $\operatorname{div}(z)=E_e+E_b+E_{d_*}$ である。
+各 $Q_c$ は $P_0$ 基底 $c,z$ を持つ極大 Cohen--Macaulay 加群であり、
+対応する素因子のイデアルである。これで類群の主張が従う。
+特に四つの階数一加群の間の $\Hom_R$ は再びこの四つのいずれかになる。
+
+\paragraph{二つの階数二加群}
+$N$ の $P_0$ 基底を次のように取る。
+\[
+ n_0=(-e,h,0),\quad n_1=(z,0,-h),\quad n_2=(0,z,-e),\quad
+ n_3=(-esd_*,ed_*,z).
+\]
+実際、各成分の $z$ の係数を $n_1,n_2,n_3$ によって消すと、
+残る関係は $P_0$ 上の $h,e$ の関係である。直接に
+\[
+ \begin{aligned}
+ z n_0&=-e n_1+h n_2,& z n_1&=ed_* n_0-h n_3,\\
+ z n_2&=esd_* n_0-e n_3,& z n_3&=-esd_* n_1+ed_* n_2
+ \end{aligned}
+\]
+となる。$e$ の像を取ることで
+\[
+ N'\simeq\{v\in N\mid zv\in eN\}
+\]
+である。分数体上で $z$ の像は $zv/e$ に決まるからである。
+$e$ を法とする $z$ の核は $n_2,n_3$ で生成されるので、
+$N'$ の $P_0$ 基底は $en_0,en_1,n_2,n_3$ となる。
+この基底でも $z$ の行列の全成分は $(h,e)$ に入る。
+実際、上式の $esd_*$ を $e$ で割った $sd_*$ もこのイデアルに入る。
+
+\paragraph{自己準同型環の深さ}
+六成分のいずれかを $L$ とし、$L^*=\Hom_R(L,R)$ とする。
+$z$ の係数を取る $R\to P_0$ は積によって完全対を与えるので、
+$L^*=\Hom_{P_0}(L,P_0)$ と同一視でき、$z$ の行列は転置となる。
+$L\ne R$ の各場合にその成分は $(h,e)$ に入る。
+$Q_c$ の場合は非対角成分が $c,ebd_*/c$ であることによる。
+従って $L^*/IL^*$ は $A_0$ 上自由であり、$L=R$ でも同様である。
+完全列
+\[
+ 0\longrightarrow\Hom_R(L,N)\longrightarrow(L^*)^3
+ \xrightarrow{(h,e,z)}L^*\longrightarrow L^*/IL^*\longrightarrow0
+\]
+の最後の項は $P_0$ 上射影次元二以下なので、最初の項は $P_0$ 上射影的である。
+特に $\Hom_R(L,N)$ は $R$ 上極大 Cohen--Macaulay となる。
+逆向きの射加群は跡対による $R$ 双対なので同じ性質を持つ。
+この双対の同定は余次元一での同型を反射性で延長すればよい。
+
+反射的加群上の関手 $\Hom_R(Q_e,-)$ は二乗が恒等に同型な自己同値である。
+これは $Q_e$ の類が位数二であることを用い、余次元一でのテンソル積の公式を
+反射的に延長して得られる。この関手は四つの階数一加群を置換し、
+$N,N'$ を交換する。よって $N'$ を含む射加群も上の計算に帰着し、
+$B'=\operatorname{End}_R(D')$ は極大 Cohen--Macaulay である。
+
+\paragraph{完備化での直既約性}
+$s$ 軸上の任意の閉点 $s=c_0$ で完備化する。
+三つの $Q_c$ はいずれも自由ではない。
+極大イデアルの二乗を法として各々の $c,z$ が一次独立なので、
+二つの生成元が必要だからである。これらは互いにも非同型である。
+異なる二つの間の射加群は残る一つの完備化であり、自由でないからである。
+
+$N$ の自己準同型を $\C[[s-c_0,h,e]]$ 上の行列で表す。
+$z$ の作用の一次部を $hU+eV$ と書けば、上の計算から
+$U^2=V^2=UV+VU=0$ であり、
+$n_0,Un_0,Vn_0,UVn_0$ が剰余体上の基底をなす。
+よって二生成元の外積代数の左正則表現を得る。
+自己準同型の定数項は $U,V$ と可換であり、その可換環は外積代数の反対環で
+局所的である。従って冪等元の定数項は零か単位元で、Nakayama の補題から
+冪等元自身も同様である。これで $N$ の直既約性が従い、反射的捩りにより
+$N'$ も直既約となる。
+
+原点では両者は異なる。実際、原点の完備局所環で $h$ 軸の素点 $(s,e,z)$ に移ると、
+$h$ が単元なので $N$ は自由階数二である。一方、$N'$ は $Q_e^*$ の二個の和である。
+この点では $e,z$ が横断する局所環の極大イデアルの二乗を法として一次独立であり、
+$Q_e^*\simeq Q_e$ は自由でない。同じ検査は $h$ 軸上の原点以外の各閉点でも成り立つ。
+以上により、各閉点 $x$ で $\widehat{D'}_x$ の相異なる直既約直和因子の数に
+次の下界を得る。
+\[
+\begin{array}{c|cccc}
+ x & \text{原点} & s\text{ 軸の原点外} & h\text{ 軸の原点外} & \text{正則点}\\ \hline
+ \text{下界} &6&5&2&1
+\end{array}
+\]
+
+\paragraph{幾何的解消との比較}
+定理\ref{th:mckay}の $G$-Hilbert スキームによる解消
+\cite[Theorem 1.2]{BKR} の被約ファイバーの曲線の本数は、
+上表と同じ順で $5,4,1,0$ である。実際、原点では $W$ 上の
+$D_1,D_2$ の二本の曲線がそれぞれ商に残り、三本の固定曲線の各々から
+一本ずつ挿入される。$s$ 軸の原点外では $D_1$ の二本が交換され、
+商に残る二本に二つの固定点から一本ずつ加わる。
+$h$ 軸の原点外では第一の固定曲線の上に一本だけ生じる。
+
+この解消の Van den Bergh の傾斜束から
+$\Lambda=\operatorname{End}_R(M)$ を取る。
+\cite[Proposition 3.2.10, Corollary 3.2.11]{VdB} より $M,\Lambda$ は
+極大 Cohen--Macaulay で、$\Lambda$ は有限大域次元を持つ。
+$\widehat\Lambda_x$ の直既約射影加群の同型類の数は上表の下界に等しい。
+実際、射影生成元の大域生成性、双対の一次コホモロジーの消滅、
+行列式の豊富性と構造層を直和因子に含む条件は平坦な完備化で保たれる。
+従って \cite[Proposition 3.2.7, Theorems 3.5.5--3.5.6]{VdB} により
+構造層と各既約曲線に一つずつの直既約射影に対応する。
+
+\paragraph{部分傾斜加群の補完}
+$T=\Hom_R(M,D')$ を右 $\Lambda$ 加群とする。これは $R$ 上反射的で、
+$\operatorname{End}_\Lambda(T)=B'$ である。実際、余次元一での
+行列環の森田同値を使い、両辺の反射性で延長する。
+右加群間の $\Hom_\Lambda$ の反射性は、始域の有限表示から
+反射的 $R$ 加群間の写像の核と書けば分かる。
+この同定は平坦な完備化でも保たれる。
+
+跡による自己双対性と $\Lambda$ の深さから
+\[
+ \mathbf R\Hom_\Lambda(T,\Lambda)\simeq\mathbf R\Hom_R(T,R)
+\]
+である。右辺は反射性と Gorenstein 双対性により一次より上で消え、
+高さ二以下の素点では正次数全てで消える。
+$T$ は有限生成射影加群による有限分解を持つので、この消滅から
+$\operatorname{pd}_\Lambda T\le1$、また高さ二以下では射影的と分かる。
+実際、分解の最高次の双対微分が全射ならその分裂を双対化して分解を短縮できる。
+
+長さ一の分解に $\Hom_\Lambda(-,T)$ を施して
+\[
+ 0\longrightarrow B'\longrightarrow T_0\longrightarrow T_1
+   \longrightarrow\operatorname{Ext}^1_\Lambda(T,T)\longrightarrow0,
+ \qquad T_i\in\operatorname{add}T
+\]
+を得る。末項は有限長である。各閉点で左端の深さは三、$T_i$ の深さは二以上なので、
+深さ補題により像 $\operatorname{im}(T_0\to T_1)$ の深さは二以上となり、
+末項は零である。
+
+$\operatorname{Ext}^1_\Lambda(T,\Lambda)$ の有限個の $R$ 生成元を並べて
+\[
+ 0\longrightarrow\Lambda\longrightarrow V\longrightarrow T^{\oplus m}
+   \longrightarrow0
+\]
+を作る。連結射 $\Hom_\Lambda(T,T^{\oplus m})\to
+\operatorname{Ext}^1_\Lambda(T,\Lambda)$ が全射なので
+$\operatorname{Ext}^1_\Lambda(T,V)=0$ である。
+さらに $\Hom_\Lambda(-,T\oplus V)$ を施せば $T\oplus V$ の正次数の
+自己射は全て消え、この完全列で $\Lambda$ を生成するので傾斜加群となる。
+
+各閉点で完備化してもこの傾斜性は保たれる。
+従って $\widehat{T\oplus V}_x$ の相異なる直既約直和因子の数は
+$K_0(\Perf(\widehat\Lambda_x))$ の階数に等しい。
+実際、傾斜同値でその自己準同型環の完全圏に移せば、完備局所環上有限な環は
+半完全なので、直既約射影の類が自由基底となる。
+一方、$\widehat T_x$ だけで既にこの階数以上の相異なる直既約を持つ。
+これは $\operatorname{End}_\Lambda(T)=B'$ の完備化と上表による。
+ゆえに $\widehat V_x\in\operatorname{add}\widehat T_x$ である。
+このことは大域的にも $V\in\operatorname{add}T$ を意味する。
+実際、合成写像
+\[
+ \Hom_\Lambda(T,V)\otimes_R\Hom_\Lambda(V,T)\longrightarrow
+ \operatorname{End}_\Lambda(V)
+\]
+の余核で恒等射の類が零であることを全閉点の完備化で判定すればよい。
+
+以上で $T$ 自身が傾斜生成元である。
+従って $B'$ は $\Lambda$ と導来同値で有限大域次元を持つ。
+詳しくは、傾斜同値と逆同値は両側で完全な双加群複体で与えられ、
+有界有限生成導来圏と完全圏をそれぞれ同一視する。
+ゆえに全ての有限生成 $B'$ 加群が有限射影次元を持つ。
+各素点で局所化した有限生成加群も有限表示を持ち、大域的な加群の局所化と書ける。
+局所環の次元を $n$ とすれば、$B'$ も極大 Cohen--Macaulay かつ跡で自己双対なので、
+上と同じ双対による分解の短縮から射影次元は $n$ 以下であり、
+非零の単純加群では底の局所双対性により $n$ となる。
+Noether 環では巡回加群の射影次元の上限が大域次元なので、
+各局所大域次元は $n$ である。これで非可換クレパント解消を得る。
+\end{proof}

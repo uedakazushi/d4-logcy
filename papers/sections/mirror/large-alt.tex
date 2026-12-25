@@ -1,0 +1,304 @@
+% !TeX root = ../../d4-logcy-mirror.tex
+\subsection{三項複体から同じ生成性を判定する方法}\label{sub:large-alt}
+ここでは、球体間の直交性と定理\ref{th:direct-nccr}を使わず、
+別の傾斜生成元から対合で保たれる生成元に移る判定を記す。
+ここだけで $J$ は下記のデータに含まれる拡大を表す。
+この判定の仮定は定理\ref{th:cap-hms}にも以降の二系列の議論にも用いない。
+
+\begin{assumption}[別の生成系と三項複体]\label{as:large-alt}
+\cite[定理21.10、21.32、命題21.33、定理21.41--21.42、21.45、21.54]{SLM}
+に現れる次の性質を仮定する。$F_-,F_+$ は同稿の大領域と同じ性質を持つ対象を表し、
+この判定に幾何的実現は要求しない。
+\begin{enumerate}
+\item 巻き数付き中心は $R$ であり、四つの小領域の直和
+$L=E_0\oplus E_1\oplus E_2\oplus E_3$ と対象 $F_-$、拡大 $J$ による
+$T=L\oplus J\oplus F_-$ が傾斜生成元である。
+$E_0$ からの零次射を取ると、これらは順序を除きそれぞれ
+\[
+ R\oplus Q_e\oplus Q_b\oplus Q_{d_*},\qquad
+ N=\ker(R^3\xrightarrow{(h,e,z)}R),\qquad U_-
+\]
+となる。$E_0$ は $R$ に対応する。
+$\Lambda=\operatorname{End}(T)$ はこの六加群の直和の $R$ 上の自己準同型環で
+非可換クレパント解消である。原点の完備化で各項は互いに異なる直既約である。
+$U_-$ は階数二で $s$ を逆にすると $Q_e\oplus Q_b$ に、
+$h$ 軸の原点以外の近傍で自由加群になる。
+実際、\cite[定理21.28]{SLM}の下左ブロック
+$\left(\begin{smallmatrix} h&e\\ e&se\end{smallmatrix}\right)$ は
+$s$ が可逆なら二行二列の基本変形で対角成分 $b/s,se$ になり、
+$d_*$ が単元なら対角成分 $1,eb$ に単元倍を除いて変形できる。
+後者では $h$ が単元の近傍を使う。
+\item $g_1,g_2$ はそれぞれ小領域を二組ずつで交換し、二対象 $F_-,F_+$ を
+交換する。$E_0$ の二つの像は $Q_e,Q_b$ に対応する
+\cite[定理21.42の証明]{SLM}。命題\ref{prop:deck-center}の選択により
+$gE_0$ を $Q_e$ に対応させる。書き換えた添字を $E_e=gE_0$ とする。
+対合は留数を保ち、実領域上の共通の二乗位相の持ち上げに関してシフトしない。
+\item $F_+$ は $T$ の射影複体として次数 $-1,0,1$ に
+\begin{equation}\label{eq:Fcomplex}
+ F_-\xrightarrow{f} L\oplus J\xrightarrow{a} J
+\end{equation}
+を置いたもので、$f$ の $E_0$ 成分は零、$a$ の $J$ 成分は $s\,1_J$ である。
+\item 混合実形の球体 $W_0$ に対し $\mathcal H(T,W_0)$ は
+$E_0$ 頂点での $A_0$ だけを次数零に持つ。
+三角
+\[
+ B_0\longrightarrow E_0\longrightarrow W_0\longrightarrow B_0[1],
+ \qquad E_0\longrightarrow J\longrightarrow B_0\longrightarrow E_0[1]
+\]
+がある。
+\end{enumerate}
+\end{assumption}
+以下の判定はこの仮定からの含意である。後で各条件の圏内での実現も与える。
+$J'=gJ,\ W_e=gW_0$ と置く。
+\begin{lemma}\label{lem:Saway}
+仮定\ref{as:large-alt}の下、$s$ 軸の一般点で完備化すると $J'\simeq J$ となる。
+\end{lemma}
+\begin{proof}
+$T$ の与える $\Perf(\Lambda)$ で射影複体を平坦に基底変換する。
+$g$ は中心を固定するので、$g$ から来る射群の同型は $R$ 線形であり、
+そのまま完備化できる。関手自体の基底変換を使う必要はない。
+ここでは $F_-$ は $\operatorname{add}L$ に入り、$N$ は直既約のままである。
+後者を確認する。$\C(s)[[h,e]]$ 上で $N$ の基底を
+\[
+ (-e,h,0),\quad(z,0,-h),\quad(0,z,-e),\quad
+ (-esd_*,ed_*,z)
+\]
+とする。第三成分から順に $z$ 係数を消せば基底であることが分かる。
+$z$ 作用の $h,e$ の一次係数は二乗零で反交換し、第一基底ベクトルと
+その両者による像および積による像は剰余体上の基底になる。
+従ってこれらの可換環は二生成元の外積代数の反対環で局所的である。
+自己射の冪等元を剰余体に落として Nakayama を使えば直既約性が分かる。
+また $L$ の各項は階数一である。
+
+完備化後の $J'$ の極小射影複体を $P^\bullet$ とする。
+$\mathcal H(L,J')$ と $\mathcal H(J',L)$ は零次に集中する。
+最右次数 $v$ が正なら、$P^v$ の各直既約項は $J$ でなければならない。
+実際、$L$ の項ならその包含は極小性により境界にならない。
+同じ理由で $\Hom^v(J,J')\ne0$ となり、対合により
+$\Hom^v(J',J)\ne0$ も従う。従って最左次数 $u$ は負であり、
+同じく $P^u$ の全ての直既約項も $J$ である。
+すると両端の共通直和因子の恒等射は、極小性より
+$\Hom^{v-u}(J',J')$ の非零元となり、傾斜性に反する。
+最左次数が負の場合も双対の議論で同じ矛盾を得る。
+従って $J'$ は射影的で、自己射環は $J$ のものと同型なので直既約である。
+$\Hom(E_0,J')\simeq\Hom(E_e,J)$ の階数は二だから $J$ に限る。
+\end{proof}
+
+\begin{proposition}\label{prop:exchange}
+仮定\ref{as:large-alt}の下で
+\[
+ \mathcal H(J,W_e)=0,\qquad
+ \Hom^k(J,J')=\Hom^k(J',J)=0\quad(k\ne0).
+\]
+\end{proposition}
+\begin{proof}
+$H^j=\Hom^j(J,W_e)$ と置く。これは有限生成 $A_0$ 加群である。
+実際、$W_0$ は中心の $I$ で殺される加群であり、$g$ は中心を固定する。
+補題\ref{lem:Saway}と $\Hom^*(J',W_e)=0$ より $H^j$ は捩れ加群である。
+
+一方、$\mathcal H(L,W_e)=A_0[0]$ であり、
+$\mathcal H(F_+,W_e)=0$ である。さらに
+$\mathcal H(F_-,W_e)=\mathcal H(F_+,W_0)=A_0[0]$ である。
+最後の等号は式\eqref{eq:Fcomplex}で中央の $E_0$ だけが寄与することによる。
+$C_f=\operatorname{Cone}(f)$ とすれば
+$F_+\to C_f\to J\to F_+[1]$ より
+$\mathcal H(J,W_e)\simeq\mathcal H(C_f,W_e)$ となる。
+従って $f$ の三角から
+\[
+ \cdots\to A_0^{j-1}\to H^j
+ \xrightarrow{(*,s)} A_0^j\oplus H^j
+ \to A_0^j\to H^{j+1}\to\cdots ,
+ \qquad A_0^j=
+ \begin{cases}A_0&j=0,\\0&j\ne0\end{cases}
+\]
+を得る。$H^0$ から $A_0$ への成分は捩れ性から零である。
+従って $H^0$ で $s$ は単射、$H^1$ で全射、他の次数で同型となる。
+各 $H^j$ は有限長なので全てで同型である。
+
+ここで $s$ 軸の一般点だけでなく、$s\ne0$ の任意の閉点でも
+補題\ref{lem:Saway}の証明がそのまま通る。
+実際、$s$ 軸上の点 $s=c\ne0$ での係数環は
+$\C[[s-c,h,e]]$ で、$h,e$ の一次係数の議論は変わらない。
+従って $H^j$ は原点に台を持つ。そこで $s$ が可逆なら零である。
+最後に $g$ で移した二つの三角に $\mathcal H(J,-)$ を施す。
+$J$ から $E_e$ への射は零次に集中し、$W_e$ への射は零なので、
+$J'$ への射も零次に集中する。逆向きは対合で従う。
+\end{proof}
+
+\begin{theorem}\label{th:alt-tilt}
+仮定\ref{as:large-alt}の下で $\mathcal T=L\oplus J\oplus J'$ は
+$\mathcal C(X_6)$ の傾斜生成元である。三組の対の交換により $g$ で保たれる。
+\end{theorem}
+\begin{proof}
+高次射の消滅は命題\ref{prop:exchange}と対合から従う。
+原点の外では $F_-$ は局所的に $\operatorname{add}L$ に入る。
+実際、二つの特異軸では仮定\ref{as:large-alt}の表示を、正則点では
+極大 Cohen--Macaulay 加群の局所自由性を使う。従って生成は原点が問題である。
+
+原点で完備化し、$T$ による $J'$ の極小射影複体を再び $P^\bullet$ と書く。
+最右次数が正なら、$L,J$ からの射の消滅により最右項は $F_-$ の直和に限る。
+式\eqref{eq:Fcomplex}から $P^\bullet$ への射の複体の最高次には、
+始域の $F_-$ からこの最右項への射が現れる。
+始域の最初の微分は根基に入る。実際 $F_-$ は $L,J$ のどの直既約項とも異なる。
+従って恒等成分が境界にならず、$\Hom^{>0}(F_+,J')=0$ に反する。
+最左次数が負なら同様にその項は $F_-$ の直和である。
+$\mathcal H(J',F_-)\simeq\mathcal H(J,F_+)$ は式\eqref{eq:Fcomplex}から
+一次より上で消えるので、この負次数は $-1$ に限る。
+
+$J'$ はこの完備化で射影的ではない。実際、$E_0$ からの射加群は
+$\Hom_R(Q_e,N)$ の完備化であり、$Q_e$ による反射的捩りは
+余次元一で二乗が自明なため反射的加群の圏の自己同値である。
+従ってこの加群は直既約で階数二である。
+$h$ 軸の一般点では $N$ と $U_-$ は自由なのに対し、
+$\Hom_R(Q_e,N)$ は非自由な階数一の直和である。
+実際、$Q_e$ はこの横断 $A_1$ 上で $e,z$ の二生成元を要する。
+局所極大イデアルの二乗を法としてこれらの一次部は独立だからである。
+この検査は原点の完備化で $s=e=z=0$ の素点に移っても変わらない。
+よって射影的なら直和因子として必要な加群が存在しない。
+
+従って $P^{-1}=F_-^{\oplus m}$、$m>0$ であり、
+$\Hom(E_0,J')\ne0$ より $P^0\ne0$ である。
+$P^0$ に $F_-$ は現れない。両端に現れれば一次の自己射が生じるためである。
+よって二項複体から $F_-^{\oplus m}$、従って $F_-$ が生成される。
+
+最後に生成の大域化を記す。$B=\operatorname{End}(\mathcal T)$、
+$P=\mathcal H(\mathcal T,F_-)$ と置く。自己射の dg 代数は零次に集中するため、
+切断により $B$ を使える。$B$ は $R$ 上有限で、$P$ は有界で有限生成の
+コホモロジーを持つ。上の各閉点での完備化後には $P$ は完全で、
+評価射 $P\otimes_B^{\mathbf L}\mathcal T\to F_-$ は同型である。
+ここで基底変換は $T$ による有限射影複体の表示を用いる。
+完全性は大域的にも従う。実際、有限生成射影項による上に有界な分解の
+十分左の余核が射影的であることは各完備化で確認できる。
+各点で有限表示の分裂は忠実平坦性で降下し、ある開近傍で成立する。
+有限被覆を取り、さらに左では射影性が保たれることを使えば一様な位置が取れる。
+従って評価射も完備化で検査でき、結論を得る。
+\end{proof}
+
+\subsection{三項複体の圏内での構成}
+
+\begin{proposition}\label{prop:exchange-realize}
+定理\ref{th:stable-tilt}の $L,J$ と命題\ref{prop:balls}の $W_0$ に対し、
+仮定\ref{as:large-alt}の全ての条件を満たす対象 $F_-,F_+=gF_-$ が存在する。
+\end{proposition}
+
+ここでは \cite[定理21.54]{SLM} の行列を手掛かりに、
+二つの階数二加群を交換する完全列を与える。
+これで複体を含む入力を圏の中で検証できる。
+$F_\pm$ と特定の実大領域との同型はこの命題の主張に含めない。
+
+\begin{proof}
+\paragraph{交換の完全列}
+定理\ref{th:direct-nccr}の基底を使い、$N'\subset N$ の基底を
+$a=en_0,\ c=en_1,\ x=n_2,\ y=n_3$ とする。$U_-$ を $P_0^4$ 上で
+\[
+ A=\begin{pmatrix}h&e\\e&se\end{pmatrix},\qquad
+ Z_-=\begin{pmatrix}0&d_*\operatorname{adj} A\\ A&0\end{pmatrix}
+\]
+により $z$ が作用する加群とする。組 $Q_e,Q_b$ の基底をそれぞれ
+$(e,z),(b,z)$ とし、次の完全列を作る。
+\begin{equation}\label{eq:exchange-six}
+ 0\longrightarrow U_-\xrightarrow{i} B_1=Q_e\oplus Q_b\oplus N
+       \xrightarrow{\phi} N'\longrightarrow0 .
+\end{equation}
+$P_0$ 上で $i$ の三成分は順に
+\[
+ -\begin{pmatrix}1&s&0&0\\0&0&0&1\end{pmatrix},\qquad
+ \begin{pmatrix}1&0&0&0\\0&0&s&-1\end{pmatrix},\qquad
+ (n_1,n_2,-n_3,d_*n_0)
+\]
+とする。一方、$u=-4a,\ v=(sb-4)a-y,\ w=-4c+ebx$ として
+$\phi$ の八列は
+\[
+ \bigl(u,\ d_*x-w,\ v,\ w,\ x,\ y-sba,\ su,\ sw\bigr)
+\]
+と取る。実際、定理\ref{th:direct-nccr}の $z$ 作用を用いると
+$z i=iZ_-,\ z\phi=\phi z,\ \phi i=0$ となる。
+$i$ の第 $6,7,8,2$ 行に関する小行列式は単元で、
+第一、第三、第四、第五の座標を商の基底に取れる。
+$\phi$ の対応する四列の行列式は符号を除き $16$ なので完全である。
+
+$A_1=\phi|_N$ と置く。反射的捩り $\mathfrak t=\Hom_R(Q_e,-)$ は
+$N$ を $N'$ に移し、$\mathfrak t^2N$ は $e$ で二度評価すると $eN$ になる。
+これは余次元一での等式と反射性から従う。
+$e$ で割って $N$ と同定すれば
+\begin{equation}\label{eq:exchange-square}
+             (\mathfrak t A_1) A_1=-4s\,1_N .
+\end{equation}
+実際、$A_1$ を上記基底の行列とし、$D_e=\operatorname{diag}(e,e,1,1)$ とすると
+左辺の行列は $e^{-1}D_e A_1 D_e A_1$ で、四列の代入で従う。
+
+\paragraph{射に関する完全性}
+$L_R=R\oplus Q_e\oplus Q_b\oplus Q_{d_*}$ とする。
+$L_R\oplus N$ の各成分 $M$ に対し、$\Hom_R(M,-)$ は
+式\eqref{eq:exchange-six}を完全列に移すことを示す。
+まず $\Hom_R(M,U_-)$ は極大 Cohen--Macaulay である。
+$M=N$ では定理\ref{th:direct-nccr}の深さの証明で
+$Z_-\equiv0\bmod(h,e)$ を使い、跡対で双対にすればよい。
+$M=Q_t$ なら、$t$ の像を取って $Z_-$ の $t$ を法とした核の逆像になる。
+この核は上下の二行ずつに分けたとき、次の二列で張られる直和因子である。
+\[
+\begin{array}{c|cc}
+ t & \multicolumn{2}{c}{\text{核の基底}}\\\hline
+ e &(0,1,0,0)&(0,0,1,0)\\
+ b &(-s,1,0,0)&(0,0,1,s)\\
+ d_* &(0,0,1,0)&(0,0,0,1)
+\end{array}
+\]
+これは各商整域で $A$ と $d_*\operatorname{adj}A$ の核を求めたものである。
+従って逆像は $P_0$ 上局所自由である。
+
+正則点では $N'$ が局所自由なので完全列は分裂し、
+$s\ne0$ では式\eqref{eq:exchange-square}により $A_1$ が同型なので分裂する。
+$h$ 軸で $h\ne0$ なら $\phi$ の最初の四列の行列式が
+$s=e=0$ で $\pm64h$ だから再び分裂する。
+よって射を取った後の余核は原点に台を持つ。
+最初の三項が全て極大 Cohen--Macaulay なので第二項からの像の深さは二以上で、
+有限長の余核は零でなければならない。
+
+原点の完備化で $U_-$ は直既約である。$z$ 作用の一次部の下左ブロックは
+$h\left(\begin{smallmatrix}1&0\\0&0\end{smallmatrix}\right)
++e\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ で、他は零である。
+従って可換な自己射の定数項はブロック下三角で、対角二ブロックは
+第二の行列で互いに共役になる。第一のブロックは第二の行列の逆と第一の行列の
+積である非零冪零行列と可換なので、冪等なら零か一である。
+これと Nakayama の補題で結論を得る。
+$U_-$ と $N$ は一次部の $h,e$ 係数の積が前者では零、後者では非零なので異なる。
+$s\ne0$ と $h$ 軸上での形は仮定\ref{as:large-alt}中の基本変形による。
+
+\paragraph{傾斜生成系の交換}
+定理\ref{th:stable-tilt}で $\operatorname{add}\mathcal T$ と
+$\operatorname{add}D'$ を同一視し、三角
+\[
+             F_-\longrightarrow B_1\xrightarrow{\phi}gJ
+                \longrightarrow F_-[1]
+\]
+で $F_-$ を定める。今示した完全性により $L\oplus J$ の各成分から
+$F_-$ への射は零次に集中し、極大 Cohen--Macaulay である。
+逆向きも補題\ref{lem:fiberpair}で同様である。
+$\mathcal H(gJ,F_-)$ は零次と一次に限るので、
+三角の第一変数での適用から $\mathcal H(F_-,F_-)$ は非正次数に限る。
+式\eqref{eq:fibpair}を自己射に使えば零次に集中する。
+この三角から $gJ$ が戻るため $T=L\oplus J\oplus F_-$ は傾斜生成元である。
+自己射環は補題\ref{lem:fiberpair}で指定された自己準同型環になり、
+極大 Cohen--Macaulay である。滑らかさから対角の有限射影分解を得るので
+有限大域次元を持ち、定理\ref{th:direct-nccr}末尾の議論で非可換クレパント解消を得る。
+また $\mathcal H(gJ,W_0)=0$ は定理\ref{th:stable-tilt}の証明の
+$\mathcal H(J,gW_0)=0$ に $g$ を施せば従う。
+$\mathcal H(B_1,W_0)=0$ と上の三角により $\mathcal H(F_-,W_0)=0$ である。
+
+$\operatorname{add}\mathcal T$ 上で $g$ は射を含めて $\mathfrak t$ と同一視できる。
+実際、$\Hom(E_0,gC)=\Hom(E_e,C)$ と合成の同型は $C$ について自然である。
+$g^2$ の自明化と $\mathfrak t^2$ の上記の自明化は、同一視の選択により
+自然自己同型だけ異なり得るが、これは $\operatorname{End}_R(D')$ の中心の
+単元、すなわち非零定数である。
+$gB_1$ は $E_0\oplus E_3\oplus gJ$ に対応する。
+従って $F_+=gF_-$ を与える三角に
+$gJ=[F_-\to B_1]$ を代入すると、次数 $-1,0,1$ の表示は
+\[
+       F_-\longrightarrow E_0\oplus E_3\oplus B_1\longrightarrow J
+\]
+となる。実際、$gJ\to J$ は $B_1\to gJ\to J$ で表され、
+最初の微分の $E_0,E_3$ 成分は零である。
+最後の微分の $J$ 成分は式\eqref{eq:exchange-square}で $s$ の非零定数倍となり、
+終項の尺度を替えて $s$ 倍にできる。これで全ての条件が揃う。
+\end{proof}

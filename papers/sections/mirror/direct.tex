@@ -1,0 +1,175 @@
+% !TeX root = ../../d4-logcy-mirror.tex
+\subsection{球体の評価射と対合で保たれる生成元}
+
+$\mathcal H(B,C)=\mathbf R\Hom(B,C)$ と書く。以下の生成判定は
+\cite{SLM} の切断からの判定と共通である。合成を調べるために必要な
+自然性も含めて記す。
+
+\begin{lemma}\label{lem:fiberpair}
+$\mathcal C(X_6)$ の二対象 $B,C$ の射複体は $P_0$ 上完全で、
+$\operatorname{Spec}P_0$ の任意の閉点 $x$ で、導来ファイバーに自然な双対性
+\begin{equation}\label{eq:fibpair}
+ \mathcal H(B,C)_x^{\vee_{\C}}\simeq\mathcal H(C,B)_x
+\end{equation}
+がある。両方向が零次に集中すれば零次の射は $P_0$ 上射影的である。
+一方向が射影加群の零次への配置なら逆方向も同様である。
+
+特に $E_0$ を直和因子とする $T$ が零次以外に自己射を持たなければ、
+$M=\Hom^0(E_0,T)$ と置いて
+$\operatorname{End}^0(T)\xrightarrow{\sim}\operatorname{End}_R(M)$
+が合成で与えられる。右辺が有限大域次元なら $T$ は傾斜生成元である。
+\end{lemma}
+\begin{proof}
+豊富な反標準境界が三重点を持つので、\cite[Theorems 1.1, 5.5, 5.47,
+Lemma 5.45]{Pomerleano} により、圏は滑らかな三次元 Calabi--Yau 圏で、
+定理\ref{th:center-four}の中心 $R$ 上の厳密な線形模型を取れる。
+射の全コホモロジーは $R$ 上、従って $P_0$ 上有限生成である。
+$P_0$ の正則性より完全性を得る。
+
+$K=C\otimes_{P_0}^{\mathbf L}k(x)$ を三座標から値を引いた正則列の
+Koszul 複体で作る。任意の対象から $K$ への全次数の射が有限次元なので
+$\mathcal H(B,K)^{\vee_{\C}}\simeq\mathcal H(K,B[3])$ である。
+実際、分裂生成元の dg 代数を $D$ として右加群を使う。
+$D^!=\mathbf R\Hom_{D^e}(D,D^e)$ とすれば、
+$K\otimes_D^{\mathbf L}D^!$ から $B$ への射複体は
+$B\otimes_D^{\mathbf L}K^{\vee_{\C}}$ と自然に同型である。
+対角を完全双加群で表示すると、自由双加群一項では
+$\mathbf R\Hom_\C(K,B)=B\otimes_\C K^{\vee_\C}$ であり、
+有限の錐と直和因子で一般の場合を得る。
+さらに $B$ の完全性から右辺は $\mathcal H(B,K)^{\vee_{\C}}$ である。
+$D^!\simeq D[-3]$ を用いればよい。
+Koszul 双対の $[-3]$ でシフトが消え、式\eqref{eq:fibpair}が従う。
+各点の局所環上で極小自由複体を取ると導来ファイバーが項の階数を与える。
+両方向とも零次に集中すれば両ファイバーは非正次数にあり、双対性から
+零次だけである。一方が既に零次の射影加群の場合も同じ結論になる。
+
+従って $M$ と $\operatorname{End}^0(T)$ は $R$ 上極大 Cohen--Macaulay である。
+命題\ref{prop:small}の切断 $E_0$ で
+\cite[Corollary 5.49]{Pomerleano} を用いると、正則な主開集合では
+$E_0$ からの射を取る関手が同値なので所要の同型を得る。
+両辺の反射性と正規性によりこれは全体で同型である。
+自己射 dg 代数は標準切断で零次の環に置き換えられる。
+有限大域次元なら $\mathcal H(T,-)$ は有限生成性により完全加群に値を取り、
+$T$ の厚い生成部分圏の包含の右随伴を与える。
+中心のスペクトルは連結で圏は分裂生成元を持つので
+\cite[Lemma 5.13]{Pomerleano} が生成を与える。
+\end{proof}
+
+\begin{lemma}\label{lem:ball-evaluation}
+$E=E_0,\ W'=W_0$ と書く。$\Hom^0(E,W')$ は自由階数一の $A_0$ 加群で、
+その生成元 $q$ に対して
+\[
+ \Hom^0(W',W')\xrightarrow{q^*}\Hom^0(E,W'),\qquad
+ \Hom^2(W',E)\xrightarrow{q_*}\Hom^2(W',W')
+\]
+はともに自由階数一の $A_0$ 加群の同型である。
+\end{lemma}
+\begin{proof}
+命題\ref{prop:balls}より、負の巻き数を持つ $h,e,z$ は $W'$ の単位を殺す。
+従って $W'$ を含む射群は有限生成 $A_0$ 加群である。
+$\Hom^0(W',W')$ の単位は $s$ のどの冪にも殺されない。
+さもなければこの環全体が有限次元になる。各非負巻き数で一次元なので
+この環は $A_0$ となる。
+
+$U=\Hom^0(E,W')$ と $V=\Hom^2(W',E)$ はともに巻き数の表と有限生成性から
+$A_0$ 上階数一である。実際、捩れ部分は有限次元で、自由部分の階数は
+十分大きい各巻き数の次元である。両者のいずれかが捩れを持てば、
+ある点で $P_0$ 上の $\operatorname{Tor}_3(-,k(x))$ が非零となる。
+これは $h,e$ が零に作用する Koszul 複体から直ちに分かる。
+$U$ の場合は式\eqref{eq:fibpair}で逆方向のファイバーに三次が生じ、
+$V$ の場合は順方向に一次が生じる。どちらも命題\ref{prop:balls}の
+最高次数を越える。従って $U,V$ はともに自由で、第一の同型を得る。
+
+$W'$ の自己射の二次を $V'$ とする。任意の $s$ 軸上の点で標準三角
+$A_0\to\mathcal H(W',W')\to V'[-2]\to A_0[1]$
+のファイバーを取る。$P_0$ の大域次元は三なので、最低次 $-2$ は
+$\operatorname{Tor}_2^{P_0}(A_0,k(x))$ だけから来て一次元である。
+従って最高次 $2$ の $V'\otimes k(x)$ も双対性で一次元となる。
+$V'$ は巻き数から階数一であり、これで局所自由性が従う。
+さらに $q^*$ は最低次 $-2$ で同型なので、自然性により $q_*$ は
+各ファイバーの最高次 $2$ で同型になる。Nakayama の補題より第二の同型を得る。
+\end{proof}
+
+\begin{theorem}\label{th:stable-tilt}
+$L=\bigoplus_{j=0}^3 E_j$ と置く。命題\ref{prop:deck-center}の同一視を選び、
+$E_e=gE_0$ と書くと、
+\[
+ \mathcal T=L\oplus J\oplus gJ,\qquad
+ \Hom^0(E_0,\mathcal T)\simeq D',\qquad
+ \operatorname{End}^0(\mathcal T)\simeq\operatorname{End}_R(D')
+\]
+となる傾斜生成元が存在する。対合はその六成分を三対に分けて交換し、
+$\Hom^0(E_0,E_e)\simeq Q_e$ である。
+\end{theorem}
+\begin{proof}
+\paragraph{階数一の成分}
+命題\ref{prop:small}と補題\ref{lem:fiberpair}から
+$M_j=\Hom^0(E_0,E_j)$ は反射的で $\operatorname{End}_R(M_j)=R$ である。
+よって階数一である。命題\ref{prop:balls}とその各像が四対象を区別し、
+合成の同型から加群も全て異なる。定理\ref{th:direct-nccr}により
+$R,Q_e,Q_b,Q_{d_*}$ が一つずつ現れる。
+
+座標 $x_1,x_2$ の交換は $E_0,E_3$ を保ち、$E_1,E_2$ を交換する。
+この作用はアフィン模型上で共役と交換に不変な消耗函数を取り、
+命題\ref{prop:deck-center}と同様に共通解消で補間して得られる。
+共役の固定部分の各成分はこの同一視で保たれ、体積形式の定数倍による
+シフトは四つに共通に選べる。従って中心の自己同型は階数一の四類に
+この置換を誘導する。特異集合の二軸は横断する二次部の階数
+（$h$ 軸の一般点で二、$s$ 軸で一）で区別される。
+三つの非自明な類のうち $h$ 軸の一般点で自由なのは $Q_{d_*}$ だけである。
+実際、$d_*$ はそこで単元で、$e,z$ および $b,z$ は極大イデアルの
+二乗を法として各組で一次独立である。従って $M_3\simeq Q_{d_*}$ で、
+$g_1,g_2$ のうち $M_i\simeq Q_e$ となる $g_i$ を $g$ に選べる。
+
+\paragraph{二段階の拡大}
+補題\ref{lem:ball-evaluation}の $q$ と、$\Hom^2(W',E)$ の生成元 $\eta$ を取る。
+三角
+\[
+ B_0\longrightarrow E\xrightarrow{q} W'\xrightarrow{\partial}B_0[1],
+ \qquad E\longrightarrow J\longrightarrow B_0\xrightarrow{\xi}E[1]
+\]
+を作る。ここで $\xi[1]\partial=\eta$ と取れるのは
+$\Hom^1(B_0,E)\simeq\Hom^2(W',E)$ による。
+第一の三角から $\mathcal H(B_0,W')$ は一次の $A_0$ のみであり、
+$\Hom^0(E,W')\to\Hom^1(B_0,W')$ は $q$ を $q[1]\xi$ に送る。
+これは第二の同型での $q_*\eta$ に対応するため生成元である。
+従って $\mathcal H(J,W')=0$ を得る。
+同じく $\Hom^0(E,E)\to\Hom^1(B_0,E)$ は単位を生成元に送る。
+$\mathcal H(B_0,E)$ は零次の $R$ と一次の $A_0$ だけを持つので、
+$\mathcal H(J,E)$ は零次に集中する。
+逆向きも $\mathcal H(E,B_0)=I[0]$ により零次に集中し、
+\[
+ 0\longrightarrow R\longrightarrow M=\Hom^0(E,J)\longrightarrow I\longrightarrow0
+\]
+を得る。補題\ref{lem:fiberpair}により $M$ は極大 Cohen--Macaulay である。
+この条件だけで $M\simeq N$ となる。実際、
+\[
+ \operatorname{Ext}^1_R(I,R)=\operatorname{Ext}^2_R(A_0,R)
+ \simeq\operatorname{Ext}^2_{P_0}(A_0,P_0)=A_0
+\]
+である。中間の同型は $z$ の係数による自己双対性を使った。
+$\operatorname{Ext}^1_R(M,R)=0$ なので拡大類は生成元となる。
+$N$ も第三成分への射影で同じ形の拡大を与える。
+実際、$R/(h,e)=\C[s,z]/(z^2)$ での $z$ の零化イデアルは $(z)$ で、
+核は $(-e,h,0)$ で生成される。$N$ も極大 Cohen--Macaulay だから
+二つの拡大類は単元倍である。
+
+$j\ne0$ では $\mathcal H(E_j,W')=0$ なので $\Hom^0(E_j,J)$ は
+$\Hom^0(E_j,E)$ 二個の拡大で、他次数は消える。
+$P_0$ 上射影的なので逆向きも零次に集中する。
+$\mathcal H(J,W')=0$ から同じ二つの三角で $\mathcal H(J,J)$ も零次に集中する。
+
+\paragraph{対合で移した成分}
+決定的なのは $\mathcal H(W',gW')=0$ である。命題\ref{prop:balls}による
+この消滅と $\mathcal H(E,gW')=0$ を二つの三角に入れると
+$\mathcal H(J,gW')=0$ が従う。従って $g$ で移した三角に
+$\mathcal H(J,-)$ を施せば $\mathcal H(J,gJ)$ は零次に集中する。
+逆向きは対合で従う。これで $\mathcal T$ の全ての高次射の消滅を得た。
+命題\ref{prop:deck-center}により $g$ は中心を固定するので、
+補題\ref{lem:fiberpair}の合成同型を使うと
+\[
+ \Hom^0(E,gJ)\simeq\Hom^0(E_e,J)\simeq\Hom_R(Q_e,N)=N'.
+\]
+これで $D'$ と自己準同型環の同定を得る。定理\ref{th:direct-nccr}の有限大域次元と
+補題\ref{lem:fiberpair}により生成性が従う。
+\end{proof}

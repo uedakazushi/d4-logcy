@@ -1,6 +1,6 @@
 % !TeX root = ../../d4-logcy-mirror.tex
 \section{中央の商を中心局所化として求める}\label{sec:central}
-本節では仮定\ref{as:real}の下で定理\ref{th:glue}の第一条件を証明し、
+本節では定理\ref{th:glue}の第一条件を証明し、
 第二条件のうち中心での比較を行う。
 まず一方の端の余芯の自己射に巻き数の上界を与える。
 これで得られるのは核の一方の包含だけである。
@@ -8,7 +8,7 @@
 以下、商とテンソル積には完全包を取る。
 
 \subsection{巻き数と商}
-射の巻き数は仮定\ref{as:real}に合わせ、正の巻き付けで得る弦を
+射の巻き数は定理\ref{th:center-four}に合わせ、正の巻き付けで得る弦を
 時間を反転して測る。対象が円板なら偏角の持ち上げを固定し、
 その上の経路を両端に補う。自己射の巻き数は持ち上げの選択によらない。
 $c\in\C^*$ に対し巻き数 $j$ の射を $c^j$ 倍する作用を使う。
@@ -61,7 +61,7 @@ $\mathcal D\to\mathcal A\xrightarrow{q}\mathcal B$ となる。
 二つの Liouville 包含の制限を合成したときの比較定理は使わない。
 
 \begin{lemma}\label{lem:wind-bound}
-仮定\ref{as:real}の下で、$\ker q$ の各対象では $s$ のある冪が零になる。
+$\ker q$ の各対象では $s$ のある冪が零になる。
 \end{lemma}
 \begin{proof}
 外側の一つの余芯の持ち上げを $D$ とする。
@@ -147,7 +147,7 @@ Laurent 環の対角は二つの $w$ の差による長さ一の分解を持つ�
 \end{proof}
 
 \begin{theorem}\label{th:loc-up}
-仮定\ref{as:real}の下で $q$ は中心元 $s$ の可逆化である。特に
+$q$ は中心元 $s$ の可逆化である。特に
 \[
  \mathfrak Z(\mathcal B)\simeq R_\star[1/s],\qquad
  \mathfrak Z(\mathcal C(S_a))\simeq \C[S']
@@ -155,8 +155,9 @@ Laurent 環の対角は二つの $w$ の差による長さ一の分解を持つ�
 となる。ここで $S'$ は第\ref{sec:candidate}節の曲面である。
 \end{theorem}
 \begin{proof}
-$\mathcal A[1/s]=\Perf(\Lambda[1/s])$ と置く。
-中心局所化は $T\xrightarrow{s}T$ の錐で割る Verdier 商である。
+定理\ref{th:stable-tilt}により $\mathcal A=\Perf(B)$、$B=\operatorname{End}_R(D')$
+と表示し、$\mathcal A[1/s]=\Perf(B[1/s])$ と置く。
+中心局所化は $\mathcal T\xrightarrow{s}\mathcal T$ の錐で割る Verdier 商である。
 実際、加群圏でその右直交は $s$ が可逆な加群の圏で、
 平坦な中心局所化による制限の像に等しい。コンパクト対象を取ればよい。
 補題\ref{lem:wind-bound}から局所化は
@@ -170,7 +171,7 @@ $\mathcal A[1/s]=\Perf(\Lambda[1/s])$ と置く。
        \xrightarrow{\rho}R_\star[1/s]
 \]
 が得られ、合成は通常の局所化である。
-$\Lambda$ の中心局所化後の中心も $R_\star$ 直和因子と
+$B$ の中心局所化後の中心も $R_\star$ 直和因子と
 それからの射を使えば直ちに分かる。
 
 右辺の単元は $\C^*s^\Z$ である。実際、$R_0[1/\lambda]$ に入れて
@@ -204,7 +205,7 @@ $w=c$ と置けば $s=1$ であり、$R_\star/(s-1)$ は
 
 \subsection{被覆から降ろした制限と重み}
 \begin{theorem}\label{th:loc-down}
-仮定\ref{as:real}の下で、定理\ref{th:glue}の第一条件が成り立つ。
+定理\ref{th:glue}の第一条件が成り立つ。
 すなわち両方の図表で商 $\mathcal C(Q)\to\mathcal C(M)$ は
 $\Perf(W)\to\Perf(U)$ に対応する。
 さらに得られる遷移 $\Xi$ の中心作用は重みを反転する。
@@ -239,7 +240,7 @@ $\mathcal D^G$ は下の全圏であり、除く誘導対象は下の余芯に�
 次に下の圏での捩りの中心作用を調べる。
 $t$ の巻き数の指標 $c$ は被覆で $\sigma$ の指標 $c^2$ に制限される。
 これは各円板への局所系の引き戻しであり、被覆上ではその標準の同変構造も使う。
-従って $R_\star\subset R_0$ での作用は仮定\ref{as:real}の重みを二倍したものである。
+従って $R_\star\subset R_0$ での作用は定理\ref{th:center-four}の重みを二倍したものである。
 詳しくは、被覆上の不変な中心作用を同変圏の対象に評価し、捩りの前後で忘却すれば
 この等式が従う。忘却は射に忠実で、同変圏の中心は傾斜生成元での評価で検出できる。
 特に $p^2=e$ から $p$ の像は $\pm c^{-1}p$ である。

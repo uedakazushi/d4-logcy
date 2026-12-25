@@ -1,6 +1,6 @@
 # D₄ 型の研究ノート
 
-2026-12-25 / v0.3
+2026-12-25 / v0.4
 
 [研究方針](00_research_plan.md) の課題に対応する照合箇所と、論文外で使う観察を置く。SL は [sl2-logcy v0.105](https://github.com/uedakazushi/sl2-logcy/tree/10da851b039407141fcb0cd030d8a07874f34e17/papers)、SLM は [sl2-logcy-mirror v0.22](https://github.com/uedakazushi/sl2-logcy-mirror/tree/7073d56d6675b76b8344601a4064e1e477a718e4/papers)。以下はこの版での番号である。
 
@@ -36,8 +36,10 @@ SLM の [第21節](https://github.com/uedakazushi/sl2-logcy-mirror/blob/7073d56d
 
 [候補](papers/sections/mirror/candidate.tex) では一端のアフィン図表 U₀ を R★ に √e を添加した正規化とし、二段解消を W とする。U は W の λ ≠ 0 の部分。以下が定理10.5の証明案の検査箇所である。
 
-- **実模型の入力**　[仮定8.3](papers/sections/mirror/deck.tex) の b, d*, U₋, W₀ は SLM での p, d, U, W。SLM [定理21.32、命題21.33](https://github.com/uedakazushi/sl2-logcy-mirror/blob/7073d56d6675b76b8344601a4064e1e477a718e4/papers/sections/d4-thimble.tex) では J の構成の証明中に Hom⁎(J,W₀) の消滅が必要。四小領域の並べ替えは定理21.42の証明の二つの符号変更を使う。[定理21.45・21.54](https://github.com/uedakazushi/sl2-logcy-mirror/blob/7073d56d6675b76b8344601a4064e1e477a718e4/papers/sections/d4-global.tex) は大域の加群と正の大領域の複体を与える。零次と一次の間で J 成分が s 倍であることが重要。非斉次の同型を使う箇所には巻き数を要求しない。該当箇所の照合と、そこへ至る全 Floer 計算の独立検証は区別する。
-- **対合と傾斜性**　命題8.1では符号変更が二つの三重点を個別に保つ。仮定8.3の後で初めて抽象的な中心を R★ と同定する。補題8.4では s 軸上の一般点での議論と原点を除く閉点での議論を併用する。原点での完備化だけで全ての台は検査できない。定理8.7で最初の対の加群は R₀ 自身。別経路の系7.3では、指定した McKay 同値の下での指標捩りの対応は依然別問題。
+- **中心の決定**　[定理8.3](papers/sections/mirror/center-four.tex) のトーラスは SLM 第21節のもの。部分コンパクト化ごとの円板を数えて、Tonkonog [§6.3, Theorem 6.5](https://arxiv.org/abs/1711.03292) を用いた。SNC 反標準因子、単調性、完全性と閉開像を原典で照合した。対数濾過での直接の作用評価を避けるため、反射の不変環 A に円板からの多項式環 A′ を入れ、局所化の単元と二次拡大の平方類を比較する。巻き数 −1 の二元 E, HS−E は判別式だけでは区別できない。第一段にある方を e とし、どちらの符号変更を被覆変換にするかは後で選べる。
+- **球体と四小領域**　[命題8.5](papers/sections/mirror/balls.tex) の実の終点だけで gW₀ を扱うと、除く曲面の値 λ と −λ が異なる。正規化して避ける四値を ±1, ±(c+1/c)/2 とするのが同時分離の要点。終点と臨界値を同時に動かし、基点 λ = 0 の移送だけを対合と可換に取る。Reeb 流が球体の端の法円に留まることも必要。[命題8.6](papers/sections/mirror/small.tex) では自己射に三重点を追加で一つ吹く。相互の射では一回だけの吹き上げで同じ二面が二点で会う場合を残し、各成分で次数を判定する。Pomerleano [Definition 5.21, Proposition 5.23, Corollary 5.49](https://arxiv.org/abs/2103.01200) を参照。
+- **対合と傾斜性**　命題8.1の符号変更は二つの三重点を個別に保つ。反射は交換する。SLM [定理21.32、命題21.33](https://github.com/uedakazushi/sl2-logcy-mirror/blob/7073d56d6675b76b8344601a4064e1e477a718e4/papers/sections/d4-thimble.tex) との対応は b, d*, W₀ が p, d, W。[補題8.8](papers/sections/mirror/direct.tex) では自己射の次数零と二の間の分裂を仮定せず、最低次と最高次の導来ファイバーを使う。これで評価の二次での全射性と Hom⁎(J,W₀) = 0 が従う。定理8.10で最初の対の加群は R₀ 自身。系7.3の指定した McKay 同値の下での指標捩りの対応は別問題。
+- **三項複体の照合**　SLM [定理21.45・21.54](https://github.com/uedakazushi/sl2-logcy-mirror/blob/7073d56d6675b76b8344601a4064e1e477a718e4/papers/sections/d4-global.tex) の U を U₋ と書く。[命題8.15](papers/sections/mirror/large-alt.tex) の交換では、U₋ から出る二つの射 −r_e, r_b と F を一つの列にし、余核を N′ と同定する。N → N′ とその反射的捩りの合成は −4s。s が可逆なら分裂し、h 軸の原点外では階数一の二成分で分裂する。原点だけの完備化での一致から大域化する必要がない。SLM の実大領域に関する未検証点は、この代数的な交換で作った対象と大領域の同一視である。指定した六成分から大領域への射を計算し、生成元の自己準同型環上の加群として比較すればよい。
 - **二段の商**　[第9節](papers/sections/mirror/central.tex) では同じ全圏を順に割る。正の Reeb 弦の偏角増分と、時間を反転した開弦の巻き数を逆符号に取る。中心元 s が余芯上冪零という片側の包含に、積の中心の Laurent 変数を併用する。仮に三次式が可約なら、商として得る成分の特異点の接錐が被約となり矛盾する。このため核の等号に余芯の像の個別計算は要らない。命題7.7は他の商に使える別判定。
 - **自己同値の延長**　[定理10.1](papers/sections/mirror/extension.tex) で中心固定という条件だけから出発する。滑らかな部分で線束とシフトをまず除く。被覆上の A₃ 鎖で [補題10.2・10.3](papers/sections/mirror/braid.tex) の不変組紐を取り、[命題10.4](papers/sections/mirror/relative-twists.tex) の三つの捩りで消す。第一の捩りで λ = 0 の底を被約化すると随伴の比較の根拠を失う。被覆上での自然同型の符号を降ろす代わりに、U 上で正則双加群の同型を余次元二を越えて延ばす。貼り合わせが二通りに限られることは定理7.4、どちらがどちらかは定理4.5・6.2で決める。
 

@@ -1,4 +1,4 @@
-"""Exact checks for the mirror manuscript, sections 4–10 (2026-12-25 / v0.3).
+"""Exact checks for the mirror manuscript, sections 4–10 (2026-12-25 / v0.4).
 
 Run python3 computations/check_mirror.py with SymPy, without -O.
 These identities and examples do not check a Floer or categorical equivalence.
@@ -119,7 +119,7 @@ for i in range(3):
                        A, p, E, l)[1] == 0
 print("Three involutive Vieta lifts OK")
 
-# Section 8.4. Columns give z on the displayed basis over C[s,h,e].
+# Theorem 8.4. Columns give z on the displayed basis over C[s,h,e].
 s0, e0, h0, z0 = symbols("s0 e0 h0 z0")
 b0 = s0*h0-e0
 d0 = e0*b0-4*h0
@@ -140,6 +140,49 @@ assert H1**2 == E1**2 == H1*E1 + E1*H1 == Matrix.zeros(4)
 v0 = Matrix.eye(4)[:, 0]
 assert Matrix.hstack(v0, H1*v0, E1*v0, H1*E1*v0).det() in (1, -1)
 print("Syzygy, z action and exterior algebra on the s-axis OK")
+
+# The Laurent chart from the torus, and the possible filtered terms.
+xt, at, ct = symbols("xt at ct")
+Ht, Et, St = 1/(xt*at*ct), 1/(at*ct), xt + ct*(1+at)**2
+Mt = Et*(Ht*St-Et)
+zero(Mt*(Mt-4*Ht) - Ht**2*(at-1/at)**2)
+assert {(i,j,k) for i in range(6) for j in range(6) for k in range(6)
+        if i+j+k < 6 and -2*i+j-k == -4} == {
+            (3,2,0),(2,1,1),(2,0,0),(1,1,3),(1,0,2),(0,0,4)}
+divisors = Matrix([[2,0,0,0],[2,2,0,0],[1,1,1,0],[1,1,0,1]])
+assert [abs(v) for v in smith_normal_form(divisors, domain=ZZ).diagonal()] == [1,1,2,2]
+print("Closed-open chart, weights and divisor class relations OK")
+
+# Exchange between N' and U; coordinates on N' are e*n0, e*n1, n2, n3.
+D0 = Matrix.diag(e0,e0,1,1)
+Z1 = (D0.inv()*Z0*D0).applyfunc(cancel)
+for entry in Z1:
+    assert entry.is_polynomial(s0,e0,h0) and entry.subs({e0:0,h0:0}) == 0
+a1,c1,x1,y1 = Matrix.eye(4).columnspace()
+ae = -4*a1
+ab = (s0*b0-4)*a1-y1
+zb = -4*c1+e0*b0*x1
+A1 = Matrix.hstack(x1, y1-s0*b0*a1, s0*ae, s0*zb)
+phi = Matrix.hstack(ae,d0*x1-zb,ab,zb,A1)
+re = Matrix([[1,s0,0,0],[0,0,0,1]])
+rb = Matrix([[1,0,0,0],[0,0,s0,-1]])
+F0 = Matrix.hstack(c1,x1,-y1,d0*a1)
+iota = Matrix.vstack(-re,rb,F0)
+AU = Matrix([[h0,e0],[e0,s0*e0]])
+ZU = Matrix.vstack(Matrix.hstack(Matrix.zeros(2), d0*AU.adjugate()),
+                   Matrix.hstack(AU,Matrix.zeros(2)))
+def rank_one_z(coord):
+    return Matrix([[0,cancel(f0/coord)],[coord,0]])
+ZB = Matrix.diag(rank_one_z(e0),rank_one_z(b0),Z0)
+for err in (phi*iota, Z1*phi-phi*ZB, ZB*iota-iota*ZU,
+            A1*D0*A1 + 4*s0*e0*D0.inv(), ZU**2-f0*Matrix.eye(4)):
+    for entry in err:
+        zero(entry)
+assert abs(cancel(phi[:,[4,0,2,3]].det())) == 16
+assert abs(iota[[5,6,7,1],:].det()) == 1
+assert cancel(
+    phi[:,:4].subs({e0:0,s0:0}).det()**2-64**2*h0**2) == 0
+print("Exchange sequence and twisted composition -4s on N OK")
 
 # Section 9.4. The inverse map on the s=1 surface.
 X, Y, Z, u, v = symbols("X Y Z u v")
